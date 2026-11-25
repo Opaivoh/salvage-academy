@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | SALVAGE ACADEMY JOOTAR</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="brand"><img src="images/logo.png" alt="Logo"><div class="logo">
+        SALVAGE ACADEMY JOOTAR
+        <span class="motto">Motto: Learning and Integrity</span></div>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="portal.html" class="portal-btn">Student Portal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Student Portal & Result Checker</h1>
+    <p>Enter your Admission Number and Result Scratch Card PIN to check your terminal report.</p>
+  </section>
+
+  <section class="content-section">
+    <!-- Login Form -->
+    <div class="portal-box" id="loginCard">
+      <h2>Student Login</h2>
+      <p style="font-size:0.9rem; color:#555; margin-bottom:1rem;"><em>Demo Login &rarr; Reg No: <strong>SAJ/2026/001</strong> | PIN: <strong>1234</strong></em></p>
+      <form onsubmit="loginStudent(event)">
+        <div class="form-group">
+          <label for="regNo">Admission / Registration Number *</label>
+          <input type="text" id="regNo" required placeholder="e.g., SAJ/2026/001">
+        </div>
+        <div class="form-group">
+          <label for="pin">Result Checker PIN / Password *</label>
+          <input type="password" id="pin" required placeholder="Enter PIN">
+        </div>
+        <button type="submit" class="btn-submit" style="width:100%;">Access Result Portal</button>
+        <p id="loginError" class="error-msg"></p>
+      </form>
+    </div>
+
+    <!-- Student Dashboard & Result Sheet -->
+    <div class="dashboard-box" id="studentDashboard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h2>Terminal Report Sheet</h2>
+          <p><strong>Name:</strong> Terfa Aondover | <strong>Reg No:</strong> SAJ/2026/001 | <strong>Class:</strong> JSS 2A</p>
+        </div>
+        <div>
+          <button onclick="window.print()" class="btn" style="margin-top:0;">Print Result</button>
+          <button onclick="logoutStudent()" class="btn" style="margin-top:0; background:#777;">Logout</button>
+        </div>
+      </div>
+
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>CA (40)</th>
+            <th>Exam (60)</th>
+            <th>Total (100)</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>English Studies</td><td>34</td><td>51</td><td>85</td><td>A</td></tr>
+          <tr><td>Mathematics</td><td>32</td><td>48</td><td>80</td><td>A</td></tr>
+          <tr><td>Basic Science & Technology</td><td>30</td><td>45</td><td>75</td><td>A</td></tr>
+          <tr><td>Computer Studies / ICT</td><td>36</td><td>52</td><td>88</td><td>A</td></tr>
+          <tr><td>Civic Education</td><td>29</td><td>44</td><td>73</td><td>B</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem;"><strong>Principal's Remark:</strong> <em>An excellent performance. Keep upholding Learning and Integrity.</em></p>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2026 SALVAGE ACADEMY JOOTAR | Motto: Learning and Integrity</p></footer>
+  <script src="js/script.js"></script>
+  <a href="https://wa.me" class="whatsapp-float" target="_blank">Chat on WhatsApp</a>
+</body>
+</html>
