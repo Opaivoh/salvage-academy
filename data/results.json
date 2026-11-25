@@ -1,0 +1,17 @@
+[
+  {
+    "regNo": "SAJ/2026/001",
+    "pin": "A8K9P2X4",
+    "name": "Terfa Aondover",
+    "class": "JSS 2A",
+    "term": "First Term 2026/2027",
+    "remark": "An excellent performance. Keep upholding Learning and Integrity.",
+    "scores": [
+      { "subject": "English Studies", "ca1": 17, "ca2": 17, "exam": 51, "total": 85, "grade": "A" },
+      { "subject": "Mathematics", "ca1": 16, "ca2": 16, "exam": 48, "total": 80, "grade": "A" },
+      { "subject": "Basic Science & Tech", "ca1": 15, "ca2": 15, "exam": 45, "total": 75, "grade": "A" },
+      { "subject": "Computer Studies / ICT", "ca1": 18, "ca2": 18, "exam": 52, "total": 88, "grade": "A" },
+      { "subject": "Civic Education", "ca1": 14, "ca2": 15, "exam": 44, "total": 73, "grade": "B" }
+    ]
+  }
+]

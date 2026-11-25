@@ -28,34 +28,34 @@
 
   <section class="page-header">
     <h1>Student Portal & Result Checker</h1>
-    <p>Enter your Admission Number and Result Scratch Card PIN to check your terminal report.</p>
+    <p>Enter your Admission Number and 8-Character OrsongoSRS Result PIN to check your report card.</p>
   </section>
 
   <section class="content-section">
-    <!-- Login Form -->
     <div class="portal-box" id="loginCard">
-      <h2>Student Login</h2>
-      <p style="font-size:0.9rem; color:#555; margin-bottom:1rem;"><em>Demo Login &rarr; Reg No: <strong>SAJ/2026/001</strong> | PIN: <strong>1234</strong></em></p>
+      <h2>Online Result Checker</h2>
+      <p style="font-size:0.88rem; color:#555; margin-bottom:1rem;"><em>Demo Login &rarr; Reg No: <strong>SAJ/2026/001</strong> | PIN: <strong>A8K9P2X4</strong></em></p>
       <form onsubmit="loginStudent(event)">
         <div class="form-group">
           <label for="regNo">Admission / Registration Number *</label>
           <input type="text" id="regNo" required placeholder="e.g., SAJ/2026/001">
         </div>
         <div class="form-group">
-          <label for="pin">Result Checker PIN / Password *</label>
-          <input type="password" id="pin" required placeholder="Enter PIN">
+          <label for="pin">8-Character Result PIN *</label>
+          <input type="password" id="pin" maxlength="8" required placeholder="Enter 8-character PIN">
         </div>
-        <button type="submit" class="btn-submit" style="width:100%;">Access Result Portal</button>
+        <button type="submit" class="btn-submit" style="width:100%;">Check Terminal Result</button>
         <p id="loginError" class="error-msg"></p>
       </form>
+      <hr style="margin:1.5rem 0; border:none; border-top:1px solid #eee;">
+      <p style="font-size:0.88rem; text-align:center;">On campus Wi-Fi? <a href="http://192.168.1" target="_blank"><strong>Open Local School Server (:8088)</strong></a></p>
     </div>
 
-    <!-- Student Dashboard & Result Sheet -->
     <div class="dashboard-box" id="studentDashboard">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
         <div>
           <h2>Terminal Report Sheet</h2>
-          <p><strong>Name:</strong> Terfa Aondover | <strong>Reg No:</strong> SAJ/2026/001 | <strong>Class:</strong> JSS 2A</p>
+          <p id="stuInfo"></p>
         </div>
         <div>
           <button onclick="window.print()" class="btn" style="margin-top:0;">Print Result</button>
@@ -67,21 +67,16 @@
         <thead>
           <tr>
             <th>Subject</th>
-            <th>CA (40)</th>
-            <th>Exam (60)</th>
-            <th>Total (100)</th>
+            <th>CA 1</th>
+            <th>CA 2</th>
+            <th>Exam</th>
+            <th>Total</th>
             <th>Grade</th>
           </tr>
         </thead>
-        <tbody>
-          <tr><td>English Studies</td><td>34</td><td>51</td><td>85</td><td>A</td></tr>
-          <tr><td>Mathematics</td><td>32</td><td>48</td><td>80</td><td>A</td></tr>
-          <tr><td>Basic Science & Technology</td><td>30</td><td>45</td><td>75</td><td>A</td></tr>
-          <tr><td>Computer Studies / ICT</td><td>36</td><td>52</td><td>88</td><td>A</td></tr>
-          <tr><td>Civic Education</td><td>29</td><td>44</td><td>73</td><td>B</td></tr>
-        </tbody>
+        <tbody id="resultBody"></tbody>
       </table>
-      <p style="margin-top:1rem;"><strong>Principal's Remark:</strong> <em>An excellent performance. Keep upholding Learning and Integrity.</em></p>
+      <p style="margin-top:1rem;"><strong>Principal's Remark:</strong> <em id="stuRemark"></em></p>
     </div>
   </section>
 

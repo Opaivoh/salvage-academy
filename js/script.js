@@ -1,6 +1,5 @@
 function toggleMenu() {
-  const nav = document.getElementById("navLinks");
-  nav.classList.toggle("active");
+  document.getElementById("navLinks").classList.toggle("active");
 }
 
 function submitAdmissionForm(event) {
@@ -11,26 +10,42 @@ function submitAdmissionForm(event) {
   const studentClass = document.getElementById("studentClass").value;
   const message = document.getElementById("message").value;
 
-  const feedback = document.getElementById("formFeedback");
-  feedback.textContent = "Inquiry prepared for " + studentName + " (" + studentClass + "). Redirecting to WhatsApp...";
+  document.getElementById("formFeedback").textContent =
+    "Inquiry prepared for " + studentName + " (" + studentClass + "). Redirecting to WhatsApp...";
 
   const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Admission Inquiry*%0AParent: ${parentName}%0APhone: ${phone}%0AStudent: ${studentName}%0AClass Applying For: ${studentClass}%0ANote: ${message}`;
   window.open(`https://wa.me{text}`, "_blank");
 }
 
-function loginStudent(event) {
+async function loginStudent(event) {
   event.preventDefault();
   const regNo = document.getElementById("regNo").value.trim().toUpperCase();
-  const pin = document.getElementById("pin").value.trim();
+  const pin = document.getElementById("pin").value.trim().toUpperCase();
   const errorEl = document.getElementById("loginError");
 
-  // Demo student credentials for offline testing
-  if (regNo === "SAJ/2026/001" && pin === "1234") {
-    document.getElementById("loginCard").style.display = "none";
-    document.getElementById("studentDashboard").style.display = "block";
-    errorEl.textContent = "";
-  } else {
-    errorEl.textContent = "Invalid Admission Number or Scratch Card PIN. Try Demo: SAJ/2026/001 and PIN: 1234";
+  try {
+    const response = await fetch("data/results.json");
+    const students = await response.json();
+    const student = students.find(s => s.regNo.toUpperCase() === regNo && s.pin.toUpperCase() === pin);
+
+    if (student) {
+      document.getElementById("stuInfo").innerHTML =
+        `<strong>Name:</strong> ${student.name} | <strong>Reg No:</strong> ${student.regNo} | <strong>Class:</strong> ${student.class} | <strong>Term:</strong> ${student.term}`;
+      document.getElementById("stuRemark").textContent = student.remark;
+
+      const tbody = document.getElementById("resultBody");
+      tbody.innerHTML = student.scores.map(sc =>
+        `<tr><td>${sc.subject}</td><td>${sc.ca1}</td><td>${sc.ca2}</td><td>${sc.exam}</td><td><strong>${sc.total}</strong></td><td><strong>${sc.grade}</strong></td></tr>`
+      ).join("");
+
+      document.getElementById("loginCard").style.display = "none";
+      document.getElementById("studentDashboard").style.display = "block";
+      errorEl.textContent = "";
+    } else {
+      errorEl.textContent = "Invalid Admission Number or 8-Character Result PIN. Demo: SAJ/2026/001 | PIN: A8K9P2X4";
+    }
+  } catch (err) {
+    errorEl.textContent = "Unable to load results database. If testing locally, open with VS Code Live Server or Python HTTP server.";
   }
 }
 
