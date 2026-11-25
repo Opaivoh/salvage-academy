@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admission Form | SALVAGE ACADEMY JOOTAR</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; color: #000; border: 2px solid #003366; }
+    .header { text-align: center; border-bottom: 2px solid #003366; padding-bottom: 10px; margin-bottom: 20px; }
+    .header h1 { color: #003366; margin: 0; font-size: 1.6rem; }
+    .header p { margin: 4px 0; font-size: 0.95rem; }
+    .passport-box { float: right; width: 120px; height: 130px; border: 1px dashed #333; text-align: center; font-size: 0.8rem; padding-top: 45px; }
+    h3 { background: #003366; color: #fff; padding: 5px 10px; font-size: 1rem; clear: both; margin-top: 20px; }
+    .field { margin: 12px 0; font-size: 0.95rem; }
+    .line { display: inline-block; border-bottom: 1px solid #333; width: 65%; }
+    .print-bar { text-align: center; margin-bottom: 15px; }
+    .print-btn { background: #003366; color: #fff; border: none; padding: 10px 20px; font-size: 1rem; cursor: pointer; border-radius: 4px; }
+    @media print { .print-bar { display: none; } body { border: none; margin: 0; } }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print / Save Form as PDF</button>
+    <a href="admissions.html" style="margin-left: 15px;">&larr; Back to Admissions</a>
+  </div>
+
+  <div class="header">
+    <h1>SALVAGE ACADEMY JOOTAR</h1>
+    <p><em>Motto: Learning and Integrity</em></p>
+    <p>Jootar, Ukum Local Government Area, Benue State | Tel: +234 816 318 318</p>
+    <h2>STUDENT ADMISSION APPLICATION FORM</h2>
+  </div>
+
+  <div class="passport-box">Affix 2 Passport<br>Photographs</div>
+
+  <h3>Section A: Student's Personal Details</h3>
+  <div class="field">Surname: <span class="line"></span></div>
+  <div class="field">First & Middle Name: <span class="line"></span></div>
+  <div class="field">Date of Birth: <span class="line" style="width:30%"></span> Gender (M/F): <span class="line" style="width:20%"></span></div>
+  <div class="field">State of Origin / LGA: <span class="line"></span></div>
+  <div class="field">Class Applying For (JSS 1–3 / SSS 1–2): <span class="line" style="width:45%"></span></div>
+  <div class="field">Previous School Attended: <span class="line"></span></div>
+
+  <h3>Section B: Parent / Guardian Details</h3>
+  <div class="field">Parent / Guardian Full Name: <span class="line"></span></div>
+  <div class="field">Home Address: <span class="line"></span></div>
+  <div class="field">Phone / WhatsApp Number: <span class="line"></span></div>
+  <div class="field">Occupation: <span class="line"></span></div>
+
+  <h3>Section C: Attestation & Official Use</h3>
+  <p style="font-size:0.9rem;">I hereby declare that the information provided above is accurate and agree to abide by the rules and regulations of SALVAGE ACADEMY JOOTAR.</p>
+  <div class="field" style="margin-top:25px;">Parent Signature & Date: <span class="line" style="width:55%"></span></div>
+  <div class="field">Principal's Approval & Stamp: <span class="line" style="width:50%"></span></div>
+</body>
+</html>
