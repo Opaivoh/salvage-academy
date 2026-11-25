@@ -36,7 +36,44 @@
       <li><strong>Attach Documents:</strong> Two passport photos, birth certificate, and previous school result.</li>
       <li><strong>Entrance Test:</strong> Sit for a placement assessment in English and Mathematics.</li>
     </ol>
-    <a href="contact.html" class="btn">Contact Admissions Office</a>
+
+    <div class="form-box">
+      <h2>Online Admission Inquiry Form</h2>
+      <p>Fill out the details below to send an admission inquiry directly to our admissions office.</p>
+      <form onsubmit="submitAdmissionForm(event)">
+        <div class="form-group">
+          <label for="parentName">Parent / Guardian Full Name *</label>
+          <input type="text" id="parentName" required placeholder="e.g., Mr. Terlumun Aondover">
+        </div>
+        <div class="form-group">
+          <label for="parentPhone">Phone / WhatsApp Number *</label>
+          <input type="tel" id="parentPhone" required placeholder="e.g., 0803 000 0000">
+        </div>
+        <div class="form-group">
+          <label for="studentName">Prospective Student's Name *</label>
+          <input type="text" id="studentName" required placeholder="e.g., Terfa Aondover">
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Class Applying For *</label>
+          <select id="studentClass" required>
+            <option value="">-- Select Class --</option>
+            <option value="JSS 1">JSS 1</option>
+            <option value="JSS 2">JSS 2</option>
+            <option value="JSS 3">JSS 3</option>
+            <option value="SSS 1 (Science)">SSS 1 (Science)</option>
+            <option value="SSS 1 (Arts)">SSS 1 (Arts)</option>
+            <option value="SSS 1 (Commercial)">SSS 1 (Commercial)</option>
+            <option value="SSS 2">SSS 2</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Additional Questions (Optional)</label>
+          <textarea id="message" rows="3" placeholder="Ask about entrance exam dates, boarding, or fees..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Admission Inquiry</button>
+        <p id="formFeedback" class="form-feedback"></p>
+      </form>
+    </div>
   </section>
 
   <footer><p>&copy; 2026 SALVAGE ACADEMY JOOTAR | Motto: Learning and Integrity</p></footer>

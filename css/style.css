@@ -30,3 +30,12 @@ footer { background: #003366; color: #fff; text-align: center; padding: 1.5rem; 
   .nav-links { display: none; width: 100%; flex-direction: column; gap: 0.8rem; margin-top: 1rem; border-top: 1px solid #ffffff33; padding-top: 0.8rem; }
   .nav-links.active { display: flex; }
 }
+
+/* Admission Inquiry Form */
+.form-box { background: #fff; border: 1px solid #ddd; border-top: 4px solid #003366; padding: 2rem; border-radius: 5px; margin-top: 2rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-weight: bold; margin-bottom: 0.4rem; color: #003366; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+.btn-submit { background: #003366; color: #fff; border: none; padding: 0.9rem 2rem; font-size: 1rem; font-weight: bold; border-radius: 5px; cursor: pointer; }
+.btn-submit:hover { background: #002244; }
+.form-feedback { margin-top: 1rem; font-weight: bold; color: #1b6e1b; }

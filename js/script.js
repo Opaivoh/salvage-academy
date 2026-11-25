@@ -2,3 +2,18 @@ function toggleMenu() {
   const nav = document.getElementById("navLinks");
   nav.classList.toggle("active");
 }
+
+function submitAdmissionForm(event) {
+  event.preventDefault();
+  const parentName = document.getElementById("parentName").value;
+  const phone = document.getElementById("parentPhone").value;
+  const studentName = document.getElementById("studentName").value;
+  const studentClass = document.getElementById("studentClass").value;
+  const message = document.getElementById("message").value;
+
+  const feedback = document.getElementById("formFeedback");
+  feedback.textContent = "Inquiry prepared for " + studentName + " (" + studentClass + "). Redirecting to WhatsApp...";
+
+  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Admission Inquiry*%0AParent: ${parentName}%0APhone: ${phone}%0AStudent: ${studentName}%0AClass Applying For: ${studentClass}%0ANote: ${message}`;
+  window.open(`https://wa.me{text}`, "_blank");
+}
