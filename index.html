@@ -9,8 +9,12 @@
 <body>
   <header>
     <nav class="navbar">
-      <div class="logo">SALVAGE ACADEMY JOOTAR</div>
-      <ul class="nav-links">
+      <div class="logo">
+        SALVAGE ACADEMY JOOTAR
+        <span class="motto">Motto: Learning and Integrity</span>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About Us</a></li>
         <li><a href="academics.html">Academics</a></li>
@@ -19,16 +23,30 @@
       </ul>
     </nav>
   </header>
+
   <section class="hero">
     <h1>Welcome to SALVAGE ACADEMY JOOTAR</h1>
-    <p>Raising disciplined, intellectually sound, and morally upright leaders in Jootar and beyond.</p>
+    <p><strong>"Learning and Integrity"</strong> — Raising disciplined, intellectually sound, and morally upright leaders in Jootar, Benue State.</p>
     <a href="admissions.html" class="btn">Apply for Admission</a>
   </section>
+
   <section class="features">
     <div class="card"><h3>Academic Excellence</h3><p>Thorough preparation for BECE, WAEC, and NECO examinations.</p></div>
     <div class="card"><h3>Conducive Learning</h3><p>Well-equipped Science labs, ICT center, library, and serene classrooms.</p></div>
     <div class="card"><h3>Moral & Holistic Growth</h3><p>Strong discipline, leadership clubs, and inter-house sports.</p></div>
   </section>
-  <footer><p>&copy; 2026 SALVAGE ACADEMY JOOTAR, Benue State. All Rights Reserved.</p></footer>
+
+  <section class="content-section">
+    <h2>Campus Photo Gallery</h2>
+    <p>Drop your school photos into the <strong>images/</strong> folder named <code>campus1.jpg</code>, <code>campus2.jpg</code>, and <code>campus3.jpg</code> to display them here:</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/campus1.jpg" alt="School Building"><p>Main Administrative Block</p></div>
+      <div class="gallery-item"><img src="images/campus2.jpg" alt="Science Laboratory"><p>Science & ICT Laboratory</p></div>
+      <div class="gallery-item"><img src="images/campus3.jpg" alt="Students & Sports"><p>Students & Inter-House Sports</p></div>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2026 SALVAGE ACADEMY JOOTAR | Motto: Learning and Integrity</p></footer>
+  <script src="js/script.js"></script>
 </body>
 </html>
