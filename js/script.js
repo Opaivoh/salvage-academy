@@ -17,9 +17,48 @@ function submitAdmissionForm(event) {
   window.open(`https://wa.me{text}`, "_blank");
 }
 
+function submitJobApplication(event) {
+  event.preventDefault();
+  const fullName = document.getElementById("jobName").value.trim();
+  const email = document.getElementById("jobEmail").value.trim();
+  const position = document.getElementById("jobPosition").value;
+  const availability = document.querySelector('input[name="availability"]:checked')?.value || "Not specified";
+  const message = document.getElementById("jobMessage").value.trim();
+
+  document.getElementById("jobFeedback").textContent =
+    "Application prepared for " + fullName + ". Redirecting to school WhatsApp...";
+
+  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Job Application*%0AName: ${fullName}%0AEmail: ${email}%0APosition: ${position}%0AAvailability: ${availability}%0AMessage: ${message}`;
+  window.open(`https://wa.me{text}`, "_blank");
+  event.target.reset();
+}
+
 function showPortalTab(tabId) {
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-  document.getElementById(tabId).classList.add("active");
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add("active");
+}
+
+function toggleAccordion(headerEl, listId) {
+  const list = document.getElementById(listId);
+  if (!list) return;
+  const isOpen = list.style.display === "block";
+
+  document.querySelectorAll(".sidebar-links").forEach(ul => {
+    ul.style.display = "none";
+  });
+  document.querySelectorAll(".sidebar-header").forEach(h => {
+    h.classList.remove("light");
+    const arr = h.querySelector(".arrow");
+    if (arr) arr.innerHTML = "&#9660;";
+  });
+
+  if (!isOpen) {
+    list.style.display = "block";
+    headerEl.classList.add("light");
+    const arr = headerEl.querySelector(".arrow");
+    if (arr) arr.innerHTML = "&#9650;";
+  }
 }
 
 async function loginStudent(event) {
