@@ -192,3 +192,19 @@ footer { background: #003366; color: #fff; text-align: center; padding: 1.5rem; 
 .slider-dot { width: 12px; height: 12px; border-radius: 50%; background: #bbb; cursor: pointer; border: none; }
 .slider-dot.active { background: #00b875; }
 @media (max-width: 650px) { .portal-slider { height: auto; } .portal-slide { flex-direction: column; text-align: center; padding: 1.2rem; } .slide-portrait { height: 160px; width: 140px; } }
+
+/* Full-Container Banner Slide Override */
+.portal-slider { height: 320px; }
+.portal-slide { position: relative; padding: 0; }
+.slide-portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: none; border-radius: 0; }
+.slide-text {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: auto;
+  padding: 2rem 5% 2.2rem 5%;
+  background: linear-gradient(to top, rgba(0, 34, 68, 0.9), rgba(0, 34, 68, 0.35), transparent);
+}
+.slide-text h2 { color: #ffffff !important; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+.slide-text p { color: #f4b400 !important; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+.slide-text p:last-child { color: #f1f5f9 !important; }
