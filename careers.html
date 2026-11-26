@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers & Job Application | SALVAGE ACADEMY JOOTAR</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="brand"><img src="images/logo.png" alt="Logo"><div class="logo">
+        SALVAGE ACADEMY JOOTAR
+        <span class="motto">Motto: Learning and Integrity</span></div>
+      </div>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="portal.html" class="portal-btn">Student Portal</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Join Our Team</h1>
+    <p>Explore teaching and administrative opportunities at SALVAGE ACADEMY JOOTAR.</p>
+  </section>
+
+  <section class="content-section">
+    <div class="job-container">
+      <h2>Job Application</h2>
+      <p class="warning">Please fill the form correctly and submit once; submitting twice will disqualify you automatically.</p>
+
+      <form onsubmit="submitJobApplication(event)">
+        <label for="jobName">Full Name *</label>
+        <input type="text" id="jobName" required placeholder="Enter your full name">
+
+        <label for="jobEmail">Email Address *</label>
+        <input type="email" id="jobEmail" required placeholder="Enter your email address">
+
+        <label for="jobPosition">Position Applying For *</label>
+        <select id="jobPosition" required>
+          <option value="">-- Select a Position --</option>
+          <option value="Secondary School Teacher (Science)">Secondary School Teacher (Science)</option>
+          <option value="Secondary School Teacher (Arts/Commercial)">Secondary School Teacher (Arts/Commercial)</option>
+          <option value="ICT / Computer Instructor">ICT / Computer Instructor</option>
+          <option value="Frontend Developer">Frontend Developer</option>
+          <option value="Backend Developer">Backend Developer</option>
+          <option value="UI/UX Designer">UI/UX Designer</option>
+        </select>
+
+        <fieldset>
+          <legend>Availability *</legend>
+          <label class="radio-option">
+            <input type="radio" name="availability" value="Full-Time" class="radio-option-radio-btn" checked>
+            Full-Time
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="availability" value="Part-Time" class="radio-option-radio-btn">
+            Part-Time
+          </label>
+        </fieldset>
+
+        <label for="jobMessage">Cover Letter / Message *</label>
+        <textarea id="jobMessage" rows="4" required placeholder="Briefly state your qualifications and experience..."></textarea>
+
+        <button type="submit" class="job-submit-btn">Submit Application</button>
+        <p id="jobFeedback" style="color: lightgreen; text-align: center; margin-top: 12px; font-weight: bold;"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer><p>&copy; 2026 SALVAGE ACADEMY JOOTAR | Motto: Learning and Integrity</p></footer>
+  <script src="js/script.js"></script>
+  <a href="https://wa.me" class="whatsapp-float" target="_blank">Chat on WhatsApp</a>
+</body>
+</html>

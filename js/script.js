@@ -55,3 +55,19 @@ function logoutStudent() {
   document.getElementById("regNo").value = "";
   document.getElementById("pin").value = "";
 }
+
+function submitJobApplication(event) {
+  event.preventDefault();
+  const fullName = document.getElementById("jobName").value.trim();
+  const email = document.getElementById("jobEmail").value.trim();
+  const position = document.getElementById("jobPosition").value;
+  const availability = document.querySelector('input[name="availability"]:checked')?.value || "Not specified";
+  const message = document.getElementById("jobMessage").value.trim();
+
+  document.getElementById("jobFeedback").textContent =
+    "Application prepared for " + fullName + ". Redirecting to school WhatsApp...";
+
+  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Job Application*%0AName: ${fullName}%0AEmail: ${email}%0APosition: ${position}%0AAvailability: ${availability}%0AMessage: ${message}`;
+  window.open(`https://wa.me{text}`, "_blank");
+  event.target.reset();
+}
