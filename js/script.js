@@ -1,5 +1,6 @@
 function toggleMenu() {
-  document.getElementById("navLinks").classList.toggle("active");
+  const nav = document.getElementById("navLinks");
+  if (nav) nav.classList.toggle("active");
 }
 
 function submitAdmissionForm(event) {
@@ -44,9 +45,7 @@ function toggleAccordion(headerEl, listId) {
   if (!list) return;
   const isOpen = list.style.display === "block";
 
-  document.querySelectorAll(".sidebar-links").forEach(ul => {
-    ul.style.display = "none";
-  });
+  document.querySelectorAll(".sidebar-links").forEach(ul => ul.style.display = "none");
   document.querySelectorAll(".sidebar-header").forEach(h => {
     h.classList.remove("light");
     const arr = h.querySelector(".arrow");
@@ -68,58 +67,69 @@ async function loginStudent(event) {
   const errorEl = document.getElementById("loginError");
 
   try {
-    const students = window.RESULTS_DATA || await (await fetch("data/results.json")).json();
+    let students = window.RESULTS_DATA;
+    if (!students) {
+      const response = await fetch("data/results.json");
+      students = await response.json();
+    }
+
     const student = students.find(s => s.regNo.toUpperCase() === regNo && s.pin.toUpperCase() === pin);
 
     if (student) {
       const now = new Date().toLocaleString("en-NG", { dateStyle: "full", timeStyle: "short" });
-      document.getElementById("statusStudent").textContent = `${student.name.toUpperCase()} (${student.regNo})`;
-      document.getElementById("statusLogin").textContent = `Last Login: ${now}`;
-      document.getElementById("statusTerm").textContent = `Term: ${student.term}`;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
-      document.getElementById("profReg").textContent = student.regNo;
-      document.getElementById("profName").textContent = student.name.toUpperCase();
-      document.getElementById("profClass").textContent = student.class;
-      document.getElementById("profTerm").textContent = student.term;
-      document.getElementById("stuRemark").textContent = student.remark;
+      setTxt("statusStudent", `${student.name.toUpperCase()} (${student.regNo})`);
+      setTxt("statusLogin", `Last Login: ${now}`);
+      setTxt("statusTerm", `Term: ${student.term}`);
+
+      setTxt("profReg", student.regNo);
+      setTxt("profName", student.name.toUpperCase());
+      setTxt("profClass", student.class);
+      setTxt("profTerm", student.term);
+      setTxt("stuRemark", student.remark || "");
 
       const fees = student.fees || { expected: 0, paid: 0, balance: 0, cleared: false, receipts: [] };
-      const statusText = fees.cleared ? "CLEARED FOR EXAMS" : `NOT CLEARED (Balance: N${fees.balance.toLocaleString()})`;
       const profStatusEl = document.getElementById("profStatus");
-      profStatusEl.textContent = statusText;
-      profStatusEl.style.color = fees.cleared ? "#006600" : "#c0392b";
-      profStatusEl.style.fontWeight = "bold";
+      if (profStatusEl) {
+        profStatusEl.textContent = fees.cleared ? "CLEARED FOR EXAMS" : `NOT CLEARED (Balance: N${fees.balance.toLocaleString()})`;
+        profStatusEl.style.color = fees.cleared ? "#006600" : "#c0392b";
+        profStatusEl.style.fontWeight = "bold";
+      }
 
-      // Populate Exam Clearance Card
-      document.getElementById("cardName").textContent = student.name.toUpperCase();
-      document.getElementById("cardReg").textContent = student.regNo;
-      document.getElementById("cardClass").textContent = student.class;
-      document.getElementById("cardTerm").textContent = student.term;
-      document.getElementById("cardExpected").textContent = "N" + fees.expected.toLocaleString();
-      document.getElementById("cardPaid").textContent = "N" + fees.paid.toLocaleString();
-      document.getElementById("cardBalance").textContent = "N" + fees.balance.toLocaleString();
-      document.getElementById("cardReceipts").textContent = fees.receipts.length ? fees.receipts.join(", ") : "No payment recorded yet";
+      setTxt("cardName", student.name.toUpperCase());
+      setTxt("cardReg", student.regNo);
+      setTxt("cardClass", student.class);
+      setTxt("cardTerm", student.term);
+      setTxt("cardExpected", "N" + fees.expected.toLocaleString());
+      setTxt("cardPaid", "N" + fees.paid.toLocaleString());
+      setTxt("cardBalance", "N" + fees.balance.toLocaleString());
+      setTxt("cardReceipts", fees.receipts.length ? fees.receipts.join(", ") : "No payment recorded yet");
 
       const badge = document.getElementById("clearanceBadge");
       const printBtn = document.getElementById("printExamBtn");
-      if (fees.cleared) {
-        badge.textContent = "STATUS: CLEARED TO SIT FOR EXAMINATIONS";
-        badge.style.background = "#e8f5e9";
-        badge.style.color = "#006600";
-        badge.style.borderColor = "#006600";
-        printBtn.style.display = "inline-block";
-      } else {
-        badge.textContent = "STATUS: NOT CLEARED - COMPLETE SCHOOL FEES AT BURSARY";
-        badge.style.background = "#fdecea";
-        badge.style.color = "#c0392b";
-        badge.style.borderColor = "#c0392b";
-        printBtn.style.display = "none";
+      if (badge && printBtn) {
+        if (fees.cleared) {
+          badge.textContent = "STATUS: CLEARED TO SIT FOR EXAMINATIONS";
+          badge.style.background = "#e8f5e9";
+          badge.style.color = "#006600";
+          badge.style.borderColor = "#006600";
+          printBtn.style.display = "inline-block";
+        } else {
+          badge.textContent = "STATUS: NOT CLEARED - COMPLETE SCHOOL FEES AT BURSARY";
+          badge.style.background = "#fdecea";
+          badge.style.color = "#c0392b";
+          badge.style.borderColor = "#c0392b";
+          printBtn.style.display = "none";
+        }
       }
 
       const tbody = document.getElementById("resultBody");
-      tbody.innerHTML = student.scores.map(sc =>
-        `<tr><td>${sc.subject}</td><td>${sc.ca1}</td><td>${sc.ca2}</td><td>${sc.exam}</td><td><strong>${sc.total}</strong></td><td><strong>${sc.grade}</strong></td></tr>`
-      ).join("");
+      if (tbody) {
+        tbody.innerHTML = (student.scores || []).map(sc =>
+          `<tr><td>${sc.subject}</td><td>${sc.ca1}</td><td>${sc.ca2}</td><td>${sc.exam}</td><td><strong>${sc.total}</strong></td><td><strong>${sc.grade}</strong></td></tr>`
+        ).join("");
+      }
 
       document.getElementById("loginCard").style.display = "none";
       document.getElementById("studentDashboard").style.display = "block";
@@ -129,7 +139,7 @@ async function loginStudent(event) {
       errorEl.textContent = "Invalid Admission Number or 8-Character Result PIN.";
     }
   } catch (err) {
-    errorEl.textContent = "Unable to load results database. Open via http://localhost:8000/portal.html";
+    errorEl.textContent = "Login Error: " + err.message;
   }
 }
 
