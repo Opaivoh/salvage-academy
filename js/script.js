@@ -87,6 +87,10 @@ async function loginStudent(event) {
       setTxt("profName", student.name.toUpperCase());
       setTxt("profClass", student.class);
       setTxt("profTerm", student.term);
+      setTxt("resReg", student.regNo);
+      setTxt("resName", student.name.toUpperCase());
+      setTxt("resClass", student.class);
+      setTxt("resTerm", student.term);
       setTxt("stuRemark", student.remark || "");
 
       const fees = student.fees || { expected: 0, paid: 0, balance: 0, cleared: false, receipts: [] };
@@ -148,4 +152,16 @@ function logoutStudent() {
   document.getElementById("loginCard").style.display = "block";
   document.getElementById("regNo").value = "";
   document.getElementById("pin").value = "";
+}
+
+function selectResultType(val) {
+  const sheet = document.getElementById("resultSheetWrap");
+  const title = document.getElementById("resultSheetTitle");
+  if (!sheet) return;
+  if (!val) {
+    sheet.style.display = "none";
+  } else {
+    title.textContent = val === "annual" ? "Annual / Sessional Examination Report Sheet" : "Terminal Examination Report Sheet";
+    sheet.style.display = "block";
+  }
 }
