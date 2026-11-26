@@ -84,6 +84,39 @@ async function loginStudent(event) {
       document.getElementById("profTerm").textContent = student.term;
       document.getElementById("stuRemark").textContent = student.remark;
 
+      const fees = student.fees || { expected: 0, paid: 0, balance: 0, cleared: false, receipts: [] };
+      const statusText = fees.cleared ? "CLEARED FOR EXAMS" : `NOT CLEARED (Balance: N${fees.balance.toLocaleString()})`;
+      const profStatusEl = document.getElementById("profStatus");
+      profStatusEl.textContent = statusText;
+      profStatusEl.style.color = fees.cleared ? "#006600" : "#c0392b";
+      profStatusEl.style.fontWeight = "bold";
+
+      // Populate Exam Clearance Card
+      document.getElementById("cardName").textContent = student.name.toUpperCase();
+      document.getElementById("cardReg").textContent = student.regNo;
+      document.getElementById("cardClass").textContent = student.class;
+      document.getElementById("cardTerm").textContent = student.term;
+      document.getElementById("cardExpected").textContent = "N" + fees.expected.toLocaleString();
+      document.getElementById("cardPaid").textContent = "N" + fees.paid.toLocaleString();
+      document.getElementById("cardBalance").textContent = "N" + fees.balance.toLocaleString();
+      document.getElementById("cardReceipts").textContent = fees.receipts.length ? fees.receipts.join(", ") : "No payment recorded yet";
+
+      const badge = document.getElementById("clearanceBadge");
+      const printBtn = document.getElementById("printExamBtn");
+      if (fees.cleared) {
+        badge.textContent = "STATUS: CLEARED TO SIT FOR EXAMINATIONS";
+        badge.style.background = "#e8f5e9";
+        badge.style.color = "#006600";
+        badge.style.borderColor = "#006600";
+        printBtn.style.display = "inline-block";
+      } else {
+        badge.textContent = "STATUS: NOT CLEARED - COMPLETE SCHOOL FEES AT BURSARY";
+        badge.style.background = "#fdecea";
+        badge.style.color = "#c0392b";
+        badge.style.borderColor = "#c0392b";
+        printBtn.style.display = "none";
+      }
+
       const tbody = document.getElementById("resultBody");
       tbody.innerHTML = student.scores.map(sc =>
         `<tr><td>${sc.subject}</td><td>${sc.ca1}</td><td>${sc.ca2}</td><td>${sc.exam}</td><td><strong>${sc.total}</strong></td><td><strong>${sc.grade}</strong></td></tr>`
