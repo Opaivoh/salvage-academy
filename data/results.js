@@ -7,9 +7,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -56,9 +56,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -105,9 +105,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -154,9 +154,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -203,9 +203,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -252,9 +252,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -301,9 +301,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -350,9 +350,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -399,9 +399,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -448,9 +448,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -497,9 +497,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -546,11 +546,13 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
-      "paid": 0,
+      "expected": 75000.0,
+      "paid": 75000.0,
       "balance": 0.0,
-      "cleared": false,
-      "receipts": []
+      "cleared": true,
+      "receipts": [
+        "RCT-20261126053818 (N75,000 on 2026-11-26 05:38:18.1440897)"
+      ]
     },
     "scores": [
       {
@@ -595,9 +597,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -644,9 +646,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -693,9 +695,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -742,9 +744,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -791,9 +793,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -840,9 +842,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
@@ -889,11 +891,13 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
-      "paid": 0,
+      "expected": 75000.0,
+      "paid": 75000.0,
       "balance": 0.0,
-      "cleared": false,
-      "receipts": []
+      "cleared": true,
+      "receipts": [
+        "RCT-20261126053745 (N75,000 on 2026-11-26 05:37:45.043394)"
+      ]
     },
     "scores": [
       {
@@ -938,9 +942,9 @@ window.RESULTS_DATA = [
     "term": "First Term 2026/2027",
     "remark": "",
     "fees": {
-      "expected": 0.0,
+      "expected": 75000.0,
       "paid": 0,
-      "balance": 0.0,
+      "balance": 75000.0,
       "cleared": false,
       "receipts": []
     },
