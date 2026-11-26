@@ -132,3 +132,17 @@ footer { background: #003366; color: #fff; text-align: center; padding: 1.5rem; 
 .job-submit-btn { display: block; width: 100%; margin-top: 15px; background-color: royalblue; color: whitesmoke; border: none; border-radius: 6px; padding: 12px 20px; font-size: 1rem; font-weight: bold; cursor: pointer; }
 .job-submit-btn:hover { background-color: #0056b3; }
 .job-submit-btn:active { background-color: palegoldenrod; color: midnightblue; }
+
+/* Modern Two-Tier School Header */
+.top-bar { background: #002244; color: #fff; font-size: 0.85rem; padding: 0.5rem 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.top-bar a { color: #e2e8f0; text-decoration: none; }
+.top-bar a:hover { color: #f4b400; }
+.top-left, .top-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.navbar { background: #ffffff !important; color: #003366 !important; border-bottom: 1px solid #e2e8f0; padding: 0.8rem 5%; }
+.logo { color: #003366 !important; }
+.motto { color: #2ecc71 !important; font-weight: bold; }
+.nav-links a { color: #333 !important; font-size: 0.92rem; text-transform: uppercase; }
+.nav-links a:hover { color: #2ecc71 !important; }
+.menu-toggle { border-color: #003366 !important; color: #003366 !important; }
+.result-cta { background: #38c172; color: #fff !important; padding: 0.85rem 1.4rem; border-radius: 4px; font-weight: bold; text-decoration: none; display: inline-block; }
+.result-cta:hover { background: #2d995b; color: #fff !important; }
