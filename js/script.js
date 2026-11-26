@@ -68,8 +68,7 @@ async function loginStudent(event) {
   const errorEl = document.getElementById("loginError");
 
   try {
-    const response = await fetch("data/results.json");
-    const students = await response.json();
+    const students = window.RESULTS_DATA || await (await fetch("data/results.json")).json();
     const student = students.find(s => s.regNo.toUpperCase() === regNo && s.pin.toUpperCase() === pin);
 
     if (student) {
