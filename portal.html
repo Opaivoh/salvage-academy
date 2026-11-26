@@ -70,16 +70,41 @@
 
       <div class="portal-layout">
         <!-- Left Sidebar -->
-        <aside class="portal-sidebar">
-          <div class="sidebar-header light">&#10004; PERSONAL SETUP</div>
-          <ul class="sidebar-links">
+                <aside class="portal-sidebar">
+          <div class="sidebar-header" onclick="toggleAccordion(this, 'menuPersonal')"><span>&#10004; PERSONAL SETUP</span><span class="arrow">&#9660;</span></div>
+          <ul class="sidebar-links" id="menuPersonal" style="display:none;">
             <li><a href="#" onclick="showPortalTab('tabProfile'); return false;">Main Menu / Profile</a></li>
             <li><a href="#" onclick="showPortalTab('tabProfile'); return false;">Personal Details</a></li>
             <li><a href="#" onclick="logoutStudent(); return false;" style="color:#c0392b;">Logout</a></li>
           </ul>
-          <div class="sidebar-header" onclick="showPortalTab('tabResult')">&#10004; TERMINAL RESULTS</div>
-          <div class="sidebar-header" onclick="showPortalTab('tabDownloads')">&#10004; DOWNLOADS</div>
-          <div class="sidebar-header" onclick="showPortalTab('tabPayments')">&#10004; FEES &amp; PAYMENTS</div>
+
+          <div class="sidebar-header" onclick="toggleAccordion(this, 'menuMain')"><span>&#10004; MAIN MENU</span><span class="arrow">&#9660;</span></div>
+          <ul class="sidebar-links" id="menuMain" style="display:none;">
+            <li><a href="admissions.html">Procedures for Registration</a></li>
+            <li><a href="#" onclick="showPortalTab('tabPayments'); return false;">Current Term Fees &amp; Charges</a></li>
+            <li><a href="#" onclick="showPortalTab('tabPayments'); return false;">First Installment Payment (50%)</a></li>
+            <li><a href="#" onclick="showPortalTab('tabPayments'); return false;">Full School Fees Payment</a></li>
+            <li><a href="academics.html">JSS / SSS Subject Curriculum</a></li>
+            <li><a href="#" onclick="showPortalTab('tabResult'); return false;">Print Terminal Results</a></li>
+            <li><a href="#" onclick="showPortalTab('tabExamCard'); return false;">Print Exam Clearance Card</a></li>
+            <li><a href="#" onclick="showPortalTab('tabPayments'); return false;">Payment Revalidation Section</a></li>
+            <li><a href="complaint-form.html" target="_blank">Download Complaint Form</a></li>
+          </ul>
+
+          <div class="sidebar-header" onclick="toggleAccordion(this, 'menuDownloads')"><span>&#10004; DOWNLOADS</span><span class="arrow">&#9660;</span></div>
+          <ul class="sidebar-links" id="menuDownloads" style="display:none;">
+            <li><a href="complaint-form.html" target="_blank">Complaint Form</a></li>
+            <li><a href="admission-form.html" target="_blank">Student Admission / Bio-Data Form</a></li>
+            <li><a href="#" onclick="showPortalTab('tabExamCard'); return false;">Examination Clearance Card</a></li>
+          </ul>
+
+          <div class="sidebar-header" onclick="toggleAccordion(this, 'menuFees')"><span>&#10004; OTHER FORMS &amp; PAYMENTS</span><span class="arrow">&#9660;</span></div>
+          <ul class="sidebar-links" id="menuFees" style="display:none;">
+            <li><a href="#" onclick="showPortalTab('tabPayments'); return false;">Other Payments (Transcript, ID Card, Uniform)</a></li>
+            <li><a href="#" onclick="showPortalTab('tabPayments'); return false;">Outstanding Payment</a></li>
+            <li><a href="contact.html">Change of Subject / Track Form (SSS)</a></li>
+            <li><a href="complaint-form.html" target="_blank">Download Official Complaint Form</a></li>
+          </ul>
         </aside>
 
         <!-- Right Content Panel -->
