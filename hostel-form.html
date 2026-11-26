@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hostel Application Form | SALVAGE ACADEMY JOOTAR</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 780px; margin: 20px auto; padding: 20px; border: 2px solid #006600; }
+    .header { text-align: center; border-bottom: 2px solid #006600; padding-bottom: 10px; margin-bottom: 20px; }
+    .header h1 { color: #006600; margin: 0; font-size: 1.5rem; }
+    h3 { background: #006600; color: #fff; padding: 5px 10px; font-size: 0.95rem; margin-top: 18px; }
+    .field { margin: 12px 0; font-size: 0.95rem; }
+    .line { display: inline-block; border-bottom: 1px solid #333; width: 62%; }
+    .print-bar { text-align: center; margin-bottom: 15px; }
+    .print-btn { background: #006600; color: #fff; border: none; padding: 8px 18px; cursor: pointer; border-radius: 4px; }
+    @media print { .print-bar { display: none; } body { border: none; margin: 0; } }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print / Save Hostel Form</button>
+    <a href="portal.html" style="margin-left: 15px;">&larr; Back to Student Portal</a>
+  </div>
+  <div class="header">
+    <h1>SALVAGE ACADEMY JOOTAR</h1>
+    <p><em>Motto: Wisdom, Honesty and Integrity</em> | Jootar, Ukum LGA, Benue State</p>
+    <h2>BOARDING HOUSE / HOSTEL ACCOMMODATION FORM</h2>
+  </div>
+
+  <h3>Section A: Student &amp; Hostel Details</h3>
+  <div class="field">Student Full Name: <span class="line"></span></div>
+  <div class="field">Admission / Reg No: <span class="line" style="width:35%"></span> Class: <span class="line" style="width:20%"></span></div>
+  <div class="field">Gender (Male / Female): <span class="line" style="width:25%"></span> Age: <span class="line" style="width:20%"></span></div>
+  <div class="field">Preferred Hostel / House: <span class="line" style="width:55%"></span></div>
+  <div class="field">Known Medical Conditions / Allergies: <span class="line" style="width:50%"></span></div>
+
+  <h3>Section B: Parent / Guardian Undertaking</h3>
+  <div class="field">Parent / Guardian Full Name: <span class="line"></span></div>
+  <div class="field">Phone / WhatsApp Number: <span class="line"></span></div>
+  <div class="field">Residential Address: <span class="line"></span></div>
+  <p style="font-size:0.88rem; margin-top:12px;">I agree to provide all required boarding provisions and ensure my child/ward abides by the boarding house rules of SALVAGE ACADEMY JOOTAR.</p>
+
+  <div class="field" style="margin-top:25px;">Parent Signature &amp; Date: <span class="line" style="width:55%"></span></div>
+  <div class="field">Boarding Master / Principal Approval: <span class="line" style="width:50%"></span></div>
+</body>
+</html>
