@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-      <header>
+  <header>
     <div class="top-bar">
       <div class="top-left">
         <span>&#9993; info@salvageacademyjootar.sch.ng</span>
@@ -36,57 +36,112 @@
     </nav>
   </header>
 
-  <section class="page-header">
-    <h1>Student Portal & Result Checker</h1>
-    <p>Enter your Admission Number and 8-Character OrsongoSRS Result PIN to check your report card.</p>
-  </section>
-
-  <section class="content-section">
+  <section class="content-section" style="max-width: 1100px;">
+    <!-- Login Form -->
     <div class="portal-box" id="loginCard">
-      <h2>Online Result Checker</h2>
-      <p style="font-size:0.88rem; color:#555; margin-bottom:1rem;"><em>Demo Login &rarr; Reg No: <strong>SAJ/2026/001</strong> | PIN: <strong>A8K9P2X4</strong></em></p>
+      <h2>Student Login Portal</h2>
+      <p style="font-size:0.88rem; color:#555; margin-bottom:1rem;">Enter your Admission Number and 8-Character Result PIN from your scratch card.</p>
       <form onsubmit="loginStudent(event)">
         <div class="form-group">
           <label for="regNo">Admission / Registration Number *</label>
-          <input type="text" id="regNo" required placeholder="e.g., SAJ/2026/001">
+          <input type="text" id="regNo" required placeholder="e.g., SAJ/2026/JSS1/019">
         </div>
         <div class="form-group">
           <label for="pin">8-Character Result PIN *</label>
           <input type="password" id="pin" maxlength="8" required placeholder="Enter 8-character PIN">
         </div>
-        <button type="submit" class="btn-submit" style="width:100%;">Check Terminal Result</button>
+        <button type="submit" class="btn-submit" style="width:100%;">Login to Student Portal</button>
         <p id="loginError" class="error-msg"></p>
       </form>
       <hr style="margin:1.5rem 0; border:none; border-top:1px solid #eee;">
-      <p style="font-size:0.88rem; text-align:center;">On campus Wi-Fi? <a href="http://192.168.1" target="_blank"><strong>Open Local School Server (:8088)</strong></a></p>
+      <p style="font-size:0.88rem; text-align:center;">On campus Wi-Fi? <a href="http://10.17.239" target="_blank"><strong>Open Local School Server (:8088)</strong></a></p>
     </div>
 
-    <div class="dashboard-box" id="studentDashboard">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-        <div>
-          <h2>Terminal Report Sheet</h2>
-          <p id="stuInfo"></p>
-        </div>
-        <div>
-          <button onclick="window.print()" class="btn" style="margin-top:0;">Print Result</button>
-          <button onclick="logoutStudent()" class="btn" style="margin-top:0; background:#777;">Logout</button>
-        </div>
+    <!-- Institutional Student Dashboard -->
+    <div id="studentDashboard" style="display:none;">
+      <div class="portal-status-bar">
+        <span id="statusStudent"></span>
+        <span id="statusLogin"></span>
+        <span id="statusTerm"></span>
       </div>
 
-      <table class="result-table">
-        <thead>
-          <tr>
-            <th>Subject</th>
-            <th>CA 1</th>
-            <th>CA 2</th>
-            <th>Exam</th>
-            <th>Total</th>
-            <th>Grade</th>
-          </tr>
-        </thead>
-        <tbody id="resultBody"></tbody>
-      </table>
-      <p style="margin-top:1rem;"><strong>Principal's Remark:</strong> <em id="stuRemark"></em></p>
+      <div class="portal-layout">
+        <!-- Left Sidebar -->
+        <aside class="portal-sidebar">
+          <div class="sidebar-header light">&#10004; PERSONAL SETUP</div>
+          <ul class="sidebar-links">
+            <li><a href="#" onclick="showPortalTab('tabProfile'); return false;">Main Menu / Profile</a></li>
+            <li><a href="#" onclick="showPortalTab('tabProfile'); return false;">Personal Details</a></li>
+            <li><a href="#" onclick="logoutStudent(); return false;" style="color:#c0392b;">Logout</a></li>
+          </ul>
+          <div class="sidebar-header" onclick="showPortalTab('tabResult')">&#10004; TERMINAL RESULTS</div>
+          <div class="sidebar-header" onclick="showPortalTab('tabDownloads')">&#10004; DOWNLOADS</div>
+          <div class="sidebar-header" onclick="showPortalTab('tabPayments')">&#10004; FEES &amp; PAYMENTS</div>
+        </aside>
+
+        <!-- Right Content Panel -->
+        <main class="portal-main">
+          <!-- Tab 1: Profile (Default View) -->
+          <div id="tabProfile" class="tab-panel active">
+            <h3>Main Menu &amp; Student Profile</h3>
+            <p style="font-size:0.9rem; margin-bottom:1rem;">Click on any section on the left-hand sidebar to view your terminal results, downloads, or fee status.</p>
+            <div class="profile-grid">
+              <table class="profile-table">
+                <tr><td class="lbl">Admission / Reg No</td><td id="profReg"></td></tr>
+                <tr><td class="lbl">Full-Name</td><td id="profName"></td></tr>
+                <tr><td class="lbl">School</td><td>SALVAGE ACADEMY JOOTAR</td></tr>
+                <tr><td class="lbl">Current Class</td><td id="profClass"></td></tr>
+                <tr><td class="lbl">Academic Session</td><td id="profTerm"></td></tr>
+                <tr><td class="lbl">Student Status</td><td>Active (Cleared)</td></tr>
+              </table>
+              <div class="passport-frame">
+                <strong>Passport</strong>
+                <img src="images/logo.png" alt="Student Passport">
+              </div>
+            </div>
+            <div style="margin-top:1.2rem;">
+              <button onclick="showPortalTab('tabResult')" class="btn" style="background:#006600; margin-top:0;">View Terminal Result Sheet &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Terminal Results -->
+          <div id="tabResult" class="tab-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <h3>Terminal Examination Report Sheet</h3>
+              <button onclick="window.print()" class="btn" style="background:#006600; margin-top:0; padding:0.5rem 1rem;">Print Report Card</button>
+            </div>
+            <table class="result-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>CA 1</th>
+                  <th>CA 2</th>
+                  <th>Exam</th>
+                  <th>Total</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody id="resultBody"></tbody>
+            </table>
+            <p style="margin-top:1rem;"><strong>Principal's Remark:</strong> <em id="stuRemark"></em></p>
+          </div>
+
+          <!-- Tab 3: Downloads -->
+          <div id="tabDownloads" class="tab-panel">
+            <h3>Academic Downloads</h3>
+            <ul class="styled-list">
+              <li><a href="admission-form.html" target="_blank">Student Admission / Bio-Data Form (Printable A4)</a></li>
+              <li><a href="academics.html">JSS &amp; SSS Subject Curriculum Guide</a></li>
+            </ul>
+          </div>
+
+          <!-- Tab 4: Fees & Payments -->
+          <div id="tabPayments" class="tab-panel">
+            <h3>School Fees &amp; Bursary Information</h3>
+            <p>For tuition fee receipts, PTA levies, and clearance verification, please visit the Bursary Department at SALVAGE ACADEMY JOOTAR or contact the school office on <strong>+234 816 318 3188</strong>.</p>
+          </div>
+        </main>
+      </div>
     </div>
   </section>
 

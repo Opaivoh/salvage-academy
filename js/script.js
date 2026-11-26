@@ -17,6 +17,11 @@ function submitAdmissionForm(event) {
   window.open(`https://wa.me{text}`, "_blank");
 }
 
+function showPortalTab(tabId) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById(tabId).classList.add("active");
+}
+
 async function loginStudent(event) {
   event.preventDefault();
   const regNo = document.getElementById("regNo").value.trim().toUpperCase();
@@ -29,8 +34,15 @@ async function loginStudent(event) {
     const student = students.find(s => s.regNo.toUpperCase() === regNo && s.pin.toUpperCase() === pin);
 
     if (student) {
-      document.getElementById("stuInfo").innerHTML =
-        `<strong>Name:</strong> ${student.name} | <strong>Reg No:</strong> ${student.regNo} | <strong>Class:</strong> ${student.class} | <strong>Term:</strong> ${student.term}`;
+      const now = new Date().toLocaleString("en-NG", { dateStyle: "full", timeStyle: "short" });
+      document.getElementById("statusStudent").textContent = `${student.name.toUpperCase()} (${student.regNo})`;
+      document.getElementById("statusLogin").textContent = `Last Login: ${now}`;
+      document.getElementById("statusTerm").textContent = `Term: ${student.term}`;
+
+      document.getElementById("profReg").textContent = student.regNo;
+      document.getElementById("profName").textContent = student.name.toUpperCase();
+      document.getElementById("profClass").textContent = student.class;
+      document.getElementById("profTerm").textContent = student.term;
       document.getElementById("stuRemark").textContent = student.remark;
 
       const tbody = document.getElementById("resultBody");
@@ -40,12 +52,13 @@ async function loginStudent(event) {
 
       document.getElementById("loginCard").style.display = "none";
       document.getElementById("studentDashboard").style.display = "block";
+      showPortalTab("tabProfile");
       errorEl.textContent = "";
     } else {
-      errorEl.textContent = "Invalid Admission Number or 8-Character Result PIN. Demo: SAJ/2026/001 | PIN: A8K9P2X4";
+      errorEl.textContent = "Invalid Admission Number or 8-Character Result PIN.";
     }
   } catch (err) {
-    errorEl.textContent = "Unable to load results database. If testing locally, open with VS Code Live Server or Python HTTP server.";
+    errorEl.textContent = "Unable to load results database. Open via http://localhost:8000/portal.html";
   }
 }
 
@@ -54,20 +67,4 @@ function logoutStudent() {
   document.getElementById("loginCard").style.display = "block";
   document.getElementById("regNo").value = "";
   document.getElementById("pin").value = "";
-}
-
-function submitJobApplication(event) {
-  event.preventDefault();
-  const fullName = document.getElementById("jobName").value.trim();
-  const email = document.getElementById("jobEmail").value.trim();
-  const position = document.getElementById("jobPosition").value;
-  const availability = document.querySelector('input[name="availability"]:checked')?.value || "Not specified";
-  const message = document.getElementById("jobMessage").value.trim();
-
-  document.getElementById("jobFeedback").textContent =
-    "Application prepared for " + fullName + ". Redirecting to school WhatsApp...";
-
-  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Job Application*%0AName: ${fullName}%0AEmail: ${email}%0APosition: ${position}%0AAvailability: ${availability}%0AMessage: ${message}`;
-  window.open(`https://wa.me{text}`, "_blank");
-  event.target.reset();
 }
