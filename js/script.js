@@ -135,7 +135,7 @@ async function loginStudent(event) {
         ).join("");
       }
 
-      document.getElementById("loginCard").style.display = "none";
+      document.getElementById("loginCard").style.display = "none"; const pb = document.getElementById("portalBanner"); if (pb) pb.style.display = "none";
       document.getElementById("studentDashboard").style.display = "block";
       showPortalTab("tabProfile");
       errorEl.textContent = "";
@@ -149,7 +149,7 @@ async function loginStudent(event) {
 
 function logoutStudent() {
   document.getElementById("studentDashboard").style.display = "none";
-  document.getElementById("loginCard").style.display = "block";
+  document.getElementById("loginCard").style.display = "block"; const pb = document.getElementById("portalBanner"); if (pb) pb.style.display = "block";
   document.getElementById("regNo").value = "";
   document.getElementById("pin").value = "";
 }
@@ -165,3 +165,14 @@ function selectResultType(val) {
     sheet.style.display = "block";
   }
 }
+
+let currentSlide = 0;
+function showSlide(index) {
+  const slides = document.querySelectorAll(".portal-slide");
+  const dots = document.querySelectorAll(".slider-dot");
+  if (!slides.length) return;
+  currentSlide = (index + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+  dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+}
+setInterval(() => showSlide(currentSlide + 1), 4500);

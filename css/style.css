@@ -175,3 +175,20 @@ footer { background: #003366; color: #fff; text-align: center; padding: 1.5rem; 
 .sidebar-header.light .arrow { background: #006600; color: #fff; }
 .status-logout { background: #006600; color: #fff; border: none; padding: 0.3rem 0.9rem; font-weight: bold; cursor: pointer; border-radius: 3px; font-size: 0.85rem; }
 .status-logout:hover { background: #004d00; }
+
+/* Institutional Portal Login Banner & Slider */
+.portal-banner-wrap { max-width: 960px; margin: 1.5rem auto 0 auto; border: 1px solid #ccc; border-radius: 5px; overflow: hidden; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.1); }
+.portal-subnav { background: #00b875; color: #fff; padding: 0.65rem 1.2rem; display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.9rem; font-weight: bold; }
+.portal-subnav a { color: #fff; text-decoration: none; padding-right: 0.8rem; border-right: 1px solid rgba(255,255,255,0.5); }
+.portal-subnav a:last-child { border-right: none; }
+.portal-subnav a:hover { text-decoration: underline; }
+.portal-slider { position: relative; height: 280px; background: linear-gradient(120deg, #e8f5e9 0%, #d0e8f2 100%); overflow: hidden; }
+.portal-slide { display: none; height: 100%; align-items: center; justify-content: space-between; padding: 1.5rem 6%; gap: 1.5rem; }
+.portal-slide.active { display: flex; }
+.slide-portrait { height: 230px; width: 190px; object-fit: cover; border-radius: 6px; border: 3px solid #006600; background: #fff; flex-shrink: 0; }
+.slide-text h2 { color: #004d00; font-size: 1.7rem; margin-bottom: 0.4rem; }
+.slide-text p { color: #003366; font-weight: bold; font-size: 1.05rem; margin: 0.2rem 0; }
+.slider-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.slider-dot { width: 12px; height: 12px; border-radius: 50%; background: #bbb; cursor: pointer; border: none; }
+.slider-dot.active { background: #00b875; }
+@media (max-width: 650px) { .portal-slider { height: auto; } .portal-slide { flex-direction: column; text-align: center; padding: 1.2rem; } .slide-portrait { height: 160px; width: 140px; } }
