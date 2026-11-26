@@ -9,7 +9,7 @@ cur.execute("SELECT CurrentSession, CurrentTerm, HeadTeacherRemarkDefault FROM S
 settings = cur.fetchone()
 session = settings["CurrentSession"] if settings else "2026/2027"
 term = settings["CurrentTerm"] if settings else "First Term"
-default_remark = settings["HeadTeacherRemarkDefault"] if settings else "Keep upholding Learning and Integrity."
+default_remark = settings["HeadTeacherRemarkDefault"] if settings else "Keep upholding Wisdom, Honesty and Integrity."
 
 cur.execute("SELECT MinScore, MaxScore, GradeLetter FROM GradingScales;")
 scales = cur.fetchall()
