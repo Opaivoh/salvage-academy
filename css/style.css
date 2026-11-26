@@ -168,3 +168,10 @@ footer { background: #003366; color: #fff; text-align: center; padding: 1.5rem; 
 .passport-frame img { width: 120px; height: 135px; object-fit: cover; border: 1px solid #ddd; margin-top: 0.4rem; background: #eee; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
+
+/* Exclusive Accordion Arrows & Top-Right Logout */
+.sidebar-header { display: flex; justify-content: space-between; align-items: center; }
+.sidebar-header .arrow { background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 3px; font-size: 0.75rem; }
+.sidebar-header.light .arrow { background: #006600; color: #fff; }
+.status-logout { background: #006600; color: #fff; border: none; padding: 0.3rem 0.9rem; font-weight: bold; cursor: pointer; border-radius: 3px; font-size: 0.85rem; }
+.status-logout:hover { background: #004d00; }

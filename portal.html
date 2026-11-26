@@ -60,9 +60,12 @@
     <!-- Institutional Student Dashboard -->
     <div id="studentDashboard" style="display:none;">
       <div class="portal-status-bar">
-        <span id="statusStudent"></span>
-        <span id="statusLogin"></span>
-        <span id="statusTerm"></span>
+        <div>
+          <span id="statusStudent"></span> &nbsp;|&nbsp;
+          <span id="statusLogin"></span> &nbsp;|&nbsp;
+          <span id="statusTerm"></span>
+        </div>
+        <button onclick="logoutStudent()" class="status-logout">Logout</button>
       </div>
 
       <div class="portal-layout">
