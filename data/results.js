@@ -57,10 +57,12 @@ window.RESULTS_DATA = [
     "remark": "",
     "fees": {
       "expected": 75000.0,
-      "paid": 0,
-      "balance": 75000.0,
-      "cleared": false,
-      "receipts": []
+      "paid": 75000.0,
+      "balance": 0.0,
+      "cleared": true,
+      "receipts": [
+        "MOB-331301 (N75,000 on 2026-11-28 14:13:21.8971398)"
+      ]
     },
     "scores": [
       {
@@ -498,10 +500,12 @@ window.RESULTS_DATA = [
     "remark": "",
     "fees": {
       "expected": 75000.0,
-      "paid": 0,
-      "balance": 75000.0,
+      "paid": 50000.0,
+      "balance": 25000.0,
       "cleared": false,
-      "receipts": []
+      "receipts": [
+        "MOB-373747 (N50,000 on 2026-11-28 14:13:21.9000271)"
+      ]
     },
     "scores": [
       {
