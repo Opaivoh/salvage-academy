@@ -1,0 +1,13 @@
+# Protect private Firebase admin keys and local SQLite DB
+serviceAccountKey.json
+*firebase-adminsdk*.json
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+serviceAccountKey.json
+*firebase-adminsdk*.json
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
