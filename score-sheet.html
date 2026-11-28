@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subject Score Sheet | SALVAGE ACADEMY JOOTAR</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 820px; margin: 15px auto; padding: 15px; }
+    .header { text-align: center; border-bottom: 2px solid #003366; padding-bottom: 8px; margin-bottom: 12px; }
+    .header h1 { color: #003366; margin: 0; font-size: 1.4rem; }
+    .meta { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid #333; padding: 6px 8px; text-align: left; }
+    th { background: #e8eef5; }
+    .print-bar { text-align: center; margin-bottom: 12px; }
+    .print-btn { background: #003366; color: #fff; border: none; padding: 8px 16px; cursor: pointer; border-radius: 4px; }
+    @media print { .print-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print Subject Score Sheet</button>
+    <a href="staff.html" style="margin-left: 15px;">&larr; Back to Staff Portal</a>
+  </div>
+  <div class="header">
+    <h1>SALVAGE ACADEMY JOOTAR</h1>
+    <p><em>Motto: Wisdom, Honesty and Integrity</em> | CONTINUOUS ASSESSMENT &amp; EXAM SCORE SHEET</p>
+  </div>
+  <div class="meta">
+    <span><strong>Class:</strong> ______________________</span>
+    <span><strong>Subject:</strong> ______________________</span>
+    <span><strong>Session / Term:</strong> ______________________</span>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%;">S/N</th>
+        <th style="width:24%;">Admission No</th>
+        <th style="width:34%;">Student Full Name</th>
+        <th style="width:9%;">CA 1 (20)</th>
+        <th style="width:9%;">CA 2 (20)</th>
+        <th style="width:9%;">Exam (60)</th>
+        <th style="width:9%;">Total (100)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <script>
+        for (let i = 1; i <= 25; i++) {
+          document.write(`<tr><td>${i}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`);
+        }
+      </script>
+    </tbody>
+  </table>
+  <p style="margin-top:15px; font-size:0.9rem;"><strong>Subject Teacher's Name &amp; Signature:</strong> ____________________________________ &nbsp;&nbsp; <strong>Date:</strong> ______________</p>
+</body>
+</html>
