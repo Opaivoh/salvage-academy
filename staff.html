@@ -6,63 +6,83 @@
   <title>Staff Portal | SALVAGE ACADEMY JOOTAR</title>
   <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .staff-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.2rem; border-bottom:2px solid #003366; padding-bottom:0.6rem; }
+    .staff-tab-btn { background:#e8eef5; color:#003366; border:none; padding:0.55rem 1rem; border-radius:4px; font-weight:bold; cursor:pointer; }
+    .staff-tab-btn.active { background:#003366; color:#fff; }
+    .staff-panel { display:none; }
+    .staff-panel.active { display:block; }
+    .score-input { width:58px; padding:4px; text-align:center; border:1px solid #bbb; border-radius:3px; }
+    @media print { .no-print, header, footer, .whatsapp-float { display:none !important; } }
+  </style>
 </head>
 <body>
   <header>
     <div class="top-bar">
-      <div class="top-left">
-        <span>&#9993; salvageacademyjootar@gmail.com</span>
-        <span>&#9742; <a href="tel:+2348163183188">+234 816 318 3188</a></span>
-      </div>
-      <div class="top-right">
-        <a href="portal.html">Student Login</a> |
-        <a href="staff.html">Staff Login</a>
-      </div>
+      <div class="top-left"><span>&#9993; salvageacademyjootar@gmail.com</span><span>&#9742; <a href="tel:+2348163183188">+234 816 318 3188</a></span></div>
+      <div class="top-right"><a href="portal.html">Student Login</a> | <a href="staff.html">Staff Login</a></div>
     </div>
     <nav class="navbar">
-      <div class="brand"><img src="images/logo.png" alt="Logo"><div class="logo">
-        SALVAGE ACADEMY JOOTAR
-        <span class="motto">Motto: Wisdom, Honesty and Integrity</span></div>
-      </div>
+      <div class="brand"><img src="images/logo.png" alt="Logo"><div class="logo">SALVAGE ACADEMY JOOTAR<span class="motto">Motto: Wisdom, Honesty and Integrity</span></div></div>
       <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="home.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="academics.html">Academics</a></li>
-        <li><a href="admissions.html">Admissions</a></li>
-        <li><a href="careers.html">Careers</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="home.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="academics.html">Academics</a></li>
+        <li><a href="admissions.html">Admissions</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
-
-  <section class="content-section" style="max-width: 960px;">
-    <h2>Staff &amp; Administration Portal</h2>
-    <p style="margin-bottom: 1.5rem;">Welcome to the <strong>SALVAGE ACADEMY JOOTAR</strong> Staff &amp; Teacher Resource Center. Access the local OrsongoSRS score entry server on campus or download official teaching templates below.</p>
-
-    <div class="grid-3">
-      <div class="card" style="border-top: 4px solid #003366;">
-        <h3>1. OrsongoSRS Local Server</h3>
-        <p style="font-size:0.9rem; margin-bottom:1rem;">Connected to school Wi-Fi / Hotspot? Open the local server to enter CA 1, CA 2, Exam scores, and Bursary fee payments.</p>
-        <a href="http://10.17.239.236:8088" target="_blank" class="btn" style="background:#003366; display:inline-block;">Open Campus Server (:8088) &rarr;</a>
+  <section class="content-section" style="max-width:1050px;">
+    <div id="staffLoginCard" class="login-box" style="max-width:440px; margin:1.5rem auto;">
+      <h2>Staff &amp; Teacher Login</h2>
+      <p style="font-size:0.9rem; margin-bottom:1rem;">Sign in with your Staff ID and Passkey to enter scores or view class broadsheets.</p>
+      <form onsubmit="loginStaff(event)">
+        <div class="form-group"><label for="staffId">Staff ID *</label><input type="text" id="staffId" autocapitalize="characters" required placeholder="e.g., STAFF01 or ADMIN"></div>
+        <div class="form-group"><label for="staffPass">Staff Passkey *</label><input type="password" id="staffPass" required placeholder="Enter staff passkey"></div>
+        <button type="submit" class="btn-submit" style="width:100%; background:#003366;">Login to Staff Workspace</button>
+        <p id="staffError" style="color:#c0392b; font-weight:bold; margin-top:0.7rem; display:none;"></p>
+      </form>
+    </div>
+    <div id="staffWorkspace" style="display:none;">
+      <div class="portal-status-bar no-print" style="background:#003366;">
+        <span>Logged in as: <strong id="loggedStaffLabel"></strong></span>
+        <button onclick="logoutStaff()" style="background:#c0392b; color:#fff; border:none; padding:0.35rem 0.8rem; border-radius:4px; cursor:pointer;">Logout</button>
       </div>
-
-      <div class="card" style="border-top: 4px solid #00b875;">
-        <h3>2. Printable CA Score Sheet</h3>
-        <p style="font-size:0.9rem; margin-bottom:1rem;">Working from home? Download and print a blank subject score broadsheet (CA1, CA2, Exam) for manual recording.</p>
-        <a href="score-sheet.html" target="_blank" class="btn" style="background:#00b875; display:inline-block;">Print Blank Score Sheet</a>
+      <div class="staff-tabs no-print">
+        <button class="staff-tab-btn active" onclick="openStaffTab('tabScoreEntry', this)">1. CA &amp; Exam Score Entry</button>
+        <button class="staff-tab-btn" onclick="openStaffTab('tabRoster', this)">2. Class Roster &amp; Fee Clearance</button>
+        <button class="staff-tab-btn" onclick="openStaffTab('tabServerTools', this)">3. Campus Server &amp; Printables</button>
       </div>
-
-      <div class="card" style="border-top: 4px solid #f4b400;">
-        <h3>3. ICT &amp; Exam Office Help</h3>
-        <p style="font-size:0.9rem; margin-bottom:1rem;">Need a student Result PIN reset, server IP update, or staff account assistance? Message the ICT Admin directly.</p>
-        <a href="https://wa.me." target="_blank" class="btn" style="background:#006600; display:inline-block;">Contact ICT Admin</a>
+      <div id="tabScoreEntry" class="staff-panel active">
+        <h3>Digital CA &amp; Exam Score Entry</h3>
+        <div class="no-print" style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:1rem; background:#f8fafc; padding:0.9rem; border:1px solid #cbd5e1; border-radius:5px;">
+          <div><label style="font-size:0.82rem; font-weight:bold; display:block;">Class *</label><select id="entryClassSelect" onchange="loadScoreEntryRows()" style="padding:0.45rem;"></select></div>
+          <div><label style="font-size:0.82rem; font-weight:bold; display:block;">Subject *</label><input type="text" id="entrySubject" placeholder="e.g., Mathematics" style="padding:0.45rem;"></div>
+          <div><label style="font-size:0.82rem; font-weight:bold; display:block;">Term *</label><select id="entryTerm" style="padding:0.45rem;"><option>First Term 2026/2027</option><option>Second Term 2026/2027</option><option>Third Term 2026/2027</option></select></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="result-table"><thead><tr><th>S/N</th><th>Admission No</th><th>Student Name</th><th>CA1 (20)</th><th>CA2 (20)</th><th>Exam (60)</th><th>Total</th><th>Grade</th></tr></thead><tbody id="scoreEntryBody"></tbody></table>
+        </div>
+        <div class="no-print" style="margin-top:1rem; display:flex; gap:0.7rem; flex-wrap:wrap;">
+          <button onclick="exportScoresCSV()" class="btn" style="background:#003366; margin-top:0;">Download CSV</button>
+          <button onclick="sendScoresWhatsApp()" class="btn" style="background:#00b875; margin-top:0;">Send Scores to Exam Office (WhatsApp)</button>
+          <button onclick="window.print()" class="btn" style="background:#555; margin-top:0;">Print Sheet</button>
+        </div>
+      </div>
+      <div id="tabRoster" class="staff-panel">
+        <h3>Class Roster &amp; Exam Fee Clearance</h3>
+        <div style="margin-bottom:1rem;"><label style="font-weight:bold;">Filter Class: </label><select id="rosterClassFilter" onchange="renderStaffRoster()" style="padding:0.45rem;"></select></div>
+        <div style="overflow-x:auto;"><table class="result-table"><thead><tr><th>S/N</th><th>Admission No</th><th>Full Name</th><th>Class</th><th>Average</th><th>Balance</th><th>Clearance</th></tr></thead><tbody id="staffRosterBody"></tbody></table></div>
+      </div>
+      <div id="tabServerTools" class="staff-panel">
+        <h3>Campus Server &amp; Printable Templates</h3>
+        <div class="grid-3">
+          <div class="card"><h4>OrsongoSRS Local Server</h4><p>Open local server on school Wi-Fi/Hotspot.</p><a href="http://10.17.239.236:8088" target="_blank" class="btn" style="background:#003366; display:inline-block;">Open Server (:8088)</a></div>
+          <div class="card"><h4>Blank Score Sheet</h4><p>Print a 25-row manual score sheet.</p><a href="score-sheet.html" target="_blank" class="btn" style="background:#00b875; display:inline-block;">Open Blank Sheet</a></div>
+          <div class="card"><h4>ICT Support</h4><p>Request PIN resets or server help.</p><a href="https://wa.me" target="_blank" class="btn" style="background:#006600; display:inline-block;">Message ICT Admin</a></div>
+        </div>
       </div>
     </div>
   </section>
-
   <footer><p>&copy; 2026 SALVAGE ACADEMY JOOTAR | Motto: Wisdom, Honesty and Integrity</p></footer>
-  <script src="js/script.js"></script>
-  <a href="https://wa.me" class="whatsapp-float" target="_blank">Chat on WhatsApp</a>
-</body>
-</html>
+  <script src="data/results.js"></script><script src="js/script.js"></script><script src="js/staff.js"></script>
+</body></html>
