@@ -176618,3 +176618,75 @@ async function submitSubjectRegWhatsApp() {
     alert("Network error submitting online. Please check your internet connection and try again.");
   }
 }
+function toggleMenu() {
+  const nav = document.getElementById("navLinks");
+  if (nav) {
+    nav.classList.toggle("active");
+    nav.classList.toggle("show");
+  }
+}
+
+async function submitAdmissionForm(e) {
+  e.preventDefault();
+  const f = e.target;
+  const inputs = f.querySelectorAll("input, select, textarea");
+  const vals = [...inputs].map(el => (el.previousElementSibling ? el.previousElementSibling.textContent.replace("*","").trim() : el.name || el.id) + ": " + el.value.trim()).filter(v => !v.endsWith(": "));
+  const nameVal = inputs[0] ? inputs[0].value.trim() : "Prospective Student";
+  const classVal = f.querySelector("select") ? f.querySelector("select").value : "New Admission";
+  try {
+    await postToSchoolSheet({
+      formType: "New Admission Application",
+      regNo: "PROSPECTIVE",
+      studentName: nameVal,
+      studentClass: classVal,
+      details: vals.join(" | "),
+      contact: vals.find(v => v.toLowerCase().includes("phone") || v.toLowerCase().includes("email")) || "Web Form"
+    });
+    alert("Admission Inquiry Submitted! Your details have been received by SALVAGE ACADEMY JOOTAR Admissions Office.");
+    f.reset();
+  } catch (err) {
+    alert("Network error submitting form. Please check your internet connection.");
+  }
+}
+
+async function submitContactForm(e) {
+  e.preventDefault();
+  const f = e.target;
+  const inputs = f.querySelectorAll("input, textarea");
+  const vals = [...inputs].map(el => el.value.trim()).filter(Boolean);
+  try {
+    await postToSchoolSheet({
+      formType: "Contact / Parent Inquiry",
+      regNo: "VISITOR",
+      studentName: vals[0] || "Website Visitor",
+      studentClass: "General Inquiry",
+      details: vals.join(" | "),
+      contact: vals[1] || "Web Contact"
+    });
+    alert("Message Sent! Thank you for contacting SALVAGE ACADEMY JOOTAR. We will respond shortly.");
+    f.reset();
+  } catch (err) {
+    alert("Network error sending message. Please check your internet connection.");
+  }
+}
+
+async function submitCareerForm(e) {
+  e.preventDefault();
+  const f = e.target;
+  const inputs = f.querySelectorAll("input, select, textarea");
+  const vals = [...inputs].map(el => el.value.trim()).filter(Boolean);
+  try {
+    await postToSchoolSheet({
+      formType: "Staff Job Application",
+      regNo: "APPLICANT",
+      studentName: vals[0] || "Job Applicant",
+      studentClass: vals[2] || "Teaching / Admin",
+      details: vals.join(" | "),
+      contact: vals[1] || "Career Form"
+    });
+    alert("Application Received! Your job application has been submitted to SALVAGE ACADEMY JOOTAR Management.");
+    f.reset();
+  } catch (err) {
+    alert("Network error submitting application. Please check your internet connection.");
+  }
+}

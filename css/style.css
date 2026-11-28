@@ -241,3 +241,11 @@ footer { background: #003366; color: #fff; text-align: center; padding: 1.5rem; 
     print-color-adjust: exact;
   }
 }
+
+/* Guaranteed Mobile Hamburger Menu Toggle */
+@media (max-width: 768px) {
+  .menu-toggle { display: block !important; background: none; border: none; color: #fff; font-size: 1.7rem; cursor: pointer; }
+  .nav-links { display: none; flex-direction: column; width: 100%; background: #002244; padding: 0.6rem 0; margin-top: 0.5rem; }
+  .nav-links.active, .nav-links.show { display: flex !important; }
+  .nav-links li { width: 100%; text-align: left; padding: 0.45rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+}
