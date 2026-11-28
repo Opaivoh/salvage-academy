@@ -224,56 +224,30 @@ function submitBankTransferProof(e) {
   window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
 }
 
-const GOOGLE_SHEET_URL = "https:" + "//://google.com";
-
-async function postToSchoolSheet(payload) {
-  await fetch(GOOGLE_SHEET_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload)
-  });
+const GOOGLE_SHEET_URL = "https://google.com";
+async function postToSchoolSheet(p) {
+  await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p) });
 }
-
 async function submitSubjectRegWhatsApp() {
   if (!currentLoggedStudent) return;
-  const checked = [...document.querySelectorAll(".subj-chk:checked")];
-  if (!checked.length) { alert("Please select at least one subject."); return; }
-  const subjList = checked.map((c, i) => `${i + 1}. [${c.dataset.code}] ${c.dataset.title}`).join("; ");
-  await postToSchoolSheet({
-    formType: "Subject Registration",
-    regNo: currentLoggedStudent.regNo,
-    studentName: currentLoggedStudent.name,
-    studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`,
-    details: `Total: ${checked.length} Subjects -> ${subjList}`,
-    contact: "Student Portal"
-  });
-  alert("Success! Subject registration submitted to Academic Office database and email.");
+  const chk = [...document.querySelectorAll(".subj-chk:checked")];
+  if (!chk.length) { alert("Select at least one subject."); return; }
+  const list = chk.map((c, i) => `${i + 1}. [${c.dataset.code}] ${c.dataset.title}`).join("; ");
+  await postToSchoolSheet({ formType: "Subject Registration", regNo: currentLoggedStudent.regNo, studentName: currentLoggedStudent.name, studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`, details: `${chk.length} Subjects: ${list}`, contact: "Student Portal" });
+  alert("Success! Subject registration submitted to Academic Office.");
 }
-
 async function submitBankTransferProof(e) {
   e.preventDefault();
   if (!currentLoggedStudent) return;
-  const planLabel = document.getElementById("payPlan").options[document.getElementById("payPlan").selectedIndex].text;
+  const plan = document.getElementById("payPlan").options[document.getElementById("payPlan").selectedIndex].text;
   const amt = Number(document.getElementById("payAmount").value).toLocaleString();
   const sender = document.getElementById("depositorName").value.trim();
-  const ref = document.getElementById("bankRef").value.trim() || "Not provided";
-  await postToSchoolSheet({
-    formType: "School Fees Transfer Proof",
-    regNo: currentLoggedStudent.regNo,
-    studentName: currentLoggedStudent.name,
-    studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`,
-    details: `${planLabel} | Paid: NGN ${amt} into UBA 2087885554 | Sender: ${sender} | Ref: ${ref}`,
-    contact: sender
-  });
-  alert("Payment Proof Submitted! Sent directly to Bursary Spreadsheet and Email.");
+  const ref = document.getElementById("bankRef").value.trim() || "None";
+  await postToSchoolSheet({ formType: "Fees Transfer Proof", regNo: currentLoggedStudent.regNo, studentName: currentLoggedStudent.name, studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`, details: `${plan} | NGN ${amt} to UBA 2087885554 | Sender: ${sender} | Ref: ${ref}`, contact: sender });
+  alert("Payment Proof Submitted to Bursary!");
   e.target.reset();
 }
-
 function toggleMenu() {
   const nav = document.getElementById("navLinks");
-  if (nav) {
-    nav.classList.toggle("active");
-    nav.classList.toggle("show");
-  }
+  if (nav) { nav.classList.toggle("active"); nav.classList.toggle("show"); }
 }
