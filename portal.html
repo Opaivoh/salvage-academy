@@ -161,7 +161,7 @@
             <div id="resultSheetWrap" style="display:none; margin-top:1.5rem; border-top: 2px solid #006600; padding-top: 1rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
                 <h3 id="resultSheetTitle" style="border:none; margin:0;">Terminal Examination Report Sheet</h3>
-                <button onclick="window.print()" class="btn" style="background:#006600; margin-top:0; padding:0.5rem 1rem;">Print Report Card</button>
+                <button onclick="printPortalSlip('printing-report')" class="btn no-print" style="background:#006600; margin-top:0; padding:0.5rem 1rem;">Print Report Card</button>
               </div>
               <div class="profile-grid" style="margin-bottom:1rem;">
                 <table class="profile-table">
@@ -194,7 +194,7 @@
           <div id="tabExamCard" class="tab-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
               <h3>Terminal Examination Clearance Card</h3>
-              <button id="printExamBtn" onclick="window.print()" class="btn" style="background:#006600; margin-top:0; padding:0.5rem 1rem;">Print Exam Card</button>
+              <button id="printExamBtn" onclick="printPortalSlip('printing-exam')" class="btn" style="background:#006600; margin-top:0; padding:0.5rem 1rem;">Print Exam Card</button>
             </div>
             <div style="border: 2px solid #006600; padding: 1.2rem; margin-top: 1rem; border-radius: 5px; background: #fcfffc;">
               <div style="text-align:center; border-bottom:1px solid #ccc; padding-bottom:0.6rem; margin-bottom:1rem;">

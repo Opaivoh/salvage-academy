@@ -212,3 +212,32 @@ footer { background: #003366; color: #fff; text-align: center; padding: 1.5rem; 
 /* Anchor slider images to top edge so head and roof stay visible */
 .portal-slider { height: 380px; }
 .slide-portrait { object-position: top center; }
+
+/* Clean A4 Print-Only Styling for Report Card & Exam Clearance Card */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  header, footer, .whatsapp-float, .portal-status-bar, .portal-sidebar, .no-print, #printExamBtn, button.btn {
+    display: none !important;
+  }
+  .content-section { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  .portal-layout { display: block !important; }
+  .portal-main { border: none !important; padding: 0 !important; box-shadow: none !important; }
+  body.printing-report #tabExamCard,
+  body.printing-report #tabResult > h3,
+  body.printing-report #tabResult > .profile-grid,
+  body.printing-report #tabResult > div:nth-of-type(2) {
+    display: none !important;
+  }
+  body.printing-report #resultSheetWrap {
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  body.printing-exam #tabResult {
+    display: none !important;
+  }
+  .profile-table td.lbl, .result-table th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

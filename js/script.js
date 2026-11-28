@@ -185,3 +185,10 @@ function showSlide(index) {
   dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
 }
 setInterval(() => showSlide(currentSlide + 1), 4500);
+
+function printPortalSlip(mode) {
+  document.body.classList.remove("printing-report", "printing-exam");
+  document.body.classList.add(mode);
+  window.print();
+  setTimeout(() => document.body.classList.remove("printing-report", "printing-exam"), 500);
+}
