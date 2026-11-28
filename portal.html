@@ -43,11 +43,11 @@
       <form onsubmit="loginStudent(event)">
         <div class="form-group">
           <label for="regNo">Admission / Registration Number *</label>
-          <input type="text" id="regNo" required placeholder="e.g., SAJ/2026/JSS1/012">
+          <input type="text" id="regNo" autocapitalize="characters" autocorrect="off" spellcheck="false" required placeholder="e.g., SAJ/2026/JSS1/012">
         </div>
         <div class="form-group">
           <label for="pin">8-Character Result PIN *</label>
-          <input type="password" id="pin" maxlength="8" required placeholder="Enter 8-character PIN">
+          <input type="text" id="pin" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="8" required placeholder="Enter 8-character PIN">
         </div>
         <button type="submit" class="btn-submit" style="width:100%;">Login to Student Portal</button>
         <p id="loginError" class="error-msg"></p>

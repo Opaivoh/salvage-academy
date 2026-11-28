@@ -62,18 +62,19 @@ function toggleAccordion(headerEl, listId) {
 
 async function loginStudent(event) {
   event.preventDefault();
-  const regNo = document.getElementById("regNo").value.trim().toUpperCase();
-  const pin = document.getElementById("pin").value.trim().toUpperCase();
+  const clean = str => (str || "").replace(/\s+/g, "").toUpperCase();
+  const regNo = clean(document.getElementById("regNo").value);
+  const pin = clean(document.getElementById("pin").value);
   const errorEl = document.getElementById("loginError");
 
   try {
     let students = window.RESULTS_DATA;
-    if (!students) {
-      const response = await fetch("data/results.json");
+    if (!students || !students.length) {
+      const response = await fetch("data/results.json?v=" + Date.now());
       students = await response.json();
     }
 
-    const student = students.find(s => s.regNo.toUpperCase() === regNo && s.pin.toUpperCase() === pin);
+    const student = students.find(s => clean(s.regNo) === regNo && clean(s.pin) === pin);
 
     if (student) {
       const now = new Date().toLocaleString("en-NG", { dateStyle: "full", timeStyle: "short" });
