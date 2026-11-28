@@ -1,4 +1,4 @@
-import sqlite3, json, os, hashlib, csv
+import sqlite3, json, os, hashlib, csv, shutil
 
 db_path = r"C:\Program Files (x86)\OrsongoSRS Legacy\Database\school_results.db"
 conn = sqlite3.connect(db_path)
@@ -32,7 +32,7 @@ for fs in cur.fetchall():
     fee_map[fs["ClassName"]] = to_num(fs["TuitionAmount"]) + to_num(fs["OtherLevies"])
 
 cur.execute("""
-    SELECT s.Id, s.AdmissionNo, s.FullName, c.ClassName
+    SELECT s.Id, s.AdmissionNo, s.FullName, s.PhotoPath, c.ClassName
     FROM Students s
     LEFT JOIN Classes c ON s.SchoolClassId = c.Id
 """)
@@ -80,10 +80,21 @@ for stu in students:
 
     pin = hashlib.sha256(f"{stu['AdmissionNo']}-{session}-{term}".encode()).hexdigest()[:8].upper()
 
+    os.makedirs("images/passports", exist_ok=True)
+    web_photo = "images/logo.png"
+    raw_photo = (stu["PhotoPath"] or "").strip()
+    if raw_photo and os.path.exists(raw_photo):
+        ext = os.path.splitext(raw_photo)[1] or ".jpg"
+        safe_name = stu["AdmissionNo"].replace("/", "_") + ext
+        dest = os.path.join("images", "passports", safe_name)
+        shutil.copy2(raw_photo, dest)
+        web_photo = f"images/passports/{safe_name}"
+
     exported.append({
         "regNo": stu["AdmissionNo"],
         "pin": pin,
         "name": stu["FullName"],
+        "photo": web_photo,
         "class": cls_name,
         "term": f"{term} {session}",
         "remark": remark,

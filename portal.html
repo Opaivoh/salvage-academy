@@ -121,7 +121,7 @@
               </table>
               <div class="passport-frame">
                 <strong>Passport</strong>
-                <img src="images/logo.png" alt="Student Passport">
+                <img id="profPhoto" src="images/logo.png" onerror="this.src='images/logo.png'" alt="Student Passport">
               </div>
             </div>
             <div style="margin-top:1.2rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
@@ -142,7 +142,7 @@
               </table>
               <div class="passport-frame">
                 <strong>Passport</strong>
-                <img src="images/logo.png" alt="Student Passport">
+                <img id="resMenuPhoto" src="images/logo.png" onerror="this.src='images/logo.png'" alt="Student Passport">
               </div>
             </div>
 
@@ -159,9 +159,20 @@
             </div>
 
             <div id="resultSheetWrap" style="display:none; margin-top:1.5rem; border-top: 2px solid #006600; padding-top: 1rem;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
                 <h3 id="resultSheetTitle" style="border:none; margin:0;">Terminal Examination Report Sheet</h3>
                 <button onclick="window.print()" class="btn" style="background:#006600; margin-top:0; padding:0.5rem 1rem;">Print Report Card</button>
+              </div>
+              <div class="profile-grid" style="margin-bottom:1rem;">
+                <table class="profile-table">
+                  <tr><td class="lbl">Student Name</td><td id="sheetName"></td></tr>
+                  <tr><td class="lbl">Admission No</td><td id="sheetReg"></td></tr>
+                  <tr><td class="lbl">Class / Term</td><td id="sheetClassTerm"></td></tr>
+                </table>
+                <div class="passport-frame">
+                  <strong>Passport</strong>
+                  <img id="sheetPhoto" src="images/logo.png" onerror="this.src='images/logo.png'" alt="Student Passport">
+                </div>
               </div>
               <table class="result-table">
                 <thead>
@@ -182,16 +193,22 @@
                 <strong style="color:#003366; font-size:1.15rem;">SALVAGE ACADEMY JOOTAR</strong><br>
                 <span style="font-size:0.85rem;">Official Examination Hall Entry &amp; Bursary Clearance Slip</span>
               </div>
-              <table class="profile-table">
-                <tr><td class="lbl">Student Name</td><td id="cardName"></td></tr>
-                <tr><td class="lbl">Admission No</td><td id="cardReg"></td></tr>
-                <tr><td class="lbl">Class</td><td id="cardClass"></td></tr>
-                <tr><td class="lbl">Session / Term</td><td id="cardTerm"></td></tr>
-                <tr><td class="lbl">Total Term Fee</td><td id="cardExpected"></td></tr>
-                <tr><td class="lbl">Total Amount Paid</td><td id="cardPaid"></td></tr>
-                <tr><td class="lbl">Outstanding Balance</td><td id="cardBalance"></td></tr>
-                <tr><td class="lbl">Receipt Reference(s)</td><td id="cardReceipts"></td></tr>
-              </table>
+              <div class="profile-grid">
+                <table class="profile-table">
+                  <tr><td class="lbl">Student Name</td><td id="cardName"></td></tr>
+                  <tr><td class="lbl">Admission No</td><td id="cardReg"></td></tr>
+                  <tr><td class="lbl">Class</td><td id="cardClass"></td></tr>
+                  <tr><td class="lbl">Session / Term</td><td id="cardTerm"></td></tr>
+                  <tr><td class="lbl">Total Term Fee</td><td id="cardExpected"></td></tr>
+                  <tr><td class="lbl">Total Amount Paid</td><td id="cardPaid"></td></tr>
+                  <tr><td class="lbl">Outstanding Balance</td><td id="cardBalance"></td></tr>
+                  <tr><td class="lbl">Receipt Reference(s)</td><td id="cardReceipts"></td></tr>
+                </table>
+                <div class="passport-frame">
+                  <strong>Passport</strong>
+                  <img id="cardPhoto" src="images/logo.png" onerror="this.src='images/logo.png'" alt="Student Passport">
+                </div>
+              </div>
               <div id="clearanceBadge" style="margin-top:1rem; padding:0.8rem; border:2px solid #006600; text-align:center; font-weight:bold; border-radius:4px;"></div>
             </div>
           </div>

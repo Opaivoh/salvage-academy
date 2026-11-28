@@ -93,6 +93,14 @@ async function loginStudent(event) {
       setTxt("resClass", student.class);
       setTxt("resTerm", student.term);
       setTxt("stuRemark", student.remark || "");
+      setTxt("sheetName", student.name.toUpperCase());
+      setTxt("sheetReg", student.regNo);
+      setTxt("sheetClassTerm", `${student.class} — ${student.term}`);
+      const photoUrl = student.photo || "images/logo.png";
+      ["profPhoto", "resMenuPhoto", "sheetPhoto", "cardPhoto"].forEach(pid => {
+        const img = document.getElementById(pid);
+        if (img) img.src = photoUrl;
+      });
 
       const fees = student.fees || { expected: 0, paid: 0, balance: 0, cleared: false, receipts: [] };
       const profStatusEl = document.getElementById("profStatus");
