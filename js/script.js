@@ -226,7 +226,7 @@ function submitBankTransferProof(e) {
 
 const GOOGLE_SHEET_URL = "https://google.com";
 async function postToSchoolSheet(p) {
-  await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p) });
+  await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(p) });
 }
 async function submitSubjectRegWhatsApp() {
   if (!currentLoggedStudent) return;
