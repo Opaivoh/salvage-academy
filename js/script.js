@@ -192,3 +192,34 @@ function printPortalSlip(mode) {
   window.print();
   setTimeout(() => document.body.classList.remove("printing-report", "printing-exam"), 500);
 }
+
+function copySchoolAccount() {
+  const acct = "2087885554";
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(acct);
+  }
+  const st = document.getElementById("copyAcctStatus");
+  if (st) st.textContent = "Account number 2087885554 (UBA) copied! Paste in your bank app.";
+}
+
+function submitBankTransferProof(e) {
+  e.preventDefault();
+  if (!currentLoggedStudent) return;
+  const planLabel = document.getElementById("payPlan").options[document.getElementById("payPlan").selectedIndex].text;
+  const amt = Number(document.getElementById("payAmount").value).toLocaleString();
+  const sender = document.getElementById("depositorName").value.trim();
+  const ref = document.getElementById("bankRef").value.trim() || "Not provided";
+  const msg =
+    "SALVAGE ACADEMY JOOTAR - SCHOOL FEES TRANSFER PROOF\n" +
+    "----------------------------------------\n" +
+    `Student Name: ${currentLoggedStudent.name}\n` +
+    `Admission No: ${currentLoggedStudent.regNo}\n` +
+    `Class / Term: ${currentLoggedStudent.class} (${currentLoggedStudent.term})\n` +
+    `Payment For: ${planLabel}\n` +
+    `Amount Paid: NGN ${amt}\n` +
+    `Paid Into: UBA - 2087885554 (ORSONGO PAUL AONDOLUMUN)\n` +
+    `Depositor Name: ${sender}\n` +
+    `Reference / Time: ${ref}\n\n` +
+    "Please confirm payment and update Exam Clearance in OrsongoSRS.";
+  window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
+}

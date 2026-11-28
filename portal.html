@@ -232,9 +232,50 @@
           </div>
 
           <div id="tabPayments" class="tab-panel">
-            <h3>School Fees, Installments &amp; Payment Revalidation</h3>
-            <p style="margin-bottom:0.8rem;">View your current fee balance and receipt history under <strong>Print Exam Clearance Card</strong>. Parents may pay tuition fees in full or in an approved 50% first installment through the Bursary Office at SALVAGE ACADEMY JOOTAR.</p>
-            <p>To revalidate a bank transfer receipt or pay for uniforms, ID card, or transcript, contact the Bursary Desk on <strong>+234 816 318 3188</strong> or via WhatsApp.</p>
+            <h3>School Fees &amp; Bursary Bank Transfer</h3>
+            <p style="font-size:0.92rem; margin-bottom:1rem;">Pay tuition fees via Mobile Bank Transfer, USSD, or POS into the official Bursary Account below, then submit your payment details to WhatsApp for immediate OrsongoSRS receipting.</p>
+
+            <div style="background:#eef6ff; border:2px solid #003366; padding:1rem; border-radius:6px; margin-bottom:1.2rem;">
+              <div style="font-size:0.85rem; color:#003366; font-weight:bold; text-transform:uppercase;">Official Bursary Bank Account</div>
+              <p style="margin:0.4rem 0; font-size:1.05rem;"><strong>Bank Name:</strong> United Bank for Africa (UBA)</p>
+              <p style="margin:0.4rem 0; font-size:1.15rem;"><strong>Account Number:</strong> <span id="schoolAcctNo" style="color:#d60000; font-weight:bold; letter-spacing:1px;">2087885554</span>
+                <button type="button" onclick="copySchoolAccount()" style="margin-left:8px; background:#003366; color:#fff; border:none; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">Copy Account No</button>
+              </p>
+              <p style="margin:0.4rem 0; font-size:1rem;"><strong>Account Name:</strong> ORSONGO PAUL AONDOLUMUN</p>
+              <p id="copyAcctStatus" style="margin:0.3rem 0 0 0; font-size:0.82rem; color:#006600; font-weight:bold;"></p>
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:0.9rem; border-radius:5px; margin-bottom:1rem;">
+              <p style="margin:0.2rem 0;"><strong>Student:</strong> <span id="payStuName"></span> (<span id="payStuReg"></span>)</p>
+              <p style="margin:0.2rem 0;"><strong>Class / Term:</strong> <span id="payStuClass"></span></p>
+              <p style="margin:0.2rem 0;"><strong>Current Outstanding Balance:</strong> <span id="payStuBalance" style="color:#c0392b; font-weight:bold;"></span></p>
+            </div>
+
+            <form onsubmit="submitBankTransferProof(event)" style="max-width:480px;">
+              <div class="form-group">
+                <label for="payPlan">Purpose of Payment *</label>
+                <select id="payPlan" onchange="updatePayAmount()" style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+                  <option value="balance">Full Outstanding School Fees Balance</option>
+                  <option value="half">First Installment (50% of Term Fee)</option>
+                  <option value="uniform">School Uniform &amp; Sportswear (&#8358;15,000)</option>
+                  <option value="id_dossier">Student ID Card &amp; Dossier (&#8358;3,000)</option>
+                  <option value="custom">Other / Custom Amount</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="payAmount">Amount Transferred (&#8358; NGN) *</label>
+                <input type="number" id="payAmount" min="500" required placeholder="Enter exact amount paid">
+              </div>
+              <div class="form-group">
+                <label for="depositorName">Depositor / Sender Name *</label>
+                <input type="text" id="depositorName" required placeholder="Name on bank alert / POS slip">
+              </div>
+              <div class="form-group">
+                <label for="bankRef">Bank Session ID / POS Reference (Optional)</label>
+                <input type="text" id="bankRef" placeholder="e.g., UBA transfer reference or date/time">
+              </div>
+              <button type="submit" class="btn-submit" style="width:100%; background:#00b875;">Send Payment Proof to Bursary on WhatsApp &rarr;</button>
+            </form>
           </div>
 
           <div id="tabProcedures" class="tab-panel">
