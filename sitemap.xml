@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org">
+  <url><loc>https://github.io</loc><priority>1.0</priority></url>
+  <url><loc>https://github.iohome.html</loc><priority>0.9</priority></url>
+  <url><loc>https://github.ioabout.html</loc><priority>0.8</priority></url>
+  <url><loc>https://github.ioacademics.html</loc><priority>0.8</priority></url>
+  <url><loc>https://github.ioadmissions.html</loc><priority>0.8</priority></url>
+  <url><loc>https://github.iocareers.html</loc><priority>0.7</priority></url>
+  <url><loc>https://github.iocontact.html</loc><priority>0.8</priority></url>
+  <url><loc>https://github.ioportal.html</loc><priority>0.9</priority></url>
+</urlset>
