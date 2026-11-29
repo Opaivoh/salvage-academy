@@ -10,8 +10,7 @@ async function sendOwnerEmailAlert(subject, fields) {
       });
       window.emailjs.init("qzoyw_sx3wPh2zDsl");
     }
-    const details = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("
-");
+    const details = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join(String.fromCharCode(10));
     await window.emailjs.send("service_woczrib", "template_z2fd8k7", {
       subject: subject,
       reply_to: fields.email || fields.Email || "salvageacademyjootar@gmail.com",
@@ -252,7 +251,7 @@ async function loginStudent(event) {
 
         tbody.innerHTML = scores.map(sc =>
           `<tr><td>${sc.subject}</td><td>${sc.ca1}</td><td>${sc.ca2}</td><td>${sc.exam}</td><td><strong>${sc.total}</strong></td><td><strong>${sc.grade}</strong></td></tr>`
-        ).join("") +
+        ).join(String.fromCharCode(10)) +
         `<tr style="background:#f0f6ff;font-weight:bold;"><td colspan="4" style="text-align:right;">GRAND TOTAL / TERM AVERAGE:</td><td>${grandTotal}</td><td>${termAvg}%</td></tr>`;
 
         const sheetWrap = document.getElementById("resultSheetWrap");
@@ -396,7 +395,7 @@ async function loadLivePublicFeeds() {
         host.insertBefore(box, host.firstChild);
       }
       box.innerHTML = "<h3 style='margin-top:0;color:#003366;'>Latest School Noticeboard</h3>" +
-        annSnap.docs.map(d => `<div style='margin-bottom:0.7rem;padding-bottom:0.6rem;border-bottom:1px solid #d6e4f0;'><strong>${d.data().title}</strong><p style='margin:0.25rem 0 0;'>${d.data().body}</p></div>`).join("");
+        annSnap.docs.map(d => `<div style='margin-bottom:0.7rem;padding-bottom:0.6rem;border-bottom:1px solid #d6e4f0;'><strong>${d.data().title}</strong><p style='margin:0.25rem 0 0;'>${d.data().body}</p></div>`).join(String.fromCharCode(10));
     }
 
     if (!elSnap.empty) {
@@ -409,7 +408,7 @@ async function loadLivePublicFeeds() {
         target.appendChild(ebox);
       }
       ebox.innerHTML = "<h3 style='margin-top:0;color:#006600;'>Live E-Learning &amp; Past Questions Library</h3><ul style='padding-left:1.2rem;margin:0;'>" +
-        elSnap.docs.map(d => `<li style='margin-bottom:0.4rem;'><strong>[${d.data().targetClass}] ${d.data().subject}:</strong> <a href='${d.data().url}' target='_blank' rel='noopener'>${d.data().title}</a></li>`).join("") + "</ul>";
+        elSnap.docs.map(d => `<li style='margin-bottom:0.4rem;'><strong>[${d.data().targetClass}] ${d.data().subject}:</strong> <a href='${d.data().url}' target='_blank' rel='noopener'>${d.data().title}</a></li>`).join(String.fromCharCode(10)) + "</ul>";
     }
   } catch (err) {
     console.warn("Public feed load note:", err);
