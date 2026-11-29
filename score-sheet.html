@@ -15,6 +15,15 @@
     .print-btn { background: #003366; color: #fff; border: none; padding: 8px 16px; cursor: pointer; border-radius: 4px; }
     @media print { .print-bar { display: none; } }
   </style>
+  <meta name="description" content="Salvage Academy Jootar — Excellence in Secondary Education, Student Result Portal, E-Learning & Online Admissions.">
+  <meta name="theme-color" content="#003366">
+  <meta property="og:title" content="Salvage Academy Jootar | Official Portal">
+  <meta property="og:description" content="Access Student Results, Exam Clearance, E-Learning Resources & 2026/2027 Admissions.">
+  <meta property="og:image" content="https://opaivoh.github.io/salvage-academy/images/logo.png">
+  <meta property="og:url" content="https://opaivoh.github.io/salvage-academy/">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="images/logo.png">
 </head>
 <body>
   <div class="print-bar">
@@ -51,5 +60,10 @@
     </tbody>
   </table>
   <p style="margin-top:15px; font-size:0.9rem;"><strong>Subject Teacher's Name &amp; Signature:</strong> ____________________________________ &nbsp;&nbsp; <strong>Date:</strong> ______________</p>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+</script>
 </body>
 </html>
