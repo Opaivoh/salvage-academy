@@ -1,24 +1,48 @@
+import { db } from "./firebase-config.js";
+import {
+  doc,
+  getDoc,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://gstatic.com";
+
+const GOOGLE_SHEET_URL = "https://google.com";
+let currentLoggedStudent = null;
+
 function toggleMenu() {
   const nav = document.getElementById("navLinks");
-  if (nav) nav.classList.toggle("active");
+  if (nav) {
+    nav.classList.toggle("active");
+    nav.classList.toggle("show");
+  }
 }
 
-function submitAdmissionForm(event) {
+async function submitAdmissionForm(event) {
   event.preventDefault();
-  const parentName = document.getElementById("parentName").value;
-  const phone = document.getElementById("parentPhone").value;
-  const studentName = document.getElementById("studentName").value;
+  const parentName = document.getElementById("parentName").value.trim();
+  const phone = document.getElementById("parentPhone").value.trim();
+  const studentName = document.getElementById("studentName").value.trim();
   const studentClass = document.getElementById("studentClass").value;
-  const message = document.getElementById("message").value;
+  const message = document.getElementById("message").value.trim();
 
-  document.getElementById("formFeedback").textContent =
-    "Inquiry prepared for " + studentName + " (" + studentClass + "). Redirecting to WhatsApp...";
+  const feedback = document.getElementById("formFeedback");
+  if (feedback) feedback.textContent = "Saving inquiry for " + studentName + " (" + studentClass + ")...";
 
+  try {
+    await addDoc(collection(db, "admissions"), {
+      parentName, phone, studentName, studentClass, message,
+      status: "Pending", submittedAt: serverTimestamp()
+    });
+  } catch (err) { console.warn("Firestore admission save warning:", err); }
+
+  if (feedback) feedback.textContent = "Inquiry saved for " + studentName + " (" + studentClass + "). Redirecting to school WhatsApp...";
   const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Admission Inquiry*%0AParent: ${parentName}%0APhone: ${phone}%0AStudent: ${studentName}%0AClass Applying For: ${studentClass}%0ANote: ${message}`;
   window.open(`https://wa.me{text}`, "_blank");
+  event.target.reset();
 }
 
-function submitJobApplication(event) {
+async function submitJobApplication(event) {
   event.preventDefault();
   const fullName = document.getElementById("jobName").value.trim();
   const email = document.getElementById("jobEmail").value.trim();
@@ -26,9 +50,17 @@ function submitJobApplication(event) {
   const availability = document.querySelector('input[name="availability"]:checked')?.value || "Not specified";
   const message = document.getElementById("jobMessage").value.trim();
 
-  document.getElementById("jobFeedback").textContent =
-    "Application prepared for " + fullName + ". Redirecting to school WhatsApp...";
+  const feedback = document.getElementById("jobFeedback");
+  if (feedback) feedback.textContent = "Saving application for " + fullName + "...";
 
+  try {
+    await addDoc(collection(db, "job_applications"), {
+      fullName, email, position, availability, message,
+      status: "Received", submittedAt: serverTimestamp()
+    });
+  } catch (err) { console.warn("Firestore job save warning:", err); }
+
+  if (feedback) feedback.textContent = "Application saved for " + fullName + ". Redirecting to school WhatsApp...";
   const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Job Application*%0AName: ${fullName}%0AEmail: ${email}%0APosition: ${position}%0AAvailability: ${availability}%0AMessage: ${message}`;
   window.open(`https://wa.me{text}`, "_blank");
   event.target.reset();
@@ -63,27 +95,44 @@ function toggleAccordion(headerEl, listId) {
 async function loginStudent(event) {
   event.preventDefault();
   const clean = str => (str || "").replace(/\s+/g, "").toUpperCase();
-  const regNo = clean(document.getElementById("regNo").value);
+  const rawReg = document.getElementById("regNo").value.trim().toUpperCase();
+  const regNo = clean(rawReg);
   const pin = clean(document.getElementById("pin").value);
   const errorEl = document.getElementById("loginError");
+  if (errorEl) errorEl.textContent = "Checking student record...";
 
   try {
-    let students = window.RESULTS_DATA;
-    if (!students || !students.length) {
-      const response = await fetch("data/results.json?v=" + Date.now());
-      students = await response.json();
+    let student = null;
+
+    try {
+      const docId = rawReg.replace(/\//g, "_");
+      const snap = await getDoc(doc(db, "students", docId));
+      if (snap.exists() && clean(snap.data().pin) === pin) {
+        student = snap.data();
+      }
+    } catch (fbErr) {
+      console.warn("Firestore lookup fallback to local JSON:", fbErr);
     }
 
-    const student = students.find(s => clean(s.regNo) === regNo && clean(s.pin) === pin);
+    if (!student) {
+      let students = window.RESULTS_DATA;
+      if (!students || !students.length) {
+        const response = await fetch("data/results.json?v=" + Date.now());
+        if (response.ok) students = await response.json();
+      }
+      if (Array.isArray(students)) {
+        student = students.find(s => clean(s.regNo) === regNo && clean(s.pin) === pin);
+      }
+    }
 
     if (student) {
+      currentLoggedStudent = student;
       const now = new Date().toLocaleString("en-NG", { dateStyle: "full", timeStyle: "short" });
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
 
       setTxt("statusStudent", `${student.name.toUpperCase()} (${student.regNo})`);
       setTxt("statusLogin", `Last Login: ${now}`);
       setTxt("statusTerm", `Term: ${student.term}`);
-
       setTxt("profReg", student.regNo);
       setTxt("profName", student.name.toUpperCase());
       setTxt("profClass", student.class);
@@ -95,7 +144,8 @@ async function loginStudent(event) {
       setTxt("stuRemark", student.remark || "");
       setTxt("sheetName", student.name.toUpperCase());
       setTxt("sheetReg", student.regNo);
-      setTxt("sheetClassTerm", `${student.class} — ${student.term}`);
+      setTxt("sheetClassTerm", `${student.class} - ${student.term}`);
+
       const photoUrl = student.photo || "images/logo.png";
       ["profPhoto", "resMenuPhoto", "sheetPhoto", "cardPhoto"].forEach(pid => {
         const img = document.getElementById(pid);
@@ -117,7 +167,7 @@ async function loginStudent(event) {
       setTxt("cardExpected", "N" + fees.expected.toLocaleString());
       setTxt("cardPaid", "N" + fees.paid.toLocaleString());
       setTxt("cardBalance", "N" + fees.balance.toLocaleString());
-      setTxt("cardReceipts", fees.receipts.length ? fees.receipts.join(", ") : "No payment recorded yet");
+      setTxt("cardReceipts", fees.receipts && fees.receipts.length ? fees.receipts.join(", ") : "No payment recorded yet");
 
       const badge = document.getElementById("clearanceBadge");
       const printBtn = document.getElementById("printExamBtn");
@@ -144,21 +194,26 @@ async function loginStudent(event) {
         ).join("");
       }
 
-      document.getElementById("loginCard").style.display = "none"; const pb = document.getElementById("portalBanner"); if (pb) pb.style.display = "none";
+      document.getElementById("loginCard").style.display = "none";
+      const pb = document.getElementById("portalBanner");
+      if (pb) pb.style.display = "none";
       document.getElementById("studentDashboard").style.display = "block";
       showPortalTab("tabProfile");
-      errorEl.textContent = "";
+      if (errorEl) errorEl.textContent = "";
     } else {
-      errorEl.textContent = "Invalid Admission Number or 8-Character Result PIN.";
+      if (errorEl) errorEl.textContent = "Invalid Admission Number or 8-Character Result PIN.";
     }
   } catch (err) {
-    errorEl.textContent = "Login Error: " + err.message;
+    if (errorEl) errorEl.textContent = "Login Error: " + err.message;
   }
 }
 
 function logoutStudent() {
+  currentLoggedStudent = null;
   document.getElementById("studentDashboard").style.display = "none";
-  document.getElementById("loginCard").style.display = "block"; const pb = document.getElementById("portalBanner"); if (pb) pb.style.display = "block";
+  document.getElementById("loginCard").style.display = "block";
+  const pb = document.getElementById("portalBanner");
+  if (pb) pb.style.display = "block";
   document.getElementById("regNo").value = "";
   document.getElementById("pin").value = "";
 }
@@ -193,49 +248,31 @@ function printPortalSlip(mode) {
   setTimeout(() => document.body.classList.remove("printing-report", "printing-exam"), 500);
 }
 
-function copySchoolAccount() {
-  const acct = "2087885554";
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(acct);
-  }
-  const st = document.getElementById("copyAcctStatus");
-  if (st) st.textContent = "Account number 2087885554 (UBA) copied! Paste in your bank app.";
-}
-
-function submitBankTransferProof(e) {
-  e.preventDefault();
-  if (!currentLoggedStudent) return;
-  const planLabel = document.getElementById("payPlan").options[document.getElementById("payPlan").selectedIndex].text;
-  const amt = Number(document.getElementById("payAmount").value).toLocaleString();
-  const sender = document.getElementById("depositorName").value.trim();
-  const ref = document.getElementById("bankRef").value.trim() || "Not provided";
-  const msg =
-    "SALVAGE ACADEMY JOOTAR - SCHOOL FEES TRANSFER PROOF\n" +
-    "----------------------------------------\n" +
-    `Student Name: ${currentLoggedStudent.name}\n` +
-    `Admission No: ${currentLoggedStudent.regNo}\n` +
-    `Class / Term: ${currentLoggedStudent.class} (${currentLoggedStudent.term})\n` +
-    `Payment For: ${planLabel}\n` +
-    `Amount Paid: NGN ${amt}\n` +
-    `Paid Into: UBA - 2087885554 (ORSONGO PAUL AONDOLUMUN)\n` +
-    `Depositor Name: ${sender}\n` +
-    `Reference / Time: ${ref}\n\n` +
-    "Please confirm payment and update Exam Clearance in OrsongoSRS.";
-  window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
-}
-
-const GOOGLE_SHEET_URL = "https://google.com";
 async function postToSchoolSheet(p) {
-  await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(p) });
+  try {
+    await addDoc(collection(db, "portal_submissions"), { ...p, submittedAt: serverTimestamp() });
+  } catch (err) { console.warn("Firestore portal submission warning:", err); }
+  if (!GOOGLE_SHEET_URL.includes("placeholder")) {
+    await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(p) });
+  }
 }
+
 async function submitSubjectRegWhatsApp() {
   if (!currentLoggedStudent) return;
   const chk = [...document.querySelectorAll(".subj-chk:checked")];
   if (!chk.length) { alert("Select at least one subject."); return; }
   const list = chk.map((c, i) => `${i + 1}. [${c.dataset.code}] ${c.dataset.title}`).join("; ");
-  await postToSchoolSheet({ formType: "Subject Registration", regNo: currentLoggedStudent.regNo, studentName: currentLoggedStudent.name, studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`, details: `${chk.length} Subjects: ${list}`, contact: "Student Portal" });
+  await postToSchoolSheet({
+    formType: "Subject Registration",
+    regNo: currentLoggedStudent.regNo,
+    studentName: currentLoggedStudent.name,
+    studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`,
+    details: `${chk.length} Subjects: ${list}`,
+    contact: "Student Portal"
+  });
   alert("Success! Subject registration submitted to Academic Office.");
 }
+
 async function submitBankTransferProof(e) {
   e.preventDefault();
   if (!currentLoggedStudent) return;
@@ -243,11 +280,20 @@ async function submitBankTransferProof(e) {
   const amt = Number(document.getElementById("payAmount").value).toLocaleString();
   const sender = document.getElementById("depositorName").value.trim();
   const ref = document.getElementById("bankRef").value.trim() || "None";
-  await postToSchoolSheet({ formType: "Fees Transfer Proof", regNo: currentLoggedStudent.regNo, studentName: currentLoggedStudent.name, studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`, details: `${plan} | NGN ${amt} to UBA 2087885554 | Sender: ${sender} | Ref: ${ref}`, contact: sender });
+  await postToSchoolSheet({
+    formType: "Fees Transfer Proof",
+    regNo: currentLoggedStudent.regNo,
+    studentName: currentLoggedStudent.name,
+    studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`,
+    details: `${plan} | NGN ${amt} to UBA 2087885554 | Sender: ${sender} | Ref: ${ref}`,
+    contact: sender
+  });
   alert("Payment Proof Submitted to Bursary!");
   e.target.reset();
 }
-function toggleMenu() {
-  const nav = document.getElementById("navLinks");
-  if (nav) { nav.classList.toggle("active"); nav.classList.toggle("show"); }
-}
+
+Object.assign(window, {
+  toggleMenu, submitAdmissionForm, submitJobApplication, showPortalTab,
+  toggleAccordion, loginStudent, logoutStudent, selectResultType,
+  showSlide, printPortalSlip, submitSubjectRegWhatsApp, submitBankTransferProof
+});
