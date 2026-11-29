@@ -16,7 +16,8 @@ async function sendOwnerEmailAlert(subject, fields) {
       reply_to: fields.email || fields.Email || "salvageacademyjootar@gmail.com",
       details: details
     });
-  } catch (e) { console.warn("EmailJS alert note:", e); }
+  } catch (e) { console.error("EmailJS error:", e); return e?.text || e?.message || "EmailJS failed"; }
+  return "OK";
 }
 
 import { db } from "./firebase-config.js";
@@ -105,7 +106,7 @@ async function submitJobApplication(event) {
       <strong>Application Submitted Successfully!</strong><br>
       Reference ID: <strong>${jobRef}</strong><br>
       Applicant: ${fullName} (${position} — ${availability})<br>
-      <small>Your application has been recorded in our HR database. We will contact you via ${email}.</small>
+      <small>Your application has been recorded in our HR database (Email status: ${mailRes}). We will contact you via ${email}.</small>
     </div>`;
     form.reset();
   } catch (err) {

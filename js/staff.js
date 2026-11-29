@@ -241,7 +241,7 @@ function sendScoresWhatsApp() {
       lines.push(`${tr.dataset.reg}: CA1=${tr.querySelector(".ca1").value || 0}, CA2=${tr.querySelector(".ca2").value || 0}, Exam=${tr.querySelector(".exam").value || 0} => ${t} (${tr.querySelector(".row-grade").textContent})`);
     }
   });
-  window.open("https://wa.me" + encodeURIComponent(lines.join("\n")), "_blank");
+  window.open("https://wa.me/" + encodeURIComponent(lines.join("\n")), "_blank");
 }
 
 function renderStaffRoster() {
@@ -363,7 +363,7 @@ function replyWhatsAppApplicant(name, phone, target) {
   if (clean.startsWith("0") && clean.length === 11) clean = "234" + clean.slice(1);
   if (!clean) { alert("No phone number provided for this applicant."); return; }
   const msg = `Hello ${name}, thank you for contacting SALVAGE ACADEMY JOOTAR regarding ${target}. We have received your submission and would like to invite you for the next stage.`;
-  window.open("https://wa.me" + clean + "?text=" + encodeURIComponent(msg), "_blank");
+  window.open("https://wa.me/" + clean + "?text=" + encodeURIComponent(msg), "_blank");
 }
 
 Object.assign(window, {
