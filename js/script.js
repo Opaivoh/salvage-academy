@@ -60,6 +60,7 @@ async function submitJobApplication(event) {
   const btn = form.querySelector('button[type="submit"]');
   const fullName = document.getElementById("jobName")?.value.trim() || "";
   const email = document.getElementById("jobEmail")?.value.trim() || "";
+  const phone = document.getElementById("jobPhone")?.value.trim() || "";
   const position = document.getElementById("jobPosition")?.value || "";
   const availability = document.querySelector('input[name="availability"]:checked')?.value || "Not specified";
   const message = document.getElementById("jobMessage")?.value.trim() || "";
@@ -76,7 +77,7 @@ async function submitJobApplication(event) {
   const jobRef = "SAJ/JOB/2026/" + Math.floor(1000 + Math.random() * 9000);
   try {
     await addDoc(collection(db, "job_applications"), {
-      jobRef, fullName, email, position, availability, message,
+      jobRef, fullName, email, phone, position, availability, message,
       status: "Received", submittedAt: serverTimestamp()
     });
     feedback.innerHTML = `<div style="margin-top:1rem;padding:1rem;background:#e8f5e9;color:#004d00;border-left:5px solid #006600;border-radius:6px;text-align:left;">

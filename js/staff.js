@@ -126,7 +126,7 @@ async function loadStaffInbox() {
         id: d.id, col: "job_applications", type: "Job Application",
         who: v.fullName || "-",
         target: `${v.position || "-"} (${v.availability || "-"})`,
-        details: `Email: ${v.email || "-"} | ${v.message || "-"}`,
+        details: `Email: <a href="mailto:${v.email || ""}?subject=Salvage%20Academy%20Jootar%20-%20Job%20Application">${v.email || "-"}</a> | Phone: ${v.phone || "-"} | ${v.message || "-"}`,
         status: v.status || "Received",
         ts: v.submittedAt?.seconds || 0
       });
