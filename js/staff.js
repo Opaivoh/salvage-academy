@@ -8,7 +8,9 @@ import {
   collection,
   getDocs,
   doc,
-  updateDoc
+  updateDoc,
+  addDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const STAFF_ROLES = {
@@ -247,7 +249,49 @@ onAuthStateChanged(auth, user => {
   if (user) showStaffWorkspace();
 });
 
+
+async function submitScoresCloud() {
+  const cls = document.getElementById("entryClassSelect").value;
+  const subj = document.getElementById("entrySubject").value.trim();
+  if (!subj) {
+    alert("Please enter the Subject Name before submitting scores.");
+    return;
+  }
+  const entries = [];
+  document.querySelectorAll("#scoreEntryBody tr").forEach(tr => {
+    const ca1 = Number(tr.querySelector(".ca1").value) || 0;
+    const ca2 = Number(tr.querySelector(".ca2").value) || 0;
+    const exam = Number(tr.querySelector(".exam").value) || 0;
+    const tot = ca1 + ca2 + exam;
+    if (tot > 0) {
+      entries.push(`${tr.dataset.reg} (${tr.dataset.name}): CA1=${ca1}, CA2=${ca2}, Exam=${exam} => ${tot} [${tr.querySelector(".row-grade").textContent}]`);
+    }
+  });
+  if (!entries.length) {
+    alert("Enter at least one student's score before submitting.");
+    return;
+  }
+  try {
+    const staffUser = sessionStorage.getItem("saj_staff_user") || auth.currentUser?.email || "Staff";
+    await addDoc(collection(db, "portal_submissions"), {
+      formType: "Score Submission",
+      regNo: cls,
+      studentName: `${subj} (${entries.length} Students)`,
+      studentClass: cls,
+      details: entries.join(" | "),
+      contact: staffUser,
+      status: "Pending",
+      submittedAt: serverTimestamp()
+    });
+    alert(`Success! ${entries.length} ${subj} scores for ${cls} sent to Exam Office Inbox.`);
+    await loadStaffInbox();
+  } catch (err) {
+    alert("Cloud submit failed: " + err.message);
+  }
+}
+
 Object.assign(window, {
+  submitScoresCloud,
   loginStaff, logoutStaff, openStaffTab, loadScoreEntryRows,
   recalcRow, exportScoresCSV, sendScoresWhatsApp, renderStaffRoster,
   loadStaffInbox, renderStaffInbox, markInboxReviewed
