@@ -38,12 +38,12 @@ async function loginStaff(e) {
   try {
     await signInWithEmailAndPassword(auth, email, pass);
     err.style.display = "none";
-    const staffKey = email.split("@").toUpperCase();
+    const staffKey = email.split("@")[0].toUpperCase();
     const role = STAFF_ROLES[staffKey] || "Authorized Staff";
     sessionStorage.setItem("saj_staff_user", `${staffKey} (${role})`);
     await showStaffWorkspace();
   } catch (error) {
-    err.textContent = "Invalid Staff ID/Email or Password.";
+    err.textContent = "Login failed: " + (error.code || error.message);
     err.style.display = "block";
   }
 }
@@ -52,7 +52,7 @@ async function showStaffWorkspace() {
   const user = auth.currentUser;
   if (!user) return;
 
-  const staffKey = user.email.split("@").toUpperCase();
+  const staffKey = user.email.split("@")[0].toUpperCase();
   const role = STAFF_ROLES[staffKey] || "Authorized Staff";
   const label = sessionStorage.getItem("saj_staff_user") || `${staffKey} (${role})`;
 
