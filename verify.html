@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Result | Salvage Academy Jootar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .verify-box { max-width: 650px; margin: 2.5rem auto; background: #fff; border: 2px solid #003366; border-radius: 8px; padding: 1.8rem; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    .verify-badge { padding: 0.75rem; border-radius: 6px; font-weight: bold; text-align: center; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <div class="verify-box">
+    <div style="text-align:center;">
+      <img src="images/logo.png" alt="Salvage Academy Logo" style="height:75px;">
+      <h2 style="color:#003366;margin:0.5rem 0 0.2rem;">SALVAGE ACADEMY JOOTAR</h2>
+      <p style="margin:0;color:#555;">Official Academic Result Verification System</p>
+    </div>
+    <hr style="margin:1.2rem 0;">
+    <form onsubmit="manualVerify(event)" style="display:flex;gap:0.6rem;margin-bottom:1rem;">
+      <input type="text" id="vRegInput" placeholder="Enter Admission No. (e.g., SAJ/2026/001)" required style="flex:1;padding:0.6rem;">
+      <button type="submit" class="btn" style="margin-top:0;background:#003366;">Verify</button>
+    </form>
+    <div id="verifyStatus" class="verify-badge" style="background:#f0f6ff;color:#003366;">Enter an Admission Number or scan a student report card QR code.</div>
+    <div id="verifyDetails" style="display:none;">
+      <table class="result-table">
+        <tr><th>Student Name</th><td id="vName"></td></tr>
+        <tr><th>Admission No.</th><td id="vReg"></td></tr>
+        <tr><th>Class &amp; Term</th><td id="vClassTerm"></td></tr>
+        <tr><th>Subjects Taken</th><td id="vCount"></td></tr>
+        <tr><th>Term Average</th><td id="vAvg" style="font-weight:bold;color:#003366;"></td></tr>
+        <tr><th>Fee Clearance</th><td id="vClear"></td></tr>
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem;">
+      <a href="index.html" class="btn" style="background:#555;text-decoration:none;">Back to School Website</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { db } from "./js/firebase-config.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    async function verifyStudent(rawReg) {
+      const status = document.getElementById("verifyStatus");
+      const box = document.getElementById("verifyDetails");
+      const cleanReg = rawReg.trim().toUpperCase();
+      if (!cleanReg) return;
+
+      status.style.background = "#f0f6ff";
+      status.style.color = "#003366";
+      status.textContent = "Verifying record with Salvage Academy cloud database...";
+      box.style.display = "none";
+
+      try {
+        const snap = await getDoc(doc(db, "students", cleanReg.replace(/\//g, "_")));
+        if (!snap.exists()) {
+          status.style.background = "#fdecea";
+          status.style.color = "#c0392b";
+          status.textContent = "RECORD NOT FOUND: No official result matches " + cleanReg;
+          return;
+        }
+        const s = snap.data();
+        const scores = s.scores || [];
+        const total = scores.reduce((sum, x) => sum + (Number(x.total) || 0), 0);
+        const avg = scores.length ? (total / scores.length).toFixed(1) + "%" : "N/A";
+
+        document.getElementById("vName").textContent = (s.name || "").toUpperCase();
+        document.getElementById("vReg").textContent = s.regNo;
+        document.getElementById("vClassTerm").textContent = `${s.class} — ${s.term}`;
+        document.getElementById("vCount").textContent = scores.length;
+        document.getElementById("vAvg").textContent = `${avg} (Total: ${total})`;
+        document.getElementById("vClear").textContent = s.fees?.cleared ? "CLEARED" : "PENDING";
+
+        status.style.background = "#e8f5e9";
+        status.style.color = "#006600";
+        status.textContent = "AUTHENTIC RECORD VERIFIED — SALVAGE ACADEMY JOOTAR";
+        box.style.display = "block";
+      } catch (err) {
+        status.style.background = "#fdecea";
+        status.style.color = "#c0392b";
+        status.textContent = "Verification Error: " + err.message;
+      }
+    }
+
+    window.manualVerify = e => {
+      e.preventDefault();
+      verifyStudent(document.getElementById("vRegInput").value);
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("reg")) {
+      document.getElementById("vRegInput").value = params.get("reg");
+      verifyStudent(params.get("reg"));
+    }
+  </script>
+</body>
+</html>

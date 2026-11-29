@@ -190,9 +190,37 @@ async function loginStudent(event) {
 
       const tbody = document.getElementById("resultBody");
       if (tbody) {
-        tbody.innerHTML = (student.scores || []).map(sc =>
+        const scores = student.scores || [];
+        const grandTotal = scores.reduce((sum, x) => sum + (Number(x.total) || 0), 0);
+        const termAvg = scores.length ? (grandTotal / scores.length).toFixed(1) : "0.0";
+        const autoRemark = Number(termAvg) >= 70 ? "Excellent performance. Keep it up!"
+          : Number(termAvg) >= 55 ? "Good result. Room for greater improvement."
+          : Number(termAvg) >= 45 ? "Fair performance. Work harder next term."
+          : "Below average. Needs serious academic attention.";
+        if (!student.remark) setTxt("stuRemark", autoRemark);
+
+        tbody.innerHTML = scores.map(sc =>
           `<tr><td>${sc.subject}</td><td>${sc.ca1}</td><td>${sc.ca2}</td><td>${sc.exam}</td><td><strong>${sc.total}</strong></td><td><strong>${sc.grade}</strong></td></tr>`
-        ).join("");
+        ).join("") +
+        `<tr style="background:#f0f6ff;font-weight:bold;"><td colspan="4" style="text-align:right;">GRAND TOTAL / TERM AVERAGE:</td><td>${grandTotal}</td><td>${termAvg}%</td></tr>`;
+
+        const sheetWrap = document.getElementById("resultSheetWrap");
+        if (sheetWrap) {
+          let qrBox = document.getElementById("reportQrVerifyBox");
+          if (!qrBox) {
+            qrBox = document.createElement("div");
+            qrBox.id = "reportQrVerifyBox";
+            qrBox.style.cssText = "margin-top:1rem;padding-top:0.8rem;border-top:1px dashed #999;display:flex;align-items:center;gap:1rem;";
+            sheetWrap.appendChild(qrBox);
+          }
+          const verifyLink = `https://opaivoh.github.io/salvage-academy/verify.html?reg=${encodeURIComponent(student.regNo)}`;
+          qrBox.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${encodeURIComponent(verifyLink)}" alt="Result Verification QR" style="width:95px;height:95px;border:1px solid #ccc;padding:3px;background:#fff;">
+            <div style="font-size:0.88rem;line-height:1.4;">
+              <strong>Official Result Verification QR Code</strong><br>
+              Scan with any phone camera to confirm authenticity on Salvage Academy's cloud server.<br>
+              <span style="color:#555;">Verification ID: ${student.regNo}</span>
+            </div>`;
+        }
       }
 
       document.getElementById("loginCard").style.display = "none";
