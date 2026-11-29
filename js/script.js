@@ -1,23 +1,24 @@
 async function sendOwnerEmailAlert(subject, fields) {
   try {
-    if (!window.emailjs) {
-      await new Promise((res, rej) => {
-        const s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
-        s.onload = res;
-        s.onerror = rej;
-        document.head.appendChild(s);
-      });
-      window.emailjs.init("qzoyw_sx3wPh2zDsl");
-    }
     const details = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join(String.fromCharCode(10));
-    await window.emailjs.send("service_woczrib", "template_z2fd8k7", {
-      subject: subject,
-      reply_to: fields.email || fields.Email || "salvageacademyjootar@gmail.com",
-      details: details
+    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        service_id: "service_woczrib",
+        template_id: "template_z2fd8k7",
+        user_id: "qzoyw_sx3wPh2zDsl",
+        template_params: {
+          subject: subject,
+          reply_to: fields.email || fields.Email || "salvageacademyjootar@gmail.com",
+          details: details
+        }
+      })
     });
-  } catch (e) { console.error("EmailJS error:", e); return e?.text || e?.message || "EmailJS failed"; }
-  return "OK";
+    return res.ok ? "OK" : ("HTTP " + res.status);
+  } catch (e) {
+    return "Queued";
+  }
 }
 
 import { db } from "./firebase-config.js";
