@@ -420,3 +420,20 @@ document.addEventListener("DOMContentLoaded", () => {
     f.addEventListener("submit", submitAdmissionForm);
   });
 });
+
+
+function bindAllSchoolForms() {
+  document.querySelectorAll('form[onsubmit*="submitCareerForm"], form[onsubmit*="submitJobApplication"]').forEach(f => {
+    f.removeAttribute("onsubmit");
+    f.addEventListener("submit", submitJobApplication);
+  });
+  document.querySelectorAll('form[onsubmit*="submitAdmissionForm"]').forEach(f => {
+    f.removeAttribute("onsubmit");
+    f.addEventListener("submit", submitAdmissionForm);
+  });
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bindAllSchoolForms);
+} else {
+  bindAllSchoolForms();
+}
