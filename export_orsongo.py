@@ -110,7 +110,10 @@ for stu in students:
 
 os.makedirs("data", exist_ok=True)
 with open("data/results.json", "w", encoding="utf-8") as f:
-    json.dump(exported, f, indent=2)
+    public_exported = [{**s, "pin": ""} for s in exported]
+    json.dump(public_exported, f, indent=2)
+with open("data/results.js", "w", encoding="utf-8") as jf:
+    jf.write("window.RESULTS_DATA = " + json.dumps(public_exported, indent=2) + ";\n")
 
 with open("data/website_pins.csv", "w", newline="", encoding="utf-8") as cf:
     writer = csv.writer(cf)
@@ -125,3 +128,37 @@ conn.close()
 with open("data/results.js", "w", encoding="utf-8") as jf:
     jf.write("window.RESULTS_DATA = " + json.dumps(exported, indent=2) + ";\n")
 print("Also saved data/results.js for direct file:/// offline access!")
+
+# --- FIREBASE FIRESTORE CLOUD SYNC ---
+try:
+    import firebase_admin
+    from firebase_admin import credentials, firestore
+
+    if not firebase_admin._apps:
+        cred = credentials.Certificate("serviceAccountKey.json")
+        firebase_admin.initialize_app(cred)
+
+    db = firestore.client()
+    batch = db.batch()
+    count = 0
+
+    for item in exported:
+        # Use sanitized regNo as document ID (e.g., SAJ/2026/001 -> SAJ_2026_001)
+        doc_id = str(item["regNo"]).strip().upper().replace("/", "_")
+        doc_ref = db.collection("students").document(doc_id)
+        batch.set(doc_ref, item, merge=True)
+        count += 1
+
+        # Firestore batches allow max 500 writes at once
+        if count % 400 == 0:
+            batch.commit()
+            batch = db.batch()
+
+    if count % 400 != 0:
+        batch.commit()
+
+    print(f"FIREBASE SYNC COMPLETE! Uploaded {count} students to Firestore.")
+except FileNotFoundError:
+    print("SKIPPED FIREBASE SYNC: Put 'serviceAccountKey.json' in this folder to enable cloud sync.")
+except Exception as e:
+    print(f"FIREBASE SYNC ERROR: {e}")

@@ -11,3 +11,4 @@ serviceAccountKey.json
 *.sqlite
 *.sqlite3
 __pycache__/
+data/website_pins.csv

@@ -6,7 +6,9 @@ import {
 } from "https://gstatic.com";
 import {
   collection,
-  getDocs
+  getDocs,
+  doc,
+  updateDoc
 } from "https://gstatic.com";
 
 const STAFF_ROLES = {
@@ -20,6 +22,7 @@ const STAFF_ROLES = {
 };
 
 let LIVE_STUDENTS = [];
+let INBOX_ITEMS = [];
 
 async function loginStaff(e) {
   e.preventDefault();
@@ -35,7 +38,7 @@ async function loginStaff(e) {
   try {
     await signInWithEmailAndPassword(auth, email, pass);
     err.style.display = "none";
-    const staffKey = email.split("@")[0].toUpperCase();
+    const staffKey = email.split("@").toUpperCase();
     const role = STAFF_ROLES[staffKey] || "Authorized Staff";
     sessionStorage.setItem("saj_staff_user", `${staffKey} (${role})`);
     await showStaffWorkspace();
@@ -49,7 +52,7 @@ async function showStaffWorkspace() {
   const user = auth.currentUser;
   if (!user) return;
 
-  const staffKey = user.email.split("@")[0].toUpperCase();
+  const staffKey = user.email.split("@").toUpperCase();
   const role = STAFF_ROLES[staffKey] || "Authorized Staff";
   const label = sessionStorage.getItem("saj_staff_user") || `${staffKey} (${role})`;
 
@@ -75,6 +78,97 @@ async function showStaffWorkspace() {
 
   loadScoreEntryRows();
   renderStaffRoster();
+  await loadStaffInbox();
+}
+
+async function loadStaffInbox() {
+  const tbody = document.getElementById("staffInboxBody");
+  if (!tbody) return;
+  tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Loading live submissions...</td></tr>`;
+
+  try {
+    const [admSnap, portSnap, jobSnap] = await Promise.all([
+      getDocs(collection(db, "admissions")),
+      getDocs(collection(db, "portal_submissions")),
+      getDocs(collection(db, "job_applications"))
+    ]);
+
+    const items = [];
+    admSnap.forEach(d => {
+      const v = d.data();
+      items.push({
+        id: d.id, col: "admissions", type: "Admission",
+        who: `${v.studentName || "-"} (Parent: ${v.parentName || "-"})`,
+        target: v.studentClass || "-",
+        details: `Phone: ${v.phone || "-"} | Note: ${v.message || "-"}`,
+        status: v.status || "Pending",
+        ts: v.submittedAt?.seconds || 0
+      });
+    });
+    portSnap.forEach(d => {
+      const v = d.data();
+      items.push({
+        id: d.id, col: "portal_submissions", type: v.formType || "Portal Submission",
+        who: `${v.studentName || "-"} (${v.regNo || "-"})`,
+        target: v.studentClass || "-",
+        details: `${v.details || "-"} (By: ${v.contact || "-"})`,
+        status: v.status || "Pending",
+        ts: v.submittedAt?.seconds || 0
+      });
+    });
+    jobSnap.forEach(d => {
+      const v = d.data();
+      items.push({
+        id: d.id, col: "job_applications", type: "Job Application",
+        who: v.fullName || "-",
+        target: `${v.position || "-"} (${v.availability || "-"})`,
+        details: `Email: ${v.email || "-"} | ${v.message || "-"}`,
+        status: v.status || "Received",
+        ts: v.submittedAt?.seconds || 0
+      });
+    });
+
+    items.sort((a, b) => b.ts - a.ts);
+    INBOX_ITEMS = items;
+    renderStaffInbox();
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="6" style="color:#c0392b;">Error loading inbox: ${err.message}</td></tr>`;
+  }
+}
+
+function renderStaffInbox() {
+  const tbody = document.getElementById("staffInboxBody");
+  if (!tbody) return;
+  const filter = document.getElementById("inboxFilter")?.value || "ALL";
+  const rows = INBOX_ITEMS.filter(it => filter === "ALL" || it.type === filter);
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">No submissions found in this category.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(it => {
+    const done = it.status === "Reviewed";
+    return `<tr>
+      <td><strong>${it.type}</strong></td>
+      <td>${it.who}</td>
+      <td>${it.target}</td>
+      <td>${it.details}</td>
+      <td style="font-weight:bold;color:${done ? '#006600' : '#d35400'};">${it.status}</td>
+      <td>${done ? "Done" : `<button class="btn" style="padding:0.3rem 0.6rem;margin:0;background:#006600;" onclick="markInboxReviewed('${it.col}','${it.id}')">Mark Reviewed</button>`}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function markInboxReviewed(colName, docId) {
+  try {
+    await updateDoc(doc(db, colName, docId), { status: "Reviewed" });
+    const item = INBOX_ITEMS.find(x => x.col === colName && x.id === docId);
+    if (item) item.status = "Reviewed";
+    renderStaffInbox();
+  } catch (err) {
+    alert("Could not update status: " + err.message);
+  }
 }
 
 async function logoutStaff() {
@@ -116,14 +210,9 @@ function exportScoresCSV() {
   const subj = document.getElementById("entrySubject").value.trim() || "Subject";
   const rows = [["AdmissionNo", "StudentName", "Class", "Subject", "CA1", "CA2", "Exam", "Total", "Grade"]];
   document.querySelectorAll("#scoreEntryBody tr").forEach(tr => rows.push([
-    tr.dataset.reg,
-    `"${tr.dataset.name}"`,
-    cls,
-    `"${subj}"`,
-    tr.querySelector(".ca1").value || 0,
-    tr.querySelector(".ca2").value || 0,
-    tr.querySelector(".exam").value || 0,
-    tr.querySelector(".row-total").textContent,
+    tr.dataset.reg, `"${tr.dataset.name}"`, cls, `"${subj}"`,
+    tr.querySelector(".ca1").value || 0, tr.querySelector(".ca2").value || 0,
+    tr.querySelector(".exam").value || 0, tr.querySelector(".row-total").textContent,
     tr.querySelector(".row-grade").textContent
   ]));
   const a = document.createElement("a");
@@ -160,5 +249,6 @@ onAuthStateChanged(auth, user => {
 
 Object.assign(window, {
   loginStaff, logoutStaff, openStaffTab, loadScoreEntryRows,
-  recalcRow, exportScoresCSV, sendScoresWhatsApp, renderStaffRoster
+  recalcRow, exportScoresCSV, sendScoresWhatsApp, renderStaffRoster,
+  loadStaffInbox, renderStaffInbox, markInboxReviewed
 });

@@ -51,6 +51,7 @@
         <button class="staff-tab-btn active" onclick="openStaffTab('tabScoreEntry', this)">1. CA &amp; Exam Score Entry</button>
         <button class="staff-tab-btn" onclick="openStaffTab('tabRoster', this)">2. Class Roster &amp; Fee Clearance</button>
         <button class="staff-tab-btn" onclick="openStaffTab('tabServerTools', this)">3. Campus Server &amp; Printables</button>
+        <button class="staff-tab-btn" onclick="openStaffTab('tabInbox', this)">4. Submissions Inbox</button>
       </div>
       <div id="tabScoreEntry" class="staff-panel active">
         <h3>Digital CA &amp; Exam Score Entry</h3>
@@ -73,7 +74,39 @@
         <div style="margin-bottom:1rem;"><label style="font-weight:bold;">Filter Class: </label><select id="rosterClassFilter" onchange="renderStaffRoster()" style="padding:0.45rem;"></select></div>
         <div style="overflow-x:auto;"><table class="result-table"><thead><tr><th>S/N</th><th>Admission No</th><th>Full Name</th><th>Class</th><th>Average</th><th>Balance</th><th>Clearance</th></tr></thead><tbody id="staffRosterBody"></tbody></table></div>
       </div>
-      <div id="tabServerTools" class="staff-panel">
+      <div id="tabInbox" class="staff-panel">
+      <h3>Live Website Submissions Inbox</h3>
+      <div class="no-print" style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:1rem; align-items:center;">
+        <label style="font-weight:bold;">Filter Category:
+          <select id="inboxFilter" onchange="renderStaffInbox()" style="padding:0.45rem;">
+            <option value="ALL">All Submissions</option>
+            <option value="Admission">Admission Inquiries</option>
+            <option value="Fees Transfer Proof">UBA Fees Payment Proofs</option>
+            <option value="Subject Registration">Subject Registrations</option>
+            <option value="Job Application">Job Applications</option>
+          </select>
+        </label>
+        <button onclick="loadStaffInbox()" class="btn" style="background:#003366; margin-top:0;">Refresh Inbox</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Applicant / Student</th>
+              <th>Class / Position</th>
+              <th>Details &amp; Contact</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="staffInboxBody">
+            <tr><td colspan="6" style="text-align:center;">Loading submissions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="tabServerTools" class="staff-panel">
         <h3>Campus Server &amp; Printable Templates</h3>
         <div class="grid-3">
           <div class="card"><h4>OrsongoSRS Local Server</h4><p>Open local server on school Wi-Fi/Hotspot.</p><a href="http://10.17.239.236:8088" target="_blank" class="btn" style="background:#003366; display:inline-block;">Open Server (:8088)</a></div>
