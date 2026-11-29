@@ -102,6 +102,7 @@ async function submitJobApplication(event) {
       jobRef, fullName, email, phone, position, availability, message,
       status: "Received", submittedAt: serverTimestamp()
     });
+    const mailRes = await sendOwnerEmailAlert(`New Job Application (${jobRef}): ${fullName}`, { Reference: jobRef, Name: fullName, email: email, Phone: phone, Position: position, Availability: availability, Message: message });
     feedback.innerHTML = `<div style="margin-top:1rem;padding:1rem;background:#e8f5e9;color:#004d00;border-left:5px solid #006600;border-radius:6px;text-align:left;">
       <strong>Application Submitted Successfully!</strong><br>
       Reference ID: <strong>${jobRef}</strong><br>
