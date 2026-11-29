@@ -395,7 +395,7 @@ async function loadLivePublicFeeds() {
         box = document.createElement("section");
         box.id = "liveAnnouncementsBox";
         box.style.cssText = "max-width:1100px;margin:1.5rem auto;padding:1.2rem;background:#f0f6ff;border-left:5px solid #003366;border-radius:6px;";
-        host.insertBefore(box, host.firstChild);
+        host.appendChild(box);
       }
       box.innerHTML = "<h3 style='margin-top:0;color:#003366;'>Latest School Noticeboard</h3>" +
         annSnap.docs.map(d => `<div style='margin-bottom:0.7rem;padding-bottom:0.6rem;border-bottom:1px solid #d6e4f0;'><strong>${d.data().title}</strong><p style='margin:0.25rem 0 0;'>${d.data().body}</p></div>`).join(String.fromCharCode(10));
