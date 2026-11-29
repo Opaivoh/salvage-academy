@@ -126,6 +126,7 @@ async function loadStaffInbox() {
         id: d.id, col: "job_applications", type: "Job Application",
         who: v.fullName || "-",
         target: `${v.position || "-"} (${v.availability || "-"})`,
+        phone: v.phone || "",
         details: `Email: <a href="mailto:${v.email || ""}?subject=Salvage%20Academy%20Jootar%20-%20Job%20Application">${v.email || "-"}</a> | Phone: ${v.phone || "-"} | ${v.message || "-"}`,
         status: v.status || "Received",
         ts: v.submittedAt?.seconds || 0
@@ -160,7 +161,7 @@ function renderStaffInbox() {
       <td>${it.target}</td>
       <td>${it.details}</td>
       <td style="font-weight:bold;color:${done ? '#006600' : '#d35400'};">${it.status}</td>
-      <td>${done ? "Verified" : `<button class="btn" style="padding:0.3rem 0.6rem;margin:0;background:#006600;" onclick="markInboxReviewed('${it.col}','${it.id}','${it.type}')">${btnLabel}</button>`}</td>
+      <td>${it.phone ? `<button class="btn" style="padding:0.3rem 0.6rem;margin:0 0 0.3rem 0;background:#128C7E;" onclick="replyWhatsAppApplicant('${it.who.replace(/'/g,"")}','${it.phone}','${it.target.replace(/'/g,"")}')">WhatsApp</button><br>` : ""}${done ? "Verified" : `<button class="btn" style="padding:0.3rem 0.6rem;margin:0;background:#006600;" onclick="markInboxReviewed('${it.col}','${it.id}','${it.type}')">${btnLabel}</button>`}</td>
     </tr>`;
   }).join("");
 }
@@ -356,7 +357,17 @@ async function loadStaffCMS() {
   }).join("");
 }
 
+
+function replyWhatsAppApplicant(name, phone, target) {
+  let clean = (phone || "").replace(/\D/g, "");
+  if (clean.startsWith("0") && clean.length === 11) clean = "234" + clean.slice(1);
+  if (!clean) { alert("No phone number provided for this applicant."); return; }
+  const msg = `Hello ${name}, thank you for contacting SALVAGE ACADEMY JOOTAR regarding ${target}. We have received your submission and would like to invite you for the next stage.`;
+  window.open("https://wa.me" + clean + "?text=" + encodeURIComponent(msg), "_blank");
+}
+
 Object.assign(window, {
+  replyWhatsAppApplicant,
   publishAnnouncement, publishElearning, deleteCMSItem, loadStaffCMS,
   submitScoresCloud,
   loginStaff, logoutStaff, openStaffTab, loadScoreEntryRows,
