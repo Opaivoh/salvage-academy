@@ -407,3 +407,16 @@ document.addEventListener("DOMContentLoaded", () => {
     admForm.addEventListener("submit", submitAdmissionForm);
   }
 });
+
+
+window.submitCareerForm = submitJobApplication;
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll('form[onsubmit*="submitCareerForm"], form[onsubmit*="submitJobApplication"]').forEach(f => {
+    f.removeAttribute("onsubmit");
+    f.addEventListener("submit", submitJobApplication);
+  });
+  document.querySelectorAll('form[onsubmit*="submitAdmissionForm"]').forEach(f => {
+    f.removeAttribute("onsubmit");
+    f.addEventListener("submit", submitAdmissionForm);
+  });
+});
