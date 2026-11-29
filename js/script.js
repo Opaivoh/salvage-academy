@@ -30,15 +30,26 @@ async function submitAdmissionForm(event) {
   const feedback = document.getElementById("formFeedback");
   if (feedback) feedback.textContent = "Saving inquiry for " + studentName + " (" + studentClass + ")...";
 
+  const appRef = "SAJ/ADM/2026/" + Math.floor(1000 + Math.random() * 9000);
   try {
     await addDoc(collection(db, "admissions"), {
-      parentName, phone, studentName, studentClass, message,
-      status: "Pending", submittedAt: serverTimestamp()
+      appRef, parentName, phone, studentName, studentClass, message,
+      status: "Pending Screening", submittedAt: serverTimestamp()
     });
   } catch (err) { console.warn("Firestore admission save warning:", err); }
 
-  if (feedback) feedback.textContent = "Inquiry saved for " + studentName + " (" + studentClass + "). Redirecting to school WhatsApp...";
-  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Admission Inquiry*%0AParent: ${parentName}%0APhone: ${phone}%0AStudent: ${studentName}%0AClass Applying For: ${studentClass}%0ANote: ${message}`;
+  if (feedback) {
+    feedback.innerHTML = `<div style="margin-top:1rem;padding:1.1rem;background:#f0f6ff;border:2px solid #003366;border-radius:6px;text-align:left;">
+      <h4 style="margin:0 0 0.4rem;color:#003366;">SALVAGE ACADEMY JOOTAR — ADMISSION SCREENING SLIP</h4>
+      <p style="margin:0.2rem 0;"><strong>Application Ref:</strong> ${appRef}</p>
+      <p style="margin:0.2rem 0;"><strong>Candidate Name:</strong> ${studentName.toUpperCase()}</p>
+      <p style="margin:0.2rem 0;"><strong>Class Applying For:</strong> ${studentClass}</p>
+      <p style="margin:0.2rem 0;"><strong>Parent / Guardian:</strong> ${parentName} (${phone})</p>
+      <p style="margin:0.2rem 0;"><strong>Status:</strong> REGISTERED FOR SCREENING</p>
+      <button type="button" onclick="window.print()" class="btn" style="background:#006600;margin-top:0.6rem;">Print Screening Slip</button>
+    </div>`;
+  }
+  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Admission Application (${appRef})*%0AParent: ${parentName}%0APhone: ${phone}%0AStudent: ${studentName}%0AClass: ${studentClass}%0ANote: ${message}`;
   window.open(`https://wa.me{text}`, "_blank");
   event.target.reset();
 }

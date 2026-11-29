@@ -152,23 +152,28 @@ function renderStaffInbox() {
   }
 
   tbody.innerHTML = rows.map(it => {
-    const done = it.status === "Reviewed";
+    const done = it.status.startsWith("Approved") || it.status === "Reviewed";
+    const btnLabel = it.type === "Fees Transfer Proof" ? "Verify & Issue Receipt" : it.type === "Admission" ? "Approve Screening" : "Mark Reviewed";
     return `<tr>
       <td><strong>${it.type}</strong></td>
       <td>${it.who}</td>
       <td>${it.target}</td>
       <td>${it.details}</td>
       <td style="font-weight:bold;color:${done ? '#006600' : '#d35400'};">${it.status}</td>
-      <td>${done ? "Done" : `<button class="btn" style="padding:0.3rem 0.6rem;margin:0;background:#006600;" onclick="markInboxReviewed('${it.col}','${it.id}')">Mark Reviewed</button>`}</td>
+      <td>${done ? "Verified" : `<button class="btn" style="padding:0.3rem 0.6rem;margin:0;background:#006600;" onclick="markInboxReviewed('${it.col}','${it.id}','${it.type}')">${btnLabel}</button>`}</td>
     </tr>`;
   }).join("");
 }
 
-async function markInboxReviewed(colName, docId) {
+async function markInboxReviewed(colName, docId, itemType) {
   try {
-    await updateDoc(doc(db, colName, docId), { status: "Reviewed" });
+    const staffUser = sessionStorage.getItem("saj_staff_user") || "Staff";
+    const newStatus = itemType === "Fees Transfer Proof"
+      ? `Approved (Receipt #SAJ-${Math.floor(10000 + Math.random() * 90000)})`
+      : itemType === "Admission" ? "Approved for Screening" : "Reviewed";
+    await updateDoc(doc(db, colName, docId), { status: newStatus, verifiedBy: staffUser });
     const item = INBOX_ITEMS.find(x => x.col === colName && x.id === docId);
-    if (item) item.status = "Reviewed";
+    if (item) item.status = newStatus;
     renderStaffInbox();
   } catch (err) {
     alert("Could not update status: " + err.message);
