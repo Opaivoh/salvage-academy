@@ -252,3 +252,12 @@ Object.assign(window, {
   recalcRow, exportScoresCSV, sendScoresWhatsApp, renderStaffRoster,
   loadStaffInbox, renderStaffInbox, markInboxReviewed
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("#staffLoginCard form");
+  if (form) {
+    form.removeAttribute("onsubmit");
+    form.addEventListener("submit", loginStaff);
+  }
+});
