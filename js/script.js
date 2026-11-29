@@ -1,10 +1,18 @@
-import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/es/email.min.js";
-emailjs.init("PASTE_YOUR_PUBLIC_KEY");
-
 async function sendOwnerEmailAlert(subject, fields) {
   try {
-    const details = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n");
-    await emailjs.send("service_woczrib", "template_z2fd8k7", {
+    if (!window.emailjs) {
+      await new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+        s.onload = res;
+        s.onerror = rej;
+        document.head.appendChild(s);
+      });
+      window.emailjs.init("qzoyw_sx3wPh2zDsl");
+    }
+    const details = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("
+");
+    await window.emailjs.send("service_woczrib", "template_z2fd8k7", {
       subject: subject,
       reply_to: fields.email || fields.Email || "salvageacademyjootar@gmail.com",
       details: details
