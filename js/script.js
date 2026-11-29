@@ -1,3 +1,17 @@
+import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/es/email.min.js";
+emailjs.init("PASTE_YOUR_PUBLIC_KEY");
+
+async function sendOwnerEmailAlert(subject, fields) {
+  try {
+    const details = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join("\n");
+    await emailjs.send("service_woczrib", "template_z2fd8k7", {
+      subject: subject,
+      reply_to: fields.email || fields.Email || "salvageacademyjootar@gmail.com",
+      details: details
+    });
+  } catch (e) { console.warn("EmailJS alert note:", e); }
+}
+
 import { db } from "./firebase-config.js";
 import {
   doc,
