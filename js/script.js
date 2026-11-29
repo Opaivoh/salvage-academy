@@ -56,26 +56,43 @@ async function submitAdmissionForm(event) {
 
 async function submitJobApplication(event) {
   event.preventDefault();
-  const fullName = document.getElementById("jobName").value.trim();
-  const email = document.getElementById("jobEmail").value.trim();
-  const position = document.getElementById("jobPosition").value;
+  const form = event.target;
+  const btn = form.querySelector('button[type="submit"]');
+  const fullName = document.getElementById("jobName")?.value.trim() || "";
+  const email = document.getElementById("jobEmail")?.value.trim() || "";
+  const position = document.getElementById("jobPosition")?.value || "";
   const availability = document.querySelector('input[name="availability"]:checked')?.value || "Not specified";
-  const message = document.getElementById("jobMessage").value.trim();
+  const message = document.getElementById("jobMessage")?.value.trim() || "";
 
-  const feedback = document.getElementById("jobFeedback");
-  if (feedback) feedback.textContent = "Saving application for " + fullName + "...";
+  let feedback = document.getElementById("jobFeedback");
+  if (!feedback) {
+    feedback = document.createElement("div");
+    feedback.id = "jobFeedback";
+    form.appendChild(feedback);
+  }
+  if (btn) { btn.disabled = true; btn.textContent = "Submitting Application..."; }
+  feedback.innerHTML = "<p style='color:#ffd700;margin-top:0.8rem;'>Submitting your application to Salvage Academy...</p>";
 
+  const jobRef = "SAJ/JOB/2026/" + Math.floor(1000 + Math.random() * 9000);
   try {
     await addDoc(collection(db, "job_applications"), {
-      fullName, email, position, availability, message,
+      jobRef, fullName, email, position, availability, message,
       status: "Received", submittedAt: serverTimestamp()
     });
-  } catch (err) { console.warn("Firestore job save warning:", err); }
-
-  if (feedback) feedback.textContent = "Application saved for " + fullName + ". Redirecting to school WhatsApp...";
-  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Job Application*%0AName: ${fullName}%0AEmail: ${email}%0APosition: ${position}%0AAvailability: ${availability}%0AMessage: ${message}`;
-  window.open(`https://wa.me{text}`, "_blank");
-  event.target.reset();
+    feedback.innerHTML = `<div style="margin-top:1rem;padding:1rem;background:#e8f5e9;color:#004d00;border-left:5px solid #006600;border-radius:6px;text-align:left;">
+      <strong>Application Submitted Successfully!</strong><br>
+      Reference ID: <strong>${jobRef}</strong><br>
+      Applicant: ${fullName} (${position} — ${availability})<br>
+      <small>Your application has been recorded in our HR database. We will contact you via ${email}.</small>
+    </div>`;
+    form.reset();
+  } catch (err) {
+    feedback.innerHTML = `<div style="margin-top:1rem;padding:0.9rem;background:#fdecea;color:#c0392b;border-radius:6px;">
+      Submission Error: ${err.message}
+    </div>`;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Submit Application"; }
+  }
 }
 
 function showPortalTab(tabId) {
@@ -376,3 +393,17 @@ async function loadLivePublicFeeds() {
   }
 }
 document.addEventListener("DOMContentLoaded", loadLivePublicFeeds);
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const jobForm = document.querySelector('form[onsubmit*="submitJobApplication"]');
+  if (jobForm) {
+    jobForm.removeAttribute("onsubmit");
+    jobForm.addEventListener("submit", submitJobApplication);
+  }
+  const admForm = document.querySelector('form[onsubmit*="submitAdmissionForm"]');
+  if (admForm) {
+    admForm.removeAttribute("onsubmit");
+    admForm.addEventListener("submit", submitAdmissionForm);
+  }
+});
