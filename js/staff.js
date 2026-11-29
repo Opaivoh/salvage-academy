@@ -10,6 +10,7 @@ import {
   doc,
   updateDoc,
   addDoc,
+  deleteDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -81,6 +82,7 @@ async function showStaffWorkspace() {
   loadScoreEntryRows();
   renderStaffRoster();
   await loadStaffInbox();
+  await loadStaffCMS();
 }
 
 async function loadStaffInbox() {
@@ -285,12 +287,72 @@ async function submitScoresCloud() {
     });
     alert(`Success! ${entries.length} ${subj} scores for ${cls} sent to Exam Office Inbox.`);
     await loadStaffInbox();
+  await loadStaffCMS();
   } catch (err) {
     alert("Cloud submit failed: " + err.message);
   }
 }
 
+
+async function publishAnnouncement(e) {
+  e.preventDefault();
+  const title = document.getElementById("annTitle").value.trim();
+  const body = document.getElementById("annBody").value.trim();
+  const by = sessionStorage.getItem("saj_staff_user") || "School Management";
+  await addDoc(collection(db, "announcements"), { title, body, by, createdAt: serverTimestamp() });
+  e.target.reset();
+  alert("Announcement published live!");
+  await loadStaffCMS();
+}
+
+async function publishElearning(e) {
+  e.preventDefault();
+  const targetClass = document.getElementById("elClass").value;
+  const subject = document.getElementById("elSubject").value.trim();
+  const title = document.getElementById("elTitle").value.trim();
+  const url = document.getElementById("elUrl").value.trim();
+  const by = sessionStorage.getItem("saj_staff_user") || "Teacher";
+  await addDoc(collection(db, "elearning"), { targetClass, subject, title, url, by, createdAt: serverTimestamp() });
+  e.target.reset();
+  alert("E-Learning material added live!");
+  await loadStaffCMS();
+}
+
+async function deleteCMSItem(colName, docId) {
+  if (!confirm("Delete this item?")) return;
+  await deleteDoc(doc(db, colName, docId));
+  await loadStaffCMS();
+}
+
+async function loadStaffCMS() {
+  const annBox = document.getElementById("staffAnnList");
+  const elBox = document.getElementById("staffElList");
+  if (!annBox || !elBox) return;
+
+  const [annSnap, elSnap] = await Promise.all([
+    getDocs(collection(db, "announcements")),
+    getDocs(collection(db, "elearning"))
+  ]);
+
+  annBox.innerHTML = annSnap.empty ? "<p>No announcements posted yet.</p>" : annSnap.docs.map(d => {
+    const v = d.data();
+    return `<div style="border-left:4px solid #003366;background:#fff;padding:0.7rem;margin-bottom:0.5rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><strong>${v.title}</strong><br><small>${v.body}</small></div>
+      <button class="btn" style="background:#c0392b;padding:0.3rem 0.6rem;margin:0;" onclick="deleteCMSItem('announcements','${d.id}')">Delete</button>
+    </div>`;
+  }).join("");
+
+  elBox.innerHTML = elSnap.empty ? "<p>No e-learning links added yet.</p>" : elSnap.docs.map(d => {
+    const v = d.data();
+    return `<div style="border-left:4px solid #006600;background:#fff;padding:0.7rem;margin-bottom:0.5rem;display:flex;justify-content:space-between;align-items:center;">
+      <div><strong>[${v.targetClass}] ${v.subject}:</strong> <a href="${v.url}" target="_blank">${v.title}</a></div>
+      <button class="btn" style="background:#c0392b;padding:0.3rem 0.6rem;margin:0;" onclick="deleteCMSItem('elearning','${d.id}')">Delete</button>
+    </div>`;
+  }).join("");
+}
+
 Object.assign(window, {
+  publishAnnouncement, publishElearning, deleteCMSItem, loadStaffCMS,
   submitScoresCloud,
   loginStaff, logoutStaff, openStaffTab, loadScoreEntryRows,
   recalcRow, exportScoresCSV, sendScoresWhatsApp, renderStaffRoster,

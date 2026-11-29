@@ -61,6 +61,7 @@
         <button class="staff-tab-btn" onclick="openStaffTab('tabRoster', this)">2. Class Roster &amp; Fee Clearance</button>
         <button class="staff-tab-btn" onclick="openStaffTab('tabServerTools', this)">3. Campus Server &amp; Printables</button>
         <button class="staff-tab-btn" onclick="openStaffTab('tabInbox', this)">4. Submissions Inbox</button>
+        <button class="staff-tab-btn" onclick="openStaffTab('tabCMS', this)">5. Noticeboard &amp; E-Learning</button>
       </div>
       <div id="tabScoreEntry" class="staff-panel active">
         <h3>Digital CA &amp; Exam Score Entry</h3>
@@ -115,6 +116,33 @@
           </tbody>
         </table>
       </div>
+    </div>
+    <div id="tabCMS" class="staff-panel">
+      <h3>Publish School Announcement / News</h3>
+      <form onsubmit="publishAnnouncement(event)" class="no-print" style="background:#f8f9fa;padding:1rem;border-radius:6px;margin-bottom:1.5rem;">
+        <div style="display:grid;gap:0.7rem;">
+          <input type="text" id="annTitle" placeholder="Announcement Title (e.g., 2nd Term Resumption Date)" required style="padding:0.5rem;">
+          <textarea id="annBody" rows="3" placeholder="Write notice details for parents and students..." required style="padding:0.5rem;"></textarea>
+          <button type="submit" class="btn" style="background:#003366;margin-top:0;">Publish to Homepage &amp; Portal</button>
+        </div>
+      </form>
+      <div id="staffAnnList" style="margin-bottom:2rem;"></div>
+
+      <h3>Add E-Learning Resource / Past Question Link</h3>
+      <form onsubmit="publishElearning(event)" class="no-print" style="background:#f8f9fa;padding:1rem;border-radius:6px;margin-bottom:1.5rem;">
+        <div style="display:grid;gap:0.7rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+          <select id="elClass" style="padding:0.5rem;">
+            <option value="ALL">All Classes (JSS1 - SSS3)</option>
+            <option value="JSS 1">JSS 1</option><option value="JSS 2">JSS 2</option><option value="JSS 3">JSS 3</option>
+            <option value="SSS 1">SSS 1</option><option value="SSS 2">SSS 2</option><option value="SSS 3">SSS 3</option>
+          </select>
+          <input type="text" id="elSubject" placeholder="Subject (e.g., Mathematics)" required style="padding:0.5rem;">
+          <input type="text" id="elTitle" placeholder="Topic / Title (e.g., WAEC Past Questions PDF)" required style="padding:0.5rem;">
+          <input type="url" id="elUrl" placeholder="Google Drive or PDF Link" required style="padding:0.5rem;">
+        </div>
+        <button type="submit" class="btn" style="background:#006600;margin-top:0.8rem;">Add E-Learning Material</button>
+      </form>
+      <div id="staffElList"></div>
     </div>
     <div id="tabServerTools" class="staff-panel">
         <h3>Campus Server &amp; Printable Templates</h3>

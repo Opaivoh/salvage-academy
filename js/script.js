@@ -2,6 +2,7 @@ import { db } from "./firebase-config.js";
 import {
   doc,
   getDoc,
+  getDocs,
   collection,
   addDoc,
   serverTimestamp
@@ -297,3 +298,42 @@ Object.assign(window, {
   toggleAccordion, loginStudent, logoutStudent, selectResultType,
   showSlide, printPortalSlip, submitSubjectRegWhatsApp, submitBankTransferProof
 });
+
+
+async function loadLivePublicFeeds() {
+  try {
+    const [annSnap, elSnap] = await Promise.all([
+      getDocs(collection(db, "announcements")),
+      getDocs(collection(db, "elearning"))
+    ]);
+
+    if (!annSnap.empty) {
+      let box = document.getElementById("liveAnnouncementsBox");
+      if (!box) {
+        const host = document.querySelector("main") || document.body;
+        box = document.createElement("section");
+        box.id = "liveAnnouncementsBox";
+        box.style.cssText = "max-width:1100px;margin:1.5rem auto;padding:1.2rem;background:#f0f6ff;border-left:5px solid #003366;border-radius:6px;";
+        host.insertBefore(box, host.firstChild);
+      }
+      box.innerHTML = "<h3 style='margin-top:0;color:#003366;'>Latest School Noticeboard</h3>" +
+        annSnap.docs.map(d => `<div style='margin-bottom:0.7rem;padding-bottom:0.6rem;border-bottom:1px solid #d6e4f0;'><strong>${d.data().title}</strong><p style='margin:0.25rem 0 0;'>${d.data().body}</p></div>`).join("");
+    }
+
+    if (!elSnap.empty) {
+      let ebox = document.getElementById("liveElearningBox");
+      if (!ebox) {
+        const target = document.getElementById("studentDashboard") || document.querySelector("main") || document.body;
+        ebox = document.createElement("section");
+        ebox.id = "liveElearningBox";
+        ebox.style.cssText = "max-width:1100px;margin:1.5rem auto;padding:1.2rem;background:#f4fbf4;border-left:5px solid #006600;border-radius:6px;";
+        target.appendChild(ebox);
+      }
+      ebox.innerHTML = "<h3 style='margin-top:0;color:#006600;'>Live E-Learning &amp; Past Questions Library</h3><ul style='padding-left:1.2rem;margin:0;'>" +
+        elSnap.docs.map(d => `<li style='margin-bottom:0.4rem;'><strong>[${d.data().targetClass}] ${d.data().subject}:</strong> <a href='${d.data().url}' target='_blank' rel='noopener'>${d.data().title}</a></li>`).join("") + "</ul>";
+    }
+  } catch (err) {
+    console.warn("Public feed load note:", err);
+  }
+}
+document.addEventListener("DOMContentLoaded", loadLivePublicFeeds);
