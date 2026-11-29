@@ -4,7 +4,7 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase
 
 const firebaseConfig = {
   apiKey: "AIzaSyApO6bj147OVOKLBxO1ACivY3fPnHllcGU",
-  authDomain: "salvage-academy-jootar.firebaseapp.com",
+  authDomain: "://firebaseapp.com",
   projectId: "salvage-academy-jootar",
   storageBucket: "salvage-academy-jootar.firebasestorage.app",
   messagingSenderId: "594553465959",
