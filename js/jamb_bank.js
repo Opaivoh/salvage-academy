@@ -1,0 +1,1 @@
+window.JAMB_BANKS = {};
