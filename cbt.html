@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBT Practice Portal | SALVAGE ACADEMY JOOTAR</title>
+  <link rel="icon" href="images/logo.png"><link rel="stylesheet" href="css/style.css">
+  <style>
+    .cbt-box { background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:1.3rem; }
+    .cbt-timer { background:#d60000; color:#fff; padding:0.4rem 0.9rem; border-radius:4px; font-weight:bold; }
+    .cbt-opt { display:block; padding:0.6rem 0.9rem; margin:0.45rem 0; border:1px solid #cbd5e1; border-radius:5px; cursor:pointer; background:#f8fafc; }
+    .q-pill { width:34px; height:34px; border:1px solid #003366; background:#fff; color:#003366; font-weight:bold; border-radius:4px; cursor:pointer; }
+    .q-pill.answered { background:#00b875; color:#fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar"><div class="top-left"><span>&#9993; salvageacademyjootar@gmail.com</span><span>&#9742; +234 816 318 3188</span></div><div class="top-right"><a href="cbt.html">CBT Practice</a> | <a href="portal.html">Student Login</a> | <a href="staff.html">Staff Login</a></div></div>
+    <nav class="navbar">
+      <div class="brand"><img src="images/logo.png" alt="Logo"><div class="logo">SALVAGE ACADEMY JOOTAR<span class="motto">Motto: Wisdom, Honesty and Integrity</span></div></div>
+      <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+      <ul class="nav-links" id="navLinks"><li><a href="home.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="academics.html">Academics</a></li><li><a href="cbt.html" class="active">CBT Portal</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="contact.html">Contact</a></li></ul>
+    </nav>
+  </header>
+  <section class="content-section" style="max-width:860px;">
+    <h2>Computer-Based Test (CBT) Practice Portal</h2>
+    <div id="cbtSetupCard" class="cbt-box">
+      <h3>Start a Timed Practice Exam</h3>
+      <form onsubmit="startCBTExam(event)" style="max-width:480px;">
+        <div class="form-group"><label>Student Full Name *</label><input type="text" id="cbtCandidateName" required placeholder="Enter full name"></div>
+        <div class="form-group"><label>Admission No (Optional)</label><input type="text" id="cbtCandidateReg" placeholder="e.g., SAJ/2026/JSS1/012"></div>
+        <div class="form-group"><label>Select Level *</label><select id="cbtBankSelect" style="width:100%;padding:0.6rem;"><option value="PRIMARY_GEN">Primary 4-6 (Common Entrance)</option><option value="JSS_GEN">Junior Secondary JSS 1-3 (BECE)</option><option value="SSS_GEN">Senior Secondary SSS 1-3 (WAEC/NECO)</option></select></div>
+        <button type="submit" class="btn-submit" style="width:100%;background:#003366;">Start CBT Exam (10 Mins) &rarr;</button>
+      </form>
+    </div>
+    <div id="cbtExamCard" class="cbt-box" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #003366;padding-bottom:0.6rem;margin-bottom:1rem;"><div><strong id="cbtHeaderTitle"></strong><div id="cbtHeaderUser" style="font-size:0.85rem;"></div></div><div class="cbt-timer">Time: <span id="cbtClock">10:00</span></div></div>
+      <div id="cbtQuestionArea"></div>
+      <div style="display:flex;gap:0.5rem;margin:1rem 0;"><button type="button" onclick="navCBT(-1)" class="btn" style="background:#555;margin:0;">&larr; Prev</button><button type="button" onclick="navCBT(1)" class="btn" style="background:#003366;margin:0;">Next &rarr;</button><button type="button" onclick="finishCBTExam()" class="btn" style="background:#00b875;margin:0;">Submit &amp; Grade</button></div>
+      <div id="cbtPills" style="display:flex;gap:0.4rem;flex-wrap:wrap;"></div>
+    </div>
+    <div id="cbtResultCard" class="cbt-box" style="display:none;border-top:5px solid #00b875;">
+      <h3 style="color:#006600;">CBT Practice Result Slip</h3>
+      <div id="cbtScoreSummary" style="background:#f2fff2;border:1px solid #006600;padding:1rem;margin-bottom:1rem;"></div>
+      <div id="cbtCorrectionList" style="font-size:0.9rem;margin-bottom:1rem;"></div>
+      <button type="button" onclick="location.reload()" class="btn" style="background:#003366;">Take Another Test</button>
+    </div>
+  </section>
+  <footer><p>&copy; 2026 SALVAGE ACADEMY JOOTAR | Motto: Wisdom, Honesty and Integrity</p></footer>
+  <script src="js/script.js"></script><script src="js/cbt.js"></script>
+</body></html>
