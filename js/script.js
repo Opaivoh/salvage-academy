@@ -462,3 +462,34 @@ if (document.readyState === "loading") {
 } else {
   bindAllSchoolForms();
 }
+
+async function submitFullAdmissionForm(e) {
+  e.preventDefault();
+  const appRef = "SAJ-ADM-" + Math.floor(100000 + Math.random() * 900000);
+  const stuName = document.getElementById("admStuName").value.trim().toUpperCase();
+  const dob = document.getElementById("admDob").value;
+  const gender = document.getElementById("admGender").value;
+  const cls = document.getElementById("admClass").value;
+  const prev = document.getElementById("admPrevSchool").value.trim() || "None";
+  const parent = document.getElementById("admParentName").value.trim();
+  const phone = document.getElementById("admPhone").value.trim();
+  const addr = document.getElementById("admAddress").value.trim();
+
+  const summary = `Ref: ${appRef} | DOB: ${dob} | Gender: ${gender} | Prev School: ${prev} | Parent: ${parent} | Phone: ${phone} | Address: ${addr}`;
+  await postToSchoolSheet({
+    formType: "Online Admission Form",
+    regNo: appRef,
+    studentName: stuName,
+    studentClass: cls,
+    details: summary,
+    contact: `${parent} (${phone})`
+  });
+
+  const box = document.getElementById("admSuccessBox");
+  const txt = document.getElementById("admSuccessText");
+  if (box && txt) {
+    txt.innerHTML = `<strong>Application Reference:</strong> ${appRef}<br><strong>Applicant Name:</strong> ${stuName}<br><strong>Class Applied For:</strong> ${cls}<br><strong>Parent / Guardian:</strong> ${parent} (${phone})<br><br>Your details have been submitted to the Admissions Office at <strong>SALVAGE ACADEMY JOOTAR</strong>. You may print this slip or visit the campus in Jootar-Mbaterem with your birth certificate and previous report sheet.`;
+    box.style.display = "block";
+  }
+  e.target.reset();
+}
