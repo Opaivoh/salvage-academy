@@ -209,3 +209,46 @@ async function finishCBTExam() {
   document.getElementById("cbtCorrectionList").innerHTML = rev;
   if (typeof postToSchoolSheet === "function") await postToSchoolSheet({ formType: "CBT Score", regNo: cbtMeta.reg, studentName: cbtMeta.name, studentClass: cbtMeta.title, details: `${score}/${cbtQuestions.length} (${pct}%)`, contact: "CBT" });
 }
+
+CBT_BANKS.ENT_PRI = [
+  { q: "[Primary Entrance] Fill in the missing letter: SCH__OL", opts: ["A", "O", "E", "U"], ans: 1 },
+  { q: "[Primary Entrance] What is 15 + 12?", opts: ["25", "27", "37", "23"], ans: 1 },
+  { q: "[Primary Entrance] Which of these is a domestic animal?", opts: ["Lion", "Goat", "Tiger", "Snake"], ans: 1 },
+  { q: "[Primary Entrance] How many days make one week?", opts: ["5 days", "6 days", "7 days", "8 days"], ans: 2 },
+  { q: "[Primary Entrance] Opposite of 'BIG' is _____.", opts: ["Tall", "Small", "Wide", "Heavy"], ans: 1 },
+  { q: "[Primary Entrance] Multiply: 4 × 5 =", opts: ["9", "15", "20", "25"], ans: 2 },
+  { q: "[Primary Entrance] We use our _____ to see.", opts: ["Ears", "Nose", "Eyes", "Hands"], ans: 2 },
+  { q: "[Primary Entrance] What color is the sky on a clear day?", opts: ["Green", "Blue", "Red", "Black"], ans: 1 },
+  { q: "[Primary Entrance] Count backward: 10, 9, 8, ___", opts: ["6", "7", "5", "11"], ans: 1 },
+  { q: "[Primary Entrance] Saying 'Thank you' and 'Please' shows good _____.", opts: ["Manners", "Anger", "Fear", "Noise"], ans: 0 }
+];
+
+CBT_BANKS.ENT_JSS1 = [
+  { q: "[JSS 1 Common Entrance] Find the value of 3/5 of ₦1,000.", opts: ["₦200", "₦500", "₦600", "₦300"], ans: 2 },
+  { q: "[JSS 1 Common Entrance] Choose the word nearest in meaning to 'ASSIST':", opts: ["Refuse", "Help", "Block", "Delay"], ans: 1 },
+  { q: "[JSS 1 Common Entrance] Complete the series: 3, 6, 12, 24, ___", opts: ["30", "36", "48", "42"], ans: 2 },
+  { q: "[JSS 1 Common Entrance] Which planet is closest to the Sun?", opts: ["Earth", "Mars", "Mercury", "Venus"], ans: 2 },
+  { q: "[JSS 1 Common Entrance] Convert 2.5 kilograms to grams.", opts: ["25 g", "250 g", "2,500 g", "25,000 g"], ans: 2 },
+  { q: "[JSS 1 Common Entrance] 'The boy ran quickly.' What part of speech is 'quickly'?", opts: ["Noun", "Verb", "Adjective", "Adverb"], ans: 3 },
+  { q: "[JSS 1 Common Entrance] Who is the current Governor/Head of Benue State administration?", opts: ["Local Chairman", "State Governor", "Senator", "Councilor"], ans: 1 },
+  { q: "[JSS 1 Common Entrance] A triangle with all three sides equal is called _____.", opts: ["Isosceles", "Scalene", "Equilateral", "Right-angled"], ans: 2 },
+  { q: "[JSS 1 Common Entrance] BOOK is to READ as FOOD is to _____.", opts: ["Cook", "Eat", "Buy", "Plate"], ans: 1 },
+  { q: "[JSS 1 Common Entrance] Which gas do plants take in during photosynthesis?", opts: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], ans: 1 },
+  { q: "[JSS 1 Common Entrance] Find the average of 10, 15, 20, and 15.", opts: ["12", "15", "18", "20"], ans: 1 },
+  { q: "[JSS 1 Common Entrance] Choose the correctly spelt word:", opts: ["Occassion", "Occasion", "Ocasion", "Occation"], ans: 1 }
+];
+
+CBT_BANKS.ENT_SSS1 = [
+  { q: "[SSS 1 Entrance] Solve for y: 2(y + 3) = 18", opts: ["y = 4", "y = 6", "y = 7.5", "y = 12"], ans: 1 },
+  { q: "[SSS 1 Entrance] Choose the correct option: 'She is the _____ of the two sisters.'", opts: ["tallest", "taller", "more tall", "most tall"], ans: 1 },
+  { q: "[SSS 1 Entrance] The chemical formula for water is _____.", opts: ["CO₂", "H₂O", "NaCl", "O₂"], ans: 1 },
+  { q: "[SSS 1 Entrance] Calculate the area of a circle of radius 7 cm (Take π = 22/7).", opts: ["44 cm²", "154 cm²", "49 cm²", "22 cm²"], ans: 1 },
+  { q: "[SSS 1 Entrance] Which arm of government enforces laws in Nigeria?", opts: ["Legislature", "Judiciary", "Executive", "Electoral Commission"], ans: 2 },
+  { q: "[SSS 1 Entrance] Energy possessed by a body in motion is _____ energy.", opts: ["Potential", "Kinetic", "Chemical", "Thermal"], ans: 1 },
+  { q: "[SSS 1 Entrance] Opposite in meaning to 'GENEROUS':", opts: ["Kind", "Stingy", "Wealthy", "Humble"], ans: 1 },
+  { q: "[SSS 1 Entrance] Factorize: 2x² - 8", opts: ["2(x - 2)(x + 2)", "2(x - 4)", "(2x - 2)(x + 4)", "2x(x - 4)"], ans: 0 },
+  { q: "[SSS 1 Entrance] The green pigment in plant leaves is called _____.", opts: ["Hemoglobin", "Chlorophyll", "Carotene", "Melanin"], ans: 1 },
+  { q: "[SSS 1 Entrance] Which Nigerian city is the Federal Capital Territory?", opts: ["Lagos", "Abuja", "Kaduna", "Port Harcourt"], ans: 1 },
+  { q: "[SSS 1 Entrance] Probability of getting a head when tossing a fair coin once:", opts: ["1/4", "1/2", "1", "0"], ans: 1 },
+  { q: "[SSS 1 Entrance] Direct exchange of goods for goods without money is _____.", opts: ["Credit", "Trade by barter", "Inflation", "Commerce"], ans: 1 }
+];
