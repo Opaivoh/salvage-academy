@@ -42,7 +42,7 @@ function toggleMenu() {
   }
 }
 
-async function submitAdmissionForm(event) {
+async function submitFullAdmissionForm(event) {
   event.preventDefault();
   const parentName = document.getElementById("parentName").value.trim();
   const phone = document.getElementById("parentPhone").value.trim();
@@ -372,7 +372,7 @@ async function submitBankTransferProof(e) {
 }
 
 Object.assign(window, {
-  toggleMenu, submitAdmissionForm, submitJobApplication, showPortalTab,
+  toggleMenu, submitFullAdmissionForm, submitJobApplication, showPortalTab,
   toggleAccordion, loginStudent, logoutStudent, selectResultType,
   showSlide, printPortalSlip, submitSubjectRegWhatsApp, submitBankTransferProof
 });
@@ -423,10 +423,10 @@ document.addEventListener("DOMContentLoaded", () => {
     jobForm.removeAttribute("onsubmit");
     jobForm.addEventListener("submit", submitJobApplication);
   }
-  const admForm = document.querySelector('form[onsubmit*="submitAdmissionForm"]');
+  const admForm = document.querySelector('form[onsubmit*="submitFullAdmissionForm"]');
   if (admForm) {
     admForm.removeAttribute("onsubmit");
-    admForm.addEventListener("submit", submitAdmissionForm);
+    admForm.addEventListener("submit", submitFullAdmissionForm);
   }
 });
 
@@ -437,9 +437,9 @@ document.addEventListener("DOMContentLoaded", () => {
     f.removeAttribute("onsubmit");
     f.addEventListener("submit", submitJobApplication);
   });
-  document.querySelectorAll('form[onsubmit*="submitAdmissionForm"]').forEach(f => {
+  document.querySelectorAll('form[onsubmit*="submitFullAdmissionForm"]').forEach(f => {
     f.removeAttribute("onsubmit");
-    f.addEventListener("submit", submitAdmissionForm);
+    f.addEventListener("submit", submitFullAdmissionForm);
   });
 });
 
@@ -449,9 +449,9 @@ function bindAllSchoolForms() {
     f.removeAttribute("onsubmit");
     f.addEventListener("submit", submitJobApplication);
   });
-  document.querySelectorAll('form[onsubmit*="submitAdmissionForm"]').forEach(f => {
+  document.querySelectorAll('form[onsubmit*="submitFullAdmissionForm"]').forEach(f => {
     f.removeAttribute("onsubmit");
-    f.addEventListener("submit", submitAdmissionForm);
+    f.addEventListener("submit", submitFullAdmissionForm);
   });
 }
 if (document.readyState === "loading") {
@@ -489,4 +489,11 @@ async function submitFullAdmissionForm(e) {
     box.style.display = "block";
   }
   e.target.reset();
+}
+
+
+const GOOGLE_SHEET_URL = "https://script.://google.com";
+async function postToSchoolSheet(p) {
+  const body = new URLSearchParams(p);
+  await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body });
 }
