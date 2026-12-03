@@ -331,8 +331,21 @@ function printPortalSlip(mode) {
 }
 
 async function postToSchoolSheet(p) {
-  const qs = new URLSearchParams(p).toString();
-  await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(p) });
+  await fetch("https://api.://web3forms.com", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      access_key: "7e321dac-6c70-4807-b7b3-bed187d95685",
+      subject: "SALVAGE ACADEMY JOOTAR - " + (p.formType || "Portal Submission"),
+      from_name: "SALVAGE ACADEMY JOOTAR Website",
+      Form_Type: p.formType || "",
+      Reference_or_RegNo: p.regNo || "",
+      Student_or_Applicant: p.studentName || "",
+      Class_or_Level: p.studentClass || "",
+      Details: p.details || "",
+      Contact_Sender: p.contact || ""
+    })
+  });
 };
 }
 
