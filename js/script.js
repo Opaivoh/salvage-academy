@@ -331,12 +331,8 @@ function printPortalSlip(mode) {
 }
 
 async function postToSchoolSheet(p) {
-  try {
-    await addDoc(collection(db, "portal_submissions"), { ...p, submittedAt: serverTimestamp() });
-  } catch (err) { console.warn("Firestore portal submission warning:", err); }
-  if (!GOOGLE_SHEET_URL.includes("placeholder")) {
-    await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(p) });
-  }
+  const qs = new URLSearchParams(p).toString();
+  await fetch(GOOGLE_SHEET_URL + "?" + qs, { method: "GET", mode: "no-cors" });
 }
 
 async function submitSubjectRegWhatsApp() {
