@@ -31,7 +31,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-var GOOGLE_SHEET_URL = "https://google.com";
+var GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxLrQPXdm85tyv3p2nT-f2meYjlnmUb6I_tez4DZoc3gmo4smfv3enOFf7ZLfd8TVuc/exec";
 let currentLoggedStudent = null;
 
 function toggleMenu() {
@@ -492,7 +492,7 @@ async function submitFullAdmissionForm(e) {
 }
 
 
-var GOOGLE_SHEET_URL = "https://script.://google.com";
+var GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxLrQPXdm85tyv3p2nT-f2meYjlnmUb6I_tez4DZoc3gmo4smfv3enOFf7ZLfd8TVuc/exec";
 async function postToSchoolSheet(p) {
   const body = new URLSearchParams(p);
   await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body });
