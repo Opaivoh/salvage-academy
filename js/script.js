@@ -333,6 +333,7 @@ function printPortalSlip(mode) {
 async function postToSchoolSheet(p) {
   const qs = new URLSearchParams(p).toString();
   await fetch(GOOGLE_SHEET_URL + "?" + qs, { method: "GET", mode: "no-cors" });
+};
 }
 
 async function submitSubjectRegWhatsApp() {
