@@ -510,3 +510,31 @@ async function postToSchoolSheet(p) {
   const body = new URLSearchParams(p);
   await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(p) });
 }
+
+postToSchoolSheet = async function(p) {
+  const url = "https" + "://" + "api." + "://web3forms.com";
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      access_key: "7e321dac-6c70-4807-b7b3-bed187d95685",
+      subject: "SALVAGE ACADEMY JOOTAR - " + (p.formType || "Portal Submission"),
+      from_name: "SALVAGE ACADEMY JOOTAR Website",
+      Form_Type: p.formType || "",
+      Reference_or_RegNo: p.regNo || "",
+      Student_or_Applicant: p.studentName || "",
+      Class_or_Level: p.studentClass || "",
+      Details: p.details || "",
+      Contact_Sender: p.contact || ""
+    })
+  });
+  const data = await res.json();
+  if (!data.success) throw new Error(data.message || "Submission failed");
+  const activeForm = document.activeElement ? document.activeElement.closest("form") : null;
+  const refText = p.regNo ? ` (Reference: <strong>${p.regNo}</strong>)` : "";
+  showFormSuccessBanner(
+    activeForm,
+    `${p.formType || "Form"} Submitted Successfully!`,
+    `Thank you, <strong>${p.studentName || "Applicant"}</strong>${refText}. Your submission has been received by <strong>SALVAGE ACADEMY JOOTAR</strong> and sent to our official email.`
+  );
+};
