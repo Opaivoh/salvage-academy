@@ -31,7 +31,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const GOOGLE_SHEET_URL = "https://google.com";
+var GOOGLE_SHEET_URL = "https://google.com";
 let currentLoggedStudent = null;
 
 function toggleMenu() {
@@ -492,7 +492,7 @@ async function submitFullAdmissionForm(e) {
 }
 
 
-const GOOGLE_SHEET_URL = "https://script.://google.com";
+var GOOGLE_SHEET_URL = "https://script.://google.com";
 async function postToSchoolSheet(p) {
   const body = new URLSearchParams(p);
   await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body });
