@@ -62,15 +62,15 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem;">
           <div class="form-group">
             <label for="admStuName">Applicant Full Name (Surname First) *</label>
-            <input type="text" id="admStuName" name="Applicant_Full_Name" required placeholder="e.g., TERFA BEM SOLOMON">
+            <input type="text" id="admStuName" name="Applicant_Full_Name" name="Applicant_Full_Name" required placeholder="e.g., TERFA BEM SOLOMON">
           </div>
           <div class="form-group">
             <label for="admDob">Date of Birth *</label>
-            <input type="date" id="admDob" name="Date_of_Birth" required>
+            <input type="date" id="admDob" name="Date_of_Birth" name="Date_of_Birth" required>
           </div>
           <div class="form-group">
             <label for="admGender">Gender *</label>
-            <select id="admGender" name="Gender" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+            <select id="admGender" name="Gender" name="Gender" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
               <option value="">-- Select Gender --</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
@@ -78,7 +78,7 @@
           </div>
           <div class="form-group">
             <label for="admClass">Class Applying For *</label>
-            <select id="admClass" name="Class_Applying_For" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+            <select id="admClass" name="Class_Applying_For" name="Class_Applying_For" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
               <option value="">-- Select Class --</option>
               <option value="Pre-Nursery / Creche">Pre-Nursery / Creche</option>
               <option value="Nursery 1">Nursery 1</option>
@@ -97,24 +97,24 @@
           </div>
           <div class="form-group">
             <label for="admPrevSchool">Previous School Attended (if any)</label>
-            <input type="text" id="admPrevSchool" name="Previous_School" placeholder="Name of previous school">
+            <input type="text" id="admPrevSchool" name="Previous_School" name="Previous_School" placeholder="Name of previous school">
           </div>
           <div class="form-group">
             <label for="admParentName">Parent / Guardian Full Name *</label>
-            <input type="text" id="admParentName" name="Parent_Guardian_Name" required placeholder="Full name of parent or guardian">
+            <input type="text" id="admParentName" name="Parent_Guardian_Name" name="Parent_Guardian_Name" required placeholder="Full name of parent or guardian">
           </div>
           <div class="form-group">
             <label for="admPhone">Parent Phone / WhatsApp Number *</label>
-            <input type="tel" id="admPhone" name="Parent_Phone_Number" required placeholder="e.g., 08012345678">
+            <input type="tel" id="admPhone" name="Parent_Phone_Number" name="Parent_Phone_Number" required placeholder="e.g., 08012345678">
           </div>
           <div class="form-group">
             <label for="admAddress">Residential Address / Town *</label>
-            <input type="text" id="admAddress" name="Residential_Address" required placeholder="e.g., Jootar-Mbaterem, Ukum LGA">
+            <input type="text" id="admAddress" name="Residential_Address" name="Residential_Address" required placeholder="e.g., Jootar-Mbaterem, Ukum LGA">
           </div>
         </div>
 
         <button type="submit" class="btn-submit" style="width: 100%; background: #00b875; margin-top: 0.5rem;">Submit Online Admission Application &rarr;</button>
-      </form><script>if(location.search.includes("submitted=1")){window.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("admSuccessBox"),t=document.getElementById("admSuccessText");if(b&&t){t.innerHTML="Your Online Admission Application has been received by <strong>SALVAGE ACADEMY JOOTAR</strong> and sent to <strong>salvageacademyjootar@gmail.com</strong>.";b.style.display="block";}});}</script>
+      </form><script>if(location.search.includes("submitted=1")){window.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("admSuccessBox"),t=document.getElementById("admSuccessText");if(b&&t){t.innerHTML="Your Online Admission Application has been received by <strong>SALVAGE ACADEMY JOOTAR</strong> and sent to <strong>salvageacademyjootar@gmail.com</strong>.";b.style.display="block";}});}</script><script>if(location.search.includes("submitted=1")){window.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("admSuccessBox"),t=document.getElementById("admSuccessText");if(b&&t){t.innerHTML="Your Online Admission Application has been received by <strong>SALVAGE ACADEMY JOOTAR</strong> and sent to <strong>salvageacademyjootar@gmail.com</strong>.";b.style.display="block";}});}</script>
 
       <div id="admSuccessBox" style="display: none; margin-top: 1.2rem; border: 2px solid #006600; background: #f2fff2; padding: 1rem; border-radius: 5px;">
         <h4 style="color: #006600; margin-top: 0;">&#10004; Online Admission Application Received!</h4>
