@@ -207,7 +207,6 @@ async function finishCBTExam() {
   document.getElementById("cbtExamCard").style.display = "none"; document.getElementById("cbtResultCard").style.display = "block";
   document.getElementById("cbtScoreSummary").innerHTML = `<strong>Candidate:</strong> ${cbtMeta.name}<br><strong>Exam:</strong> ${cbtMeta.title}<br><strong>Score:</strong> ${score}/${cbtQuestions.length} (${pct}%)`;
   document.getElementById("cbtCorrectionList").innerHTML = rev;
-  if (typeof postToSchoolSheet === "function") await postToSchoolSheet({ formType: "CBT Score", regNo: cbtMeta.reg, studentName: cbtMeta.name, studentClass: cbtMeta.title, details: `${score}/${cbtQuestions.length} (${pct}%)`, contact: "CBT" });
 }
 
 CBT_BANKS.ENT_PRI = [
