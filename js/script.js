@@ -347,7 +347,6 @@ async function postToSchoolSheet(p) {
     })
   });
 };
-}
 
 async function submitSubjectRegWhatsApp() {
   if (!currentLoggedStudent) return;
