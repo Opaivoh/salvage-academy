@@ -58,19 +58,19 @@
       <h3>Online Admission Application Form (2026/2027 Session)</h3>
       <p style="font-size: 0.92rem; margin-bottom: 1rem;">Complete this form online to register your child for admission into <strong>SALVAGE ACADEMY JOOTAR</strong> (Nursery, Primary, Junior Secondary, or Senior Secondary). Your application goes directly to our Admissions Office.</p>
 
-      <form onsubmit="submitFullAdmissionForm(event)" style="max-width: 680px;">
+      <form action="https://api.://web3forms.com" method="POST" style="max-width:680px;"><input type="hidden" name="access_key" value="7e321dac-6c70-4807-b7b3-bed187d95685"><input type="hidden" name="subject" value="New Online Admission Application - SALVAGE ACADEMY JOOTAR"><input type="hidden" name="redirect" value="https://opaivoh.github.io/salvage-academy/admissions.html?submitted=1">"max-width: 680px;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem;">
           <div class="form-group">
             <label for="admStuName">Applicant Full Name (Surname First) *</label>
-            <input type="text" id="admStuName" required placeholder="e.g., TERFA BEM SOLOMON">
+            <input type="text" id="admStuName" name="Applicant_Full_Name" required placeholder="e.g., TERFA BEM SOLOMON">
           </div>
           <div class="form-group">
             <label for="admDob">Date of Birth *</label>
-            <input type="date" id="admDob" required>
+            <input type="date" id="admDob" name="Date_of_Birth" required>
           </div>
           <div class="form-group">
             <label for="admGender">Gender *</label>
-            <select id="admGender" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+            <select id="admGender" name="Gender" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
               <option value="">-- Select Gender --</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
@@ -78,7 +78,7 @@
           </div>
           <div class="form-group">
             <label for="admClass">Class Applying For *</label>
-            <select id="admClass" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+            <select id="admClass" name="Class_Applying_For" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
               <option value="">-- Select Class --</option>
               <option value="Pre-Nursery / Creche">Pre-Nursery / Creche</option>
               <option value="Nursery 1">Nursery 1</option>
@@ -97,24 +97,24 @@
           </div>
           <div class="form-group">
             <label for="admPrevSchool">Previous School Attended (if any)</label>
-            <input type="text" id="admPrevSchool" placeholder="Name of previous school">
+            <input type="text" id="admPrevSchool" name="Previous_School" placeholder="Name of previous school">
           </div>
           <div class="form-group">
             <label for="admParentName">Parent / Guardian Full Name *</label>
-            <input type="text" id="admParentName" required placeholder="Full name of parent or guardian">
+            <input type="text" id="admParentName" name="Parent_Guardian_Name" required placeholder="Full name of parent or guardian">
           </div>
           <div class="form-group">
             <label for="admPhone">Parent Phone / WhatsApp Number *</label>
-            <input type="tel" id="admPhone" required placeholder="e.g., 08012345678">
+            <input type="tel" id="admPhone" name="Parent_Phone_Number" required placeholder="e.g., 08012345678">
           </div>
           <div class="form-group">
             <label for="admAddress">Residential Address / Town *</label>
-            <input type="text" id="admAddress" required placeholder="e.g., Jootar-Mbaterem, Ukum LGA">
+            <input type="text" id="admAddress" name="Residential_Address" required placeholder="e.g., Jootar-Mbaterem, Ukum LGA">
           </div>
         </div>
 
         <button type="submit" class="btn-submit" style="width: 100%; background: #00b875; margin-top: 0.5rem;">Submit Online Admission Application &rarr;</button>
-      </form>
+      </form><script>if(location.search.includes("submitted=1")){window.addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("admSuccessBox"),t=document.getElementById("admSuccessText");if(b&&t){t.innerHTML="Your Online Admission Application has been received by <strong>SALVAGE ACADEMY JOOTAR</strong> and sent to <strong>salvageacademyjootar@gmail.com</strong>.";b.style.display="block";}});}</script>
 
       <div id="admSuccessBox" style="display: none; margin-top: 1.2rem; border: 2px solid #006600; background: #f2fff2; padding: 1rem; border-radius: 5px;">
         <h4 style="color: #006600; margin-top: 0;">&#10004; Online Admission Application Received!</h4>
