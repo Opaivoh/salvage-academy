@@ -5,7 +5,7 @@ import {
   collection,
   addDoc,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const GOOGLE_SHEET_URL = "https://google.com";
 let currentLoggedStudent = null;

@@ -3,13 +3,13 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   collection,
   getDocs,
   doc,
   updateDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const STAFF_ROLES = {
   "PRINCIPAL": "Principal",
@@ -286,3 +286,5 @@ async function loadCbtInboxResults() {
 }
 
 window.addEventListener('DOMContentLoaded', () => setTimeout(loadCbtInboxResults, 1200));
+
+window.loginStaff = loginStaff;
