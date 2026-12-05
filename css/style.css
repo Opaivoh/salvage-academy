@@ -282,3 +282,13 @@ footer { background: #003366; color: #fff; text-align: center; padding: 1.5rem; 
     display: block;
   }
 }
+
+/* Guaranteed Mobile Menu Override */
+@media (max-width: 768px) {
+  .navbar { flex-wrap: wrap !important; position: relative !important; }
+  .menu-toggle { display: inline-flex !important; cursor: pointer !important; z-index: 9999 !important; }
+  ul.nav-links { display: none !important; width: 100% !important; flex-direction: column !important; background: #002244 !important; padding: 0.6rem 0 !important; margin-top: 0.5rem !important; }
+  ul.nav-links.open-mobile { display: flex !important; }
+  ul.nav-links li { width: 100% !important; border-bottom: 1px solid rgba(255,255,255,0.12) !important; }
+  ul.nav-links li a { display: block !important; padding: 0.7rem 1rem !important; font-size: 1.1rem !important; color: #fff !important; }
+}
