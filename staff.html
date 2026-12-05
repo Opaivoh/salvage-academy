@@ -53,6 +53,7 @@
         <button class="staff-tab-btn" onclick="openStaffTab('tabRoster', this)">2. Class Roster &amp; Fee Clearance</button>
         <button class="staff-tab-btn" onclick="openStaffTab('tabServerTools', this)">3. Campus Server &amp; Printables</button>
         <button class="staff-tab-btn" onclick="openStaffTab('tabInbox', this)">4. Submissions Inbox</button>
+        <button class="staff-tab-btn" onclick="openStaffTab('tabCbtInbox', this)">5. CBT &amp; Entrance Scores</button>
       </div>
       <div id="tabScoreEntry" class="staff-panel active">
         <h3>Digital CA &amp; Exam Score Entry</h3>
@@ -107,7 +108,29 @@
         </table>
       </div>
     </div>
-    <div id="tabServerTools" class="staff-panel">
+    <div id="tabCbtInbox" class="staff-panel">
+        <h3>CBT &amp; Common Entrance Screening Results</h3>
+        <p style="font-size:0.9rem; margin-bottom:0.8rem;">Live scores from prospective intakes and students who completed online CBT / Common Entrance exams (Pass Mark: <strong>50%</strong>).</p>
+        <div style="overflow-x:auto;">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>S/N</th>
+                <th>Date / Time</th>
+                <th>Candidate Name</th>
+                <th>Reg / Phone</th>
+                <th>Exam Taken</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="cbtInboxBody"><tr><td colspan="8">Loading CBT &amp; Entrance results...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tabServerTools" class="staff-panel">
         <h3>Campus Server &amp; Printable Templates</h3>
         <div class="grid-3">
           <div class="card"><h4>OrsongoSRS Local Server</h4><p>Open local server on school Wi-Fi/Hotspot.</p><a href="http://10.17.239.236:8088" target="_blank" class="btn" style="background:#003366; display:inline-block;">Open Server (:8088)</a></div>

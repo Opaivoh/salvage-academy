@@ -252,3 +252,37 @@ Object.assign(window, {
   recalcRow, exportScoresCSV, sendScoresWhatsApp, renderStaffRoster,
   loadStaffInbox, renderStaffInbox, markInboxReviewed
 });
+
+
+async function loadCbtInboxResults() {
+  const tbody = document.getElementById("cbtInboxBody");
+  if (!tbody) return;
+  try {
+    const snap = await getDocs(collection(db, "cbt_results"));
+    const rows = [];
+    snap.forEach(d => rows.push(d.data()));
+    rows.sort((a, b) => ((b.submittedAt && b.submittedAt.seconds) || 0) - ((a.submittedAt && a.submittedAt.seconds) || 0));
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="8">No CBT or Common Entrance exams submitted yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map((r, i) => {
+      const dt = r.submittedAt && r.submittedAt.toDate ? r.submittedAt.toDate().toLocaleString() : "Recent";
+      const ok = r.passed || Number(r.percentage) >= 50;
+      return `<tr>
+        <td>${i + 1}</td>
+        <td>${dt}</td>
+        <td><strong>${r.candidateName || "-"}</strong></td>
+        <td>${r.regOrAppNo || "NEW INTAKE"}</td>
+        <td>${r.examTitle || "-"}</td>
+        <td>${r.score || 0} / ${r.totalQuestions || 0}</td>
+        <td><strong>${r.percentage || 0}%</strong></td>
+        <td style="font-weight:bold; color:${ok ? '#006600' : '#c0392b'};">${ok ? 'PASSED' : 'BELOW CUTOFF'}</td>
+      </tr>`;
+    }).join("");
+  } catch (err) {
+    tbody.innerHTML = '<tr><td colspan="8" style="color:#c0392b;">Unable to load CBT results (check Firestore rules for cbt_results).</td></tr>';
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => setTimeout(loadCbtInboxResults, 1200));
