@@ -3,16 +3,13 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+} from "https://gstatic.com";
 import {
   collection,
   getDocs,
   doc,
-  updateDoc,
-  addDoc,
-  deleteDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  updateDoc
+} from "https://gstatic.com";
 
 const STAFF_ROLES = {
   "PRINCIPAL": "Principal",
@@ -41,12 +38,12 @@ async function loginStaff(e) {
   try {
     await signInWithEmailAndPassword(auth, email, pass);
     err.style.display = "none";
-    const staffKey = email.split("@")[0].toUpperCase();
+    const staffKey = email.split("@").toUpperCase();
     const role = STAFF_ROLES[staffKey] || "Authorized Staff";
     sessionStorage.setItem("saj_staff_user", `${staffKey} (${role})`);
     await showStaffWorkspace();
   } catch (error) {
-    err.textContent = "Login failed: " + (error.code || error.message);
+    err.textContent = "Invalid Staff ID/Email or Password.";
     err.style.display = "block";
   }
 }
@@ -55,7 +52,7 @@ async function showStaffWorkspace() {
   const user = auth.currentUser;
   if (!user) return;
 
-  const staffKey = user.email.split("@")[0].toUpperCase();
+  const staffKey = user.email.split("@").toUpperCase();
   const role = STAFF_ROLES[staffKey] || "Authorized Staff";
   const label = sessionStorage.getItem("saj_staff_user") || `${staffKey} (${role})`;
 
@@ -82,7 +79,6 @@ async function showStaffWorkspace() {
   loadScoreEntryRows();
   renderStaffRoster();
   await loadStaffInbox();
-  await loadStaffCMS();
 }
 
 async function loadStaffInbox() {
@@ -126,8 +122,7 @@ async function loadStaffInbox() {
         id: d.id, col: "job_applications", type: "Job Application",
         who: v.fullName || "-",
         target: `${v.position || "-"} (${v.availability || "-"})`,
-        phone: v.phone || "",
-        details: `Email: <a href="mailto:${v.email || ""}?subject=Salvage%20Academy%20Jootar%20-%20Job%20Application">${v.email || "-"}</a> | Phone: ${v.phone || "-"} | ${v.message || "-"}`,
+        details: `Email: ${v.email || "-"} | ${v.message || "-"}`,
         status: v.status || "Received",
         ts: v.submittedAt?.seconds || 0
       });
@@ -153,28 +148,23 @@ function renderStaffInbox() {
   }
 
   tbody.innerHTML = rows.map(it => {
-    const done = it.status.startsWith("Approved") || it.status === "Reviewed";
-    const btnLabel = it.type === "Fees Transfer Proof" ? "Verify & Issue Receipt" : it.type === "Admission" ? "Approve Screening" : "Mark Reviewed";
+    const done = it.status === "Reviewed";
     return `<tr>
       <td><strong>${it.type}</strong></td>
       <td>${it.who}</td>
       <td>${it.target}</td>
       <td>${it.details}</td>
       <td style="font-weight:bold;color:${done ? '#006600' : '#d35400'};">${it.status}</td>
-      <td>${it.phone ? `<button class="btn" style="padding:0.3rem 0.6rem;margin:0 0 0.3rem 0;background:#128C7E;" onclick="replyWhatsAppApplicant('${it.who.replace(/'/g,"")}','${it.phone}','${it.target.replace(/'/g,"")}')">WhatsApp</button><br>` : ""}${done ? "Verified" : `<button class="btn" style="padding:0.3rem 0.6rem;margin:0;background:#006600;" onclick="markInboxReviewed('${it.col}','${it.id}','${it.type}')">${btnLabel}</button>`}</td>
+      <td>${done ? "Done" : `<button class="btn" style="padding:0.3rem 0.6rem;margin:0;background:#006600;" onclick="markInboxReviewed('${it.col}','${it.id}')">Mark Reviewed</button>`}</td>
     </tr>`;
   }).join("");
 }
 
-async function markInboxReviewed(colName, docId, itemType) {
+async function markInboxReviewed(colName, docId) {
   try {
-    const staffUser = sessionStorage.getItem("saj_staff_user") || "Staff";
-    const newStatus = itemType === "Fees Transfer Proof"
-      ? `Approved (Receipt #SAJ-${Math.floor(10000 + Math.random() * 90000)})`
-      : itemType === "Admission" ? "Approved for Screening" : "Reviewed";
-    await updateDoc(doc(db, colName, docId), { status: newStatus, verifiedBy: staffUser });
+    await updateDoc(doc(db, colName, docId), { status: "Reviewed" });
     const item = INBOX_ITEMS.find(x => x.col === colName && x.id === docId);
-    if (item) item.status = newStatus;
+    if (item) item.status = "Reviewed";
     renderStaffInbox();
   } catch (err) {
     alert("Could not update status: " + err.message);
@@ -241,7 +231,7 @@ function sendScoresWhatsApp() {
       lines.push(`${tr.dataset.reg}: CA1=${tr.querySelector(".ca1").value || 0}, CA2=${tr.querySelector(".ca2").value || 0}, Exam=${tr.querySelector(".exam").value || 0} => ${t} (${tr.querySelector(".row-grade").textContent})`);
     }
   });
-  window.open("https://wa.me/" + encodeURIComponent(lines.join("\n")), "_blank");
+  window.open("https://wa.me" + encodeURIComponent(lines.join("\n")), "_blank");
 }
 
 function renderStaffRoster() {
@@ -257,129 +247,8 @@ onAuthStateChanged(auth, user => {
   if (user) showStaffWorkspace();
 });
 
-
-async function submitScoresCloud() {
-  const cls = document.getElementById("entryClassSelect").value;
-  const subj = document.getElementById("entrySubject").value.trim();
-  if (!subj) {
-    alert("Please enter the Subject Name before submitting scores.");
-    return;
-  }
-  const entries = [];
-  document.querySelectorAll("#scoreEntryBody tr").forEach(tr => {
-    const ca1 = Number(tr.querySelector(".ca1").value) || 0;
-    const ca2 = Number(tr.querySelector(".ca2").value) || 0;
-    const exam = Number(tr.querySelector(".exam").value) || 0;
-    const tot = ca1 + ca2 + exam;
-    if (tot > 0) {
-      entries.push(`${tr.dataset.reg} (${tr.dataset.name}): CA1=${ca1}, CA2=${ca2}, Exam=${exam} => ${tot} [${tr.querySelector(".row-grade").textContent}]`);
-    }
-  });
-  if (!entries.length) {
-    alert("Enter at least one student's score before submitting.");
-    return;
-  }
-  try {
-    const staffUser = sessionStorage.getItem("saj_staff_user") || auth.currentUser?.email || "Staff";
-    await addDoc(collection(db, "portal_submissions"), {
-      formType: "Score Submission",
-      regNo: cls,
-      studentName: `${subj} (${entries.length} Students)`,
-      studentClass: cls,
-      details: entries.join(" | "),
-      contact: staffUser,
-      status: "Pending",
-      submittedAt: serverTimestamp()
-    });
-    alert(`Success! ${entries.length} ${subj} scores for ${cls} sent to Exam Office Inbox.`);
-    await loadStaffInbox();
-  await loadStaffCMS();
-  } catch (err) {
-    alert("Cloud submit failed: " + err.message);
-  }
-}
-
-
-async function publishAnnouncement(e) {
-  e.preventDefault();
-  const title = document.getElementById("annTitle").value.trim();
-  const body = document.getElementById("annBody").value.trim();
-  const by = sessionStorage.getItem("saj_staff_user") || "School Management";
-  await addDoc(collection(db, "announcements"), { title, body, by, createdAt: serverTimestamp() });
-  e.target.reset();
-  alert("Announcement published live!");
-  await loadStaffCMS();
-}
-
-async function publishElearning(e) {
-  e.preventDefault();
-  const targetClass = document.getElementById("elClass").value;
-  const subject = document.getElementById("elSubject").value.trim();
-  const title = document.getElementById("elTitle").value.trim();
-  const url = document.getElementById("elUrl").value.trim();
-  const by = sessionStorage.getItem("saj_staff_user") || "Teacher";
-  await addDoc(collection(db, "elearning"), { targetClass, subject, title, url, by, createdAt: serverTimestamp() });
-  e.target.reset();
-  alert("E-Learning material added live!");
-  await loadStaffCMS();
-}
-
-async function deleteCMSItem(colName, docId) {
-  if (!confirm("Delete this item?")) return;
-  await deleteDoc(doc(db, colName, docId));
-  await loadStaffCMS();
-}
-
-async function loadStaffCMS() {
-  const annBox = document.getElementById("staffAnnList");
-  const elBox = document.getElementById("staffElList");
-  if (!annBox || !elBox) return;
-
-  const [annSnap, elSnap] = await Promise.all([
-    getDocs(collection(db, "announcements")),
-    getDocs(collection(db, "elearning"))
-  ]);
-
-  annBox.innerHTML = annSnap.empty ? "<p>No announcements posted yet.</p>" : annSnap.docs.map(d => {
-    const v = d.data();
-    return `<div style="border-left:4px solid #003366;background:#fff;padding:0.7rem;margin-bottom:0.5rem;display:flex;justify-content:space-between;align-items:center;">
-      <div><strong>${v.title}</strong><br><small>${v.body}</small></div>
-      <button class="btn" style="background:#c0392b;padding:0.3rem 0.6rem;margin:0;" onclick="deleteCMSItem('announcements','${d.id}')">Delete</button>
-    </div>`;
-  }).join("");
-
-  elBox.innerHTML = elSnap.empty ? "<p>No e-learning links added yet.</p>" : elSnap.docs.map(d => {
-    const v = d.data();
-    return `<div style="border-left:4px solid #006600;background:#fff;padding:0.7rem;margin-bottom:0.5rem;display:flex;justify-content:space-between;align-items:center;">
-      <div><strong>[${v.targetClass}] ${v.subject}:</strong> <a href="${v.url}" target="_blank">${v.title}</a></div>
-      <button class="btn" style="background:#c0392b;padding:0.3rem 0.6rem;margin:0;" onclick="deleteCMSItem('elearning','${d.id}')">Delete</button>
-    </div>`;
-  }).join("");
-}
-
-
-function replyWhatsAppApplicant(name, phone, target) {
-  let clean = (phone || "").replace(/\D/g, "");
-  if (clean.startsWith("0") && clean.length === 11) clean = "234" + clean.slice(1);
-  if (!clean) { alert("No phone number provided for this applicant."); return; }
-  const msg = `Hello ${name}, thank you for contacting SALVAGE ACADEMY JOOTAR regarding ${target}. We have received your submission and would like to invite you for the next stage.`;
-  window.open("https://wa.me/" + clean + "?text=" + encodeURIComponent(msg), "_blank");
-}
-
 Object.assign(window, {
-  replyWhatsAppApplicant,
-  publishAnnouncement, publishElearning, deleteCMSItem, loadStaffCMS,
-  submitScoresCloud,
   loginStaff, logoutStaff, openStaffTab, loadScoreEntryRows,
   recalcRow, exportScoresCSV, sendScoresWhatsApp, renderStaffRoster,
   loadStaffInbox, renderStaffInbox, markInboxReviewed
-});
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.querySelector("#staffLoginCard form");
-  if (form) {
-    form.removeAttribute("onsubmit");
-    form.addEventListener("submit", loginStaff);
-  }
 });

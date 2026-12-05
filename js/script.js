@@ -1,70 +1,14 @@
-async function sendOwnerEmailAlert(subject, fields) {
-  try {
-    const details = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join(String.fromCharCode(10));
-    const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        service_id: "service_woczrib",
-        template_id: "template_z2fd8k7",
-        user_id: "qzoyw_sx3wPh2zDsl",
-        template_params: {
-          subject: subject,
-          reply_to: fields.email || fields.Email || "salvageacademyjootar@gmail.com",
-          details: details
-        }
-      })
-    });
-    return res.ok ? "OK" : ("HTTP " + res.status);
-  } catch (e) {
-    return "Queued";
-  }
-}
-
 import { db } from "./firebase-config.js";
 import {
   doc,
   getDoc,
-  getDocs,
   collection,
   addDoc,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+} from "https://gstatic.com";
 
-function copySchoolAccount() {
-  const acct = "2087885554";
-  if (navigator.clipboard) navigator.clipboard.writeText(acct);
-  const st = document.getElementById("copyAcctStatus");
-  if (st) st.textContent = "Account number 2087885554 (UBA) copied!";
-}
-
-function submitBankTransferProof(e) {
-  e.preventDefault();
-  if (!currentLoggedStudent) return;
-  const plan = document.getElementById("payPlan").options[document.getElementById("payPlan").selectedIndex].text;
-  const amt = Number(document.getElementById("payAmount").value).toLocaleString();
-  const sender = document.getElementById("depositorName").value.trim();
-  const ref = document.getElementById("bankRef").value.trim() || "Not provided";
-  const msg =
-    "SALVAGE ACADEMY JOOTAR - FEES TRANSFER PROOF\n" +
-    `Student: ${currentLoggedStudent.name} (${currentLoggedStudent.regNo})\n` +
-    `Class: ${currentLoggedStudent.class} (${currentLoggedStudent.term})\n` +
-    `Purpose: ${plan}\nAmount: NGN ${amt} into UBA 2087885554\nSender: ${sender}\nRef: ${ref}`;
-  window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
-}
-
-function submitSubjectRegWhatsApp() {
-  if (!currentLoggedStudent) return;
-  const chk = [...document.querySelectorAll(".subj-chk:checked")];
-  if (!chk.length) { alert("Please select at least one subject."); return; }
-  const list = chk.map((c, i) => `${i + 1}. [${c.dataset.code}] ${c.dataset.title}`).join("\n");
-  const msg =
-    "SALVAGE ACADEMY JOOTAR - SUBJECT REGISTRATION\n" +
-    `Student: ${currentLoggedStudent.name} (${currentLoggedStudent.regNo})\n` +
-    `Class: ${currentLoggedStudent.class} (${currentLoggedStudent.term})\n` +
-    `Total: ${chk.length} Subjects\n\n${list}`;
-  window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
-}
+const GOOGLE_SHEET_URL = "https://google.com";
+let currentLoggedStudent = null;
 
 function toggleMenu() {
   const nav = document.getElementById("navLinks");
@@ -73,3 +17,285 @@ function toggleMenu() {
     nav.classList.toggle("show");
   }
 }
+
+async function submitAdmissionForm(event) {
+  event.preventDefault();
+  const parentName = document.getElementById("parentName").value.trim();
+  const phone = document.getElementById("parentPhone").value.trim();
+  const studentName = document.getElementById("studentName").value.trim();
+  const studentClass = document.getElementById("studentClass").value;
+  const message = document.getElementById("message").value.trim();
+
+  const feedback = document.getElementById("formFeedback");
+  if (feedback) feedback.textContent = "Saving inquiry for " + studentName + " (" + studentClass + ")...";
+
+  try {
+    await addDoc(collection(db, "admissions"), {
+      parentName, phone, studentName, studentClass, message,
+      status: "Pending", submittedAt: serverTimestamp()
+    });
+  } catch (err) { console.warn("Firestore admission save warning:", err); }
+
+  if (feedback) feedback.textContent = "Inquiry saved for " + studentName + " (" + studentClass + "). Redirecting to school WhatsApp...";
+  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Admission Inquiry*%0AParent: ${parentName}%0APhone: ${phone}%0AStudent: ${studentName}%0AClass Applying For: ${studentClass}%0ANote: ${message}`;
+  window.open(`https://wa.me{text}`, "_blank");
+  event.target.reset();
+}
+
+async function submitJobApplication(event) {
+  event.preventDefault();
+  const fullName = document.getElementById("jobName").value.trim();
+  const email = document.getElementById("jobEmail").value.trim();
+  const position = document.getElementById("jobPosition").value;
+  const availability = document.querySelector('input[name="availability"]:checked')?.value || "Not specified";
+  const message = document.getElementById("jobMessage").value.trim();
+
+  const feedback = document.getElementById("jobFeedback");
+  if (feedback) feedback.textContent = "Saving application for " + fullName + "...";
+
+  try {
+    await addDoc(collection(db, "job_applications"), {
+      fullName, email, position, availability, message,
+      status: "Received", submittedAt: serverTimestamp()
+    });
+  } catch (err) { console.warn("Firestore job save warning:", err); }
+
+  if (feedback) feedback.textContent = "Application saved for " + fullName + ". Redirecting to school WhatsApp...";
+  const text = `Hello SALVAGE ACADEMY JOOTAR,%0A*Job Application*%0AName: ${fullName}%0AEmail: ${email}%0APosition: ${position}%0AAvailability: ${availability}%0AMessage: ${message}`;
+  window.open(`https://wa.me{text}`, "_blank");
+  event.target.reset();
+}
+
+function showPortalTab(tabId) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById(tabId);
+  if (target) target.classList.add("active");
+}
+
+function toggleAccordion(headerEl, listId) {
+  const list = document.getElementById(listId);
+  if (!list) return;
+  const isOpen = list.style.display === "block";
+
+  document.querySelectorAll(".sidebar-links").forEach(ul => ul.style.display = "none");
+  document.querySelectorAll(".sidebar-header").forEach(h => {
+    h.classList.remove("light");
+    const arr = h.querySelector(".arrow");
+    if (arr) arr.innerHTML = "&#9660;";
+  });
+
+  if (!isOpen) {
+    list.style.display = "block";
+    headerEl.classList.add("light");
+    const arr = headerEl.querySelector(".arrow");
+    if (arr) arr.innerHTML = "&#9650;";
+  }
+}
+
+async function loginStudent(event) {
+  event.preventDefault();
+  const clean = str => (str || "").replace(/\s+/g, "").toUpperCase();
+  const rawReg = document.getElementById("regNo").value.trim().toUpperCase();
+  const regNo = clean(rawReg);
+  const pin = clean(document.getElementById("pin").value);
+  const errorEl = document.getElementById("loginError");
+  if (errorEl) errorEl.textContent = "Checking student record...";
+
+  try {
+    let student = null;
+
+    try {
+      const docId = rawReg.replace(/\//g, "_");
+      const snap = await getDoc(doc(db, "students", docId));
+      if (snap.exists() && clean(snap.data().pin) === pin) {
+        student = snap.data();
+      }
+    } catch (fbErr) {
+      console.warn("Firestore lookup fallback to local JSON:", fbErr);
+    }
+
+    if (!student) {
+      let students = window.RESULTS_DATA;
+      if (!students || !students.length) {
+        const response = await fetch("data/results.json?v=" + Date.now());
+        if (response.ok) students = await response.json();
+      }
+      if (Array.isArray(students)) {
+        student = students.find(s => clean(s.regNo) === regNo && clean(s.pin) === pin);
+      }
+    }
+
+    if (student) {
+      currentLoggedStudent = student;
+      const now = new Date().toLocaleString("en-NG", { dateStyle: "full", timeStyle: "short" });
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+      setTxt("statusStudent", `${student.name.toUpperCase()} (${student.regNo})`);
+      setTxt("statusLogin", `Last Login: ${now}`);
+      setTxt("statusTerm", `Term: ${student.term}`);
+      setTxt("profReg", student.regNo);
+      setTxt("profName", student.name.toUpperCase());
+      setTxt("profClass", student.class);
+      setTxt("profTerm", student.term);
+      setTxt("resReg", student.regNo);
+      setTxt("resName", student.name.toUpperCase());
+      setTxt("resClass", student.class);
+      setTxt("resTerm", student.term);
+      setTxt("stuRemark", student.remark || "");
+      setTxt("sheetName", student.name.toUpperCase());
+      setTxt("sheetReg", student.regNo);
+      setTxt("sheetClassTerm", `${student.class} - ${student.term}`);
+
+      const photoUrl = student.photo || "images/logo.png";
+      ["profPhoto", "resMenuPhoto", "sheetPhoto", "cardPhoto"].forEach(pid => {
+        const img = document.getElementById(pid);
+        if (img) img.src = photoUrl;
+      });
+
+      const fees = student.fees || { expected: 0, paid: 0, balance: 0, cleared: false, receipts: [] };
+      const profStatusEl = document.getElementById("profStatus");
+      if (profStatusEl) {
+        profStatusEl.textContent = fees.cleared ? "CLEARED FOR EXAMS" : `NOT CLEARED (Balance: N${fees.balance.toLocaleString()})`;
+        profStatusEl.style.color = fees.cleared ? "#006600" : "#c0392b";
+        profStatusEl.style.fontWeight = "bold";
+      }
+
+      setTxt("cardName", student.name.toUpperCase());
+      setTxt("cardReg", student.regNo);
+      setTxt("cardClass", student.class);
+      setTxt("cardTerm", student.term);
+      setTxt("cardExpected", "N" + fees.expected.toLocaleString());
+      setTxt("cardPaid", "N" + fees.paid.toLocaleString());
+      setTxt("cardBalance", "N" + fees.balance.toLocaleString());
+      setTxt("cardReceipts", fees.receipts && fees.receipts.length ? fees.receipts.join(", ") : "No payment recorded yet");
+
+      const badge = document.getElementById("clearanceBadge");
+      const printBtn = document.getElementById("printExamBtn");
+      if (badge && printBtn) {
+        if (fees.cleared) {
+          badge.textContent = "STATUS: CLEARED TO SIT FOR EXAMINATIONS";
+          badge.style.background = "#e8f5e9";
+          badge.style.color = "#006600";
+          badge.style.borderColor = "#006600";
+          printBtn.style.display = "inline-block";
+        } else {
+          badge.textContent = "STATUS: NOT CLEARED - COMPLETE SCHOOL FEES AT BURSARY";
+          badge.style.background = "#fdecea";
+          badge.style.color = "#c0392b";
+          badge.style.borderColor = "#c0392b";
+          printBtn.style.display = "none";
+        }
+      }
+
+      const tbody = document.getElementById("resultBody");
+      if (tbody) {
+        tbody.innerHTML = (student.scores || []).map(sc =>
+          `<tr><td>${sc.subject}</td><td>${sc.ca1}</td><td>${sc.ca2}</td><td>${sc.exam}</td><td><strong>${sc.total}</strong></td><td><strong>${sc.grade}</strong></td></tr>`
+        ).join("");
+      }
+
+      document.getElementById("loginCard").style.display = "none";
+      const pb = document.getElementById("portalBanner");
+      if (pb) pb.style.display = "none";
+      document.getElementById("studentDashboard").style.display = "block";
+      showPortalTab("tabProfile");
+      if (errorEl) errorEl.textContent = "";
+    } else {
+      if (errorEl) errorEl.textContent = "Invalid Admission Number or 8-Character Result PIN.";
+    }
+  } catch (err) {
+    if (errorEl) errorEl.textContent = "Login Error: " + err.message;
+  }
+}
+
+function logoutStudent() {
+  currentLoggedStudent = null;
+  document.getElementById("studentDashboard").style.display = "none";
+  document.getElementById("loginCard").style.display = "block";
+  const pb = document.getElementById("portalBanner");
+  if (pb) pb.style.display = "block";
+  document.getElementById("regNo").value = "";
+  document.getElementById("pin").value = "";
+}
+
+function selectResultType(val) {
+  const sheet = document.getElementById("resultSheetWrap");
+  const title = document.getElementById("resultSheetTitle");
+  if (!sheet) return;
+  if (!val) {
+    sheet.style.display = "none";
+  } else {
+    title.textContent = val === "annual" ? "Annual / Sessional Examination Report Sheet" : "Terminal Examination Report Sheet";
+    sheet.style.display = "block";
+  }
+}
+
+let currentSlide = 0;
+function showSlide(index) {
+  const slides = document.querySelectorAll(".portal-slide");
+  const dots = document.querySelectorAll(".slider-dot");
+  if (!slides.length) return;
+  currentSlide = (index + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+  dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+}
+setInterval(() => showSlide(currentSlide + 1), 4500);
+
+function printPortalSlip(mode) {
+  document.body.classList.remove("printing-report", "printing-exam");
+  document.body.classList.add(mode);
+  window.print();
+  setTimeout(() => document.body.classList.remove("printing-report", "printing-exam"), 500);
+}
+
+async function postToSchoolSheet(p) {
+  try {
+    await addDoc(collection(db, "portal_submissions"), { ...p, submittedAt: serverTimestamp() });
+  } catch (err) { console.warn("Firestore portal submission warning:", err); }
+  if (!GOOGLE_SHEET_URL.includes("placeholder")) {
+    await fetch(GOOGLE_SHEET_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(p) });
+  }
+}
+
+async function submitSubjectRegWhatsApp() {
+  if (!currentLoggedStudent) return;
+  const chk = [...document.querySelectorAll(".subj-chk:checked")];
+  if (!chk.length) { alert("Select at least one subject."); return; }
+  const list = chk.map((c, i) => `${i + 1}. [${c.dataset.code}] ${c.dataset.title}`).join("; ");
+  await postToSchoolSheet({
+    formType: "Subject Registration",
+    regNo: currentLoggedStudent.regNo,
+    studentName: currentLoggedStudent.name,
+    studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`,
+    details: `${chk.length} Subjects: ${list}`,
+    contact: "Student Portal"
+  });
+  alert("Success! Subject registration submitted to Academic Office.");
+}
+
+async function submitBankTransferProof(e) {
+  e.preventDefault();
+  if (!currentLoggedStudent) return;
+  const plan = document.getElementById("payPlan").options[document.getElementById("payPlan").selectedIndex].text;
+  const amt = Number(document.getElementById("payAmount").value).toLocaleString();
+  const sender = document.getElementById("depositorName").value.trim();
+  const ref = document.getElementById("bankRef").value.trim() || "None";
+  await postToSchoolSheet({
+    formType: "Fees Transfer Proof",
+    regNo: currentLoggedStudent.regNo,
+    studentName: currentLoggedStudent.name,
+    studentClass: `${currentLoggedStudent.class} (${currentLoggedStudent.term})`,
+    details: `${plan} | NGN ${amt} to UBA 2087885554 | Sender: ${sender} | Ref: ${ref}`,
+    contact: sender
+  });
+  alert("Payment Proof Submitted to Bursary!");
+  e.target.reset();
+}
+
+Object.assign(window, {
+  toggleMenu, submitAdmissionForm, submitJobApplication, showPortalTab,
+  toggleAccordion, loginStudent, logoutStudent, selectResultType,
+  showSlide, printPortalSlip, submitSubjectRegWhatsApp, submitBankTransferProof
+});
+
+window.toggleMenu = function() { const n = document.getElementById("navLinks"); if (n) n.classList.toggle("open-mobile"); };

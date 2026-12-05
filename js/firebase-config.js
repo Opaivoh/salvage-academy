@@ -1,10 +1,10 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { initializeApp } from "https://gstatic.com";
+import { getAuth } from "https://gstatic.com";
+import { getFirestore } from "https://gstatic.com";
 
 const firebaseConfig = {
   apiKey: "AIzaSyApO6bj147OVOKLBxO1ACivY3fPnHllcGU",
-  authDomain: "://firebaseapp.com",
+  authDomain: "salvage-academy-jootar.firebaseapp.com",
   projectId: "salvage-academy-jootar",
   storageBucket: "salvage-academy-jootar.firebasestorage.app",
   messagingSenderId: "594553465959",
