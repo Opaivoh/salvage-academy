@@ -1,3 +1,6 @@
+import { db } from "./firebase-config.js";
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
 const CBT_BANKS = {
   PRI_MTH: [
     { q: "Place value of 7 in 4,782?", opts: ["Units", "Tens", "Hundreds", "Thousands"], ans: 2 },
@@ -201,53 +204,51 @@ function renderCBTQuestion() {
 function navCBT(s) { const n = cbtIdx + s; if (n >= 0 && n < cbtQuestions.length) { cbtIdx = n; renderCBTQuestion(); } }
 function renderCBTPills() { document.getElementById("cbtPills").innerHTML = cbtQuestions.map((_, i) => `<button type="button" class="q-pill ${cbtAnswers[i]!==null?'answered':''}" onclick="cbtIdx=${i};renderCBTQuestion();">${i+1}</button>`).join(""); }
 async function finishCBTExam() {
-  clearInterval(cbtTimerInt); let score = 0;
-  const rev = cbtQuestions.map((q, i) => { const ok = cbtAnswers[i]===q.ans; if (ok) score++; return `<div style="padding:0.4rem 0;border-bottom:1px solid #eee;"><strong>Q${i+1}:</strong> ${q.q}<br><span style="color:${ok?'#006600':'#c0392b'};">Yours: ${cbtAnswers[i]!==null?q.opts[cbtAnswers[i]]:'None'} | Correct: <strong>${q.opts[q.ans]}</strong></span></div>`; }).join("");
-  const pct = Math.round((score/cbtQuestions.length)*100);
-  document.getElementById("cbtExamCard").style.display = "none"; document.getElementById("cbtResultCard").style.display = "block";
-  document.getElementById("cbtScoreSummary").innerHTML = `<strong>Candidate:</strong> ${cbtMeta.name}<br><strong>Exam:</strong> ${cbtMeta.title}<br><strong>Score:</strong> ${score}/${cbtQuestions.length} (${pct}%)`;
+  clearInterval(cbtTimerInt);
+  let score = 0;
+  const rev = cbtQuestions.map((q, i) => {
+    const ok = cbtAnswers[i] === q.ans;
+    if (ok) score++;
+    return `<div style="padding:0.4rem 0;border-bottom:1px solid #eee;"><strong>Q${i+1}:</strong> ${q.q}<br><span style="color:${ok?'#006600':'#c0392b'};">Yours: ${cbtAnswers[i]!==null?q.opts[cbtAnswers[i]]:'None'} | Correct: <strong>${q.opts[q.ans]}</strong></span></div>`;
+  }).join("");
+
+  const pct = Math.round((score / cbtQuestions.length) * 100);
+  const passed = pct >= 50;
+  const statusLabel = passed ? "PASSED (QUALIFIED)" : "BELOW CUTOFF (RETRY ADVISED)";
+  const statusColor = passed ? "#006600" : "#c0392b";
+
+  document.getElementById("cbtExamCard").style.display = "none";
+  document.getElementById("cbtResultCard").style.display = "block";
+  document.getElementById("cbtScoreSummary").innerHTML =
+    `<strong>Candidate:</strong> ${cbtMeta.name} (${cbtMeta.reg})<br>` +
+    `<strong>Exam:</strong> ${cbtMeta.title}<br>` +
+    `<strong>Score:</strong> ${score} / ${cbtQuestions.length} (<strong>${pct}%</strong>)<br>` +
+    `<strong>Screening Status:</strong> <span style="color:${statusColor}; font-weight:bold;">${statusLabel}</span>` +
+    `<div id="cbtSaveStatus" style="margin-top:0.5rem; font-size:0.85rem; color:#003366;">Saving result to school records...</div>`;
   document.getElementById("cbtCorrectionList").innerHTML = rev;
+
+  try {
+    await addDoc(collection(db, "cbt_results"), {
+      candidateName: cbtMeta.name,
+      regOrAppNo: cbtMeta.reg,
+      examTitle: cbtMeta.title,
+      score: score,
+      totalQuestions: cbtQuestions.length,
+      percentage: pct,
+      passed: passed,
+      status: statusLabel,
+      submittedAt: serverTimestamp()
+    });
+    const st = document.getElementById("cbtSaveStatus");
+    if (st) st.innerHTML = "&#10004; <strong>Recorded in SALVAGE ACADEMY JOOTAR Firebase Database!</strong>";
+  } catch (err) {
+    const st = document.getElementById("cbtSaveStatus");
+    if (st) st.textContent = "Note: Print this slip or send to Admissions Office on WhatsApp (+234 816 318 3188).";
+  }
 }
 
-CBT_BANKS.ENT_PRI = [
-  { q: "[Primary Entrance] Fill in the missing letter: SCH__OL", opts: ["A", "O", "E", "U"], ans: 1 },
-  { q: "[Primary Entrance] What is 15 + 12?", opts: ["25", "27", "37", "23"], ans: 1 },
-  { q: "[Primary Entrance] Which of these is a domestic animal?", opts: ["Lion", "Goat", "Tiger", "Snake"], ans: 1 },
-  { q: "[Primary Entrance] How many days make one week?", opts: ["5 days", "6 days", "7 days", "8 days"], ans: 2 },
-  { q: "[Primary Entrance] Opposite of 'BIG' is _____.", opts: ["Tall", "Small", "Wide", "Heavy"], ans: 1 },
-  { q: "[Primary Entrance] Multiply: 4 × 5 =", opts: ["9", "15", "20", "25"], ans: 2 },
-  { q: "[Primary Entrance] We use our _____ to see.", opts: ["Ears", "Nose", "Eyes", "Hands"], ans: 2 },
-  { q: "[Primary Entrance] What color is the sky on a clear day?", opts: ["Green", "Blue", "Red", "Black"], ans: 1 },
-  { q: "[Primary Entrance] Count backward: 10, 9, 8, ___", opts: ["6", "7", "5", "11"], ans: 1 },
-  { q: "[Primary Entrance] Saying 'Thank you' and 'Please' shows good _____.", opts: ["Manners", "Anger", "Fear", "Noise"], ans: 0 }
-];
-
-CBT_BANKS.ENT_JSS1 = [
-  { q: "[JSS 1 Common Entrance] Find the value of 3/5 of ₦1,000.", opts: ["₦200", "₦500", "₦600", "₦300"], ans: 2 },
-  { q: "[JSS 1 Common Entrance] Choose the word nearest in meaning to 'ASSIST':", opts: ["Refuse", "Help", "Block", "Delay"], ans: 1 },
-  { q: "[JSS 1 Common Entrance] Complete the series: 3, 6, 12, 24, ___", opts: ["30", "36", "48", "42"], ans: 2 },
-  { q: "[JSS 1 Common Entrance] Which planet is closest to the Sun?", opts: ["Earth", "Mars", "Mercury", "Venus"], ans: 2 },
-  { q: "[JSS 1 Common Entrance] Convert 2.5 kilograms to grams.", opts: ["25 g", "250 g", "2,500 g", "25,000 g"], ans: 2 },
-  { q: "[JSS 1 Common Entrance] 'The boy ran quickly.' What part of speech is 'quickly'?", opts: ["Noun", "Verb", "Adjective", "Adverb"], ans: 3 },
-  { q: "[JSS 1 Common Entrance] Who is the current Governor/Head of Benue State administration?", opts: ["Local Chairman", "State Governor", "Senator", "Councilor"], ans: 1 },
-  { q: "[JSS 1 Common Entrance] A triangle with all three sides equal is called _____.", opts: ["Isosceles", "Scalene", "Equilateral", "Right-angled"], ans: 2 },
-  { q: "[JSS 1 Common Entrance] BOOK is to READ as FOOD is to _____.", opts: ["Cook", "Eat", "Buy", "Plate"], ans: 1 },
-  { q: "[JSS 1 Common Entrance] Which gas do plants take in during photosynthesis?", opts: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], ans: 1 },
-  { q: "[JSS 1 Common Entrance] Find the average of 10, 15, 20, and 15.", opts: ["12", "15", "18", "20"], ans: 1 },
-  { q: "[JSS 1 Common Entrance] Choose the correctly spelt word:", opts: ["Occassion", "Occasion", "Ocasion", "Occation"], ans: 1 }
-];
-
-CBT_BANKS.ENT_SSS1 = [
-  { q: "[SSS 1 Entrance] Solve for y: 2(y + 3) = 18", opts: ["y = 4", "y = 6", "y = 7.5", "y = 12"], ans: 1 },
-  { q: "[SSS 1 Entrance] Choose the correct option: 'She is the _____ of the two sisters.'", opts: ["tallest", "taller", "more tall", "most tall"], ans: 1 },
-  { q: "[SSS 1 Entrance] The chemical formula for water is _____.", opts: ["CO₂", "H₂O", "NaCl", "O₂"], ans: 1 },
-  { q: "[SSS 1 Entrance] Calculate the area of a circle of radius 7 cm (Take π = 22/7).", opts: ["44 cm²", "154 cm²", "49 cm²", "22 cm²"], ans: 1 },
-  { q: "[SSS 1 Entrance] Which arm of government enforces laws in Nigeria?", opts: ["Legislature", "Judiciary", "Executive", "Electoral Commission"], ans: 2 },
-  { q: "[SSS 1 Entrance] Energy possessed by a body in motion is _____ energy.", opts: ["Potential", "Kinetic", "Chemical", "Thermal"], ans: 1 },
-  { q: "[SSS 1 Entrance] Opposite in meaning to 'GENEROUS':", opts: ["Kind", "Stingy", "Wealthy", "Humble"], ans: 1 },
-  { q: "[SSS 1 Entrance] Factorize: 2x² - 8", opts: ["2(x - 2)(x + 2)", "2(x - 4)", "(2x - 2)(x + 4)", "2x(x - 4)"], ans: 0 },
-  { q: "[SSS 1 Entrance] The green pigment in plant leaves is called _____.", opts: ["Hemoglobin", "Chlorophyll", "Carotene", "Melanin"], ans: 1 },
-  { q: "[SSS 1 Entrance] Which Nigerian city is the Federal Capital Territory?", opts: ["Lagos", "Abuja", "Kaduna", "Port Harcourt"], ans: 1 },
-  { q: "[SSS 1 Entrance] Probability of getting a head when tossing a fair coin once:", opts: ["1/4", "1/2", "1", "0"], ans: 1 },
-  { q: "[SSS 1 Entrance] Direct exchange of goods for goods without money is _____.", opts: ["Credit", "Trade by barter", "Inflation", "Commerce"], ans: 1 }
-];
+window.startCBTExam = startCBTExam;
+window.navCBT = navCBT;
+window.renderCBTQuestion = renderCBTQuestion;
+window.renderCBTPills = renderCBTPills;
+window.finishCBTExam = finishCBTExam;
