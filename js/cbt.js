@@ -189,7 +189,7 @@ let cbtQuestions=[], cbtAnswers=[], cbtIdx=0, cbtSeconds=600, cbtTimerInt=null, 
 function startCBTExam(e) {
   e.preventDefault();
   const sel = document.getElementById("cbtBankSelect");
-  cbtMeta = { name: document.getElementById("cbtCandidateName").value.trim().toUpperCase(), reg: document.getElementById("cbtCandidateReg").value.trim() || "PRACTICE", title: sel.options[sel.selectedIndex].text };
+  cbtMeta = { name: document.getElementById("cbtCandidateName").value.trim().toUpperCase(), reg: document.getElementById("cbtCandidateReg").value.trim() || "NEW INTAKE", title: sel.options[sel.selectedIndex].text };
   cbtQuestions = (window.JAMB_BANKS && window.JAMB_BANKS[sel.value]) || CBT_BANKS[sel.value]; cbtAnswers = new Array(cbtQuestions.length).fill(null); cbtIdx = 0; cbtSeconds = 1800;
   document.getElementById("cbtSetupCard").style.display = "none"; document.getElementById("cbtExamCard").style.display = "block";
   document.getElementById("cbtHeaderTitle").textContent = cbtMeta.title; document.getElementById("cbtHeaderUser").textContent = `${cbtMeta.name} (${cbtMeta.reg})`;
