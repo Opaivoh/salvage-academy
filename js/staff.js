@@ -3,13 +3,13 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged
-} from "https://gstatic.com";
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
   collection,
   getDocs,
   doc,
   updateDoc
-} from "https://gstatic.com";
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const STAFF_ROLES = {
   "PRINCIPAL": "Principal",
